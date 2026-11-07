@@ -1,0 +1,26 @@
+# 构建上下文排除本机密钥、依赖缓存和运行产物；.env 绝不能进入镜像。
+.git/
+.gitignore
+.env
+.env.*
+frontend/.env
+frontend/.env.*
+backend/.env
+backend/.env.*
+!.env.example
+.venv/
+venv/
+env/
+**/__pycache__/
+**/*.py[cod]
+**/node_modules/
+frontend/dist/
+logs/
+assets/
+docs/
+tests/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.tmp
