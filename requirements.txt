@@ -1,0 +1,7 @@
+# 后端运行依赖（Python 3.13）：Web 框架、ASGI 服务器、模型 SDK 与配置读取。
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+openai>=1.40
+python-dotenv>=1.0
+pyyaml>=6.0
+pydantic>=2.9,<3
