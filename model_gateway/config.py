@@ -21,8 +21,8 @@ except ImportError:  # dotenv 未装时的降级，仍可直接读系统环境�
 # model_gateway 目录
 GATEWAY_DIR = Path(__file__).resolve().parent
 DEFAULT_CONFIG_PATH = GATEWAY_DIR / "configs" / "providers.yaml"
-# .env 优先取项目根目录（model_gateway 的上两级），其次网关目录
-DEFAULT_ENV_PATHS = [GATEWAY_DIR.parent.parent / ".env", GATEWAY_DIR / ".env"]
+# .env 优先取项目根目录（model_gateway 的上一级 paper-book/），其次网关目录
+DEFAULT_ENV_PATHS = [GATEWAY_DIR.parent / ".env", GATEWAY_DIR / ".env"]
 
 
 @dataclass
