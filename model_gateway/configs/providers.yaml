@@ -1,0 +1,64 @@
+# 模型接入层配置（可入库）
+# 密钥只放 .env，这里通过 api_key_env 引用环境变量名，不写死任何 key。
+
+# 不传名字时默认使用的 provider
+default_provider: deepseek
+
+providers:
+  deepseek:
+    provider_class: deepseek
+    base_url: https://api.deepseek.com
+    model: deepseek-chat            # 推理模型可改 deepseek-reasoner
+    api_key_env: DEEPSEEK_API_KEY
+    enabled: true
+    capabilities:
+      vision: false
+      tool_calling: true
+      json_mode: true
+
+  qwen:
+    provider_class: qwen
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    # 攻坚用 qwen-max（对应 3.8-Max 旗舰），日常降本可换 qwen-plus（3.7-Plus）
+    model: qwen-max
+    api_key_env: QWEN_API_KEY
+    enabled: true
+    capabilities:
+      vision: true
+      tool_calling: true
+      json_mode: true
+
+  zhipu:
+    provider_class: zhipu
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    model: glm-4-plus               # 视觉任务用 glm-4v
+    api_key_env: ZHIPU_API_KEY
+    enabled: true
+    capabilities:
+      vision: true
+      tool_calling: true
+      json_mode: true
+
+  kimi:
+    provider_class: kimi
+    base_url: https://api.moonshot.cn/v1
+    model: moonshot-v1-32k
+    api_key_env: KIMI_API_KEY
+    enabled: true
+    capabilities:
+      vision: false
+      tool_calling: true
+      json_mode: true
+
+  doubao:
+    provider_class: doubao
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    model: your-endpoint-id         # 火山控制台创建推理接入点后，替换为 endpoint id
+    api_key_env: ARK_API_KEY
+    enabled: true
+    capabilities:
+      vision: true
+      tool_calling: true
+      json_mode: true
+      tts: true
+      asr: true
