@@ -1,0 +1,279 @@
+{
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\audio\\story_narration.mp3",
+    "bytes": 118944,
+    "wav_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\audio\\story_narration_16k.wav"
+  },
+  "asr": {
+    "status": "ok",
+    "engine": "vosk-small-cn",
+    "text": "清晨 小兔 朵朵 撑 着 红衣 散 走进 森林 她 看见 小松鼠 在于 里 发抖多多 带 雨伞 一道 小松鼠 头顶 两个 好朋友 一起 躲 到 大树 下 一 停 了 小松鼠 摆 一颗 松果 送给 朵朵 朵朵 开心 地 笑 了",
+    "raw": [
+      {
+        "result": [
+          {
+            "conf": 1.0,
+            "end": 0.81,
+            "start": 0.15,
+            "word": "清晨"
+          },
+          {
+            "conf": 1.0,
+            "end": 1.47,
+            "start": 1.05,
+            "word": "小兔"
+          },
+          {
+            "conf": 1.0,
+            "end": 1.83,
+            "start": 1.47,
+            "word": "朵朵"
+          },
+          {
+            "conf": 0.351753,
+            "end": 2.04,
+            "start": 1.83,
+            "word": "撑"
+          },
+          {
+            "conf": 0.682299,
+            "end": 2.16,
+            "start": 2.04,
+            "word": "着"
+          },
+          {
+            "conf": 0.837367,
+            "end": 2.49,
+            "start": 2.16,
+            "word": "红衣"
+          },
+          {
+            "conf": 0.479282,
+            "end": 2.91,
+            "start": 2.49,
+            "word": "散"
+          },
+          {
+            "conf": 1.0,
+            "end": 3.39,
+            "start": 2.97,
+            "word": "走进"
+          },
+          {
+            "conf": 1.0,
+            "end": 3.99,
+            "start": 3.39,
+            "word": "森林"
+          },
+          {
+            "conf": 0.67115,
+            "end": 4.74,
+            "start": 4.56,
+            "word": "她"
+          },
+          {
+            "conf": 1.0,
+            "end": 5.1,
+            "start": 4.74,
+            "word": "看见"
+          },
+          {
+            "conf": 1.0,
+            "end": 5.82,
+            "start": 5.1,
+            "word": "小松鼠"
+          },
+          {
+            "conf": 0.774287,
+            "end": 6.18,
+            "start": 5.82,
+            "word": "在于"
+          },
+          {
+            "conf": 0.918891,
+            "end": 6.33,
+            "start": 6.18,
+            "word": "里"
+          },
+          {
+            "conf": 1.0,
+            "end": 6.9,
+            "start": 6.33,
+            "word": "发抖"
+          }
+        ],
+        "text": "清晨 小兔 朵朵 撑 着 红衣 散 走进 森林 她 看见 小松鼠 在于 里 发抖"
+      },
+      {
+        "result": [
+          {
+            "conf": 0.417828,
+            "end": 7.89,
+            "start": 7.44,
+            "word": "多多"
+          },
+          {
+            "conf": 0.556546,
+            "end": 8.07,
+            "start": 7.89,
+            "word": "带"
+          },
+          {
+            "conf": 1.0,
+            "end": 8.58,
+            "start": 8.07,
+            "word": "雨伞"
+          },
+          {
+            "conf": 0.614134,
+            "end": 8.88,
+            "start": 8.58,
+            "word": "一道"
+          },
+          {
+            "conf": 1.0,
+            "end": 9.51,
+            "start": 8.88,
+            "word": "小松鼠"
+          },
+          {
+            "conf": 1.0,
+            "end": 10.05,
+            "start": 9.51,
+            "word": "头顶"
+          },
+          {
+            "conf": 0.676589,
+            "end": 10.95,
+            "start": 10.62,
+            "word": "两个"
+          },
+          {
+            "conf": 1.0,
+            "end": 11.67,
+            "start": 10.95,
+            "word": "好朋友"
+          },
+          {
+            "conf": 1.0,
+            "end": 12.15,
+            "start": 11.73,
+            "word": "一起"
+          },
+          {
+            "conf": 0.934263,
+            "end": 12.3,
+            "start": 12.15,
+            "word": "躲"
+          },
+          {
+            "conf": 0.770525,
+            "end": 12.45,
+            "start": 12.3,
+            "word": "到"
+          },
+          {
+            "conf": 1.0,
+            "end": 12.87,
+            "start": 12.45,
+            "word": "大树"
+          },
+          {
+            "conf": 1.0,
+            "end": 13.2,
+            "start": 12.87,
+            "word": "下"
+          },
+          {
+            "conf": 0.648973,
+            "end": 13.92,
+            "start": 13.74,
+            "word": "一"
+          },
+          {
+            "conf": 0.976363,
+            "end": 14.19,
+            "start": 13.92,
+            "word": "停"
+          },
+          {
+            "conf": 1.0,
+            "end": 14.43,
+            "start": 14.19,
+            "word": "了"
+          },
+          {
+            "conf": 1.0,
+            "end": 15.48,
+            "start": 14.7,
+            "word": "小松鼠"
+          },
+          {
+            "conf": 0.316434,
+            "end": 15.66,
+            "start": 15.48,
+            "word": "摆"
+          },
+          {
+            "conf": 0.687476,
+            "end": 15.93,
+            "start": 15.66,
+            "word": "一颗"
+          },
+          {
+            "conf": 1.0,
+            "end": 16.35,
+            "start": 15.93,
+            "word": "松果"
+          },
+          {
+            "conf": 0.940235,
+            "end": 16.71,
+            "start": 16.35,
+            "word": "送给"
+          },
+          {
+            "conf": 1.0,
+            "end": 17.22,
+            "start": 16.71,
+            "word": "朵朵"
+          },
+          {
+            "conf": 1.0,
+            "end": 18.18,
+            "start": 17.79,
+            "word": "朵朵"
+          },
+          {
+            "conf": 1.0,
+            "end": 18.6,
+            "start": 18.18,
+            "word": "开心"
+          },
+          {
+            "conf": 0.815634,
+            "end": 18.69,
+            "start": 18.6,
+            "word": "地"
+          },
+          {
+            "conf": 1.0,
+            "end": 19.05,
+            "start": 18.69,
+            "word": "笑"
+          },
+          {
+            "conf": 1.0,
+            "end": 19.29,
+            "start": 19.05,
+            "word": "了"
+          }
+        ],
+        "text": "多多 带 雨伞 一道 小松鼠 头顶 两个 好朋友 一起 躲 到 大树 下 一 停 了 小松鼠 摆 一颗 松果 送给 朵朵 朵朵 开心 地 笑 了"
+      }
+    ],
+    "char_similarity": 0.8158
+  }
+}

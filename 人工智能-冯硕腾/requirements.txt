@@ -1,0 +1,12 @@
+numpy>=1.26,<3
+Pillow>=10
+opencv-python>=4.8
+onnxruntime>=1.17
+rapidocr_onnxruntime>=1.4,<2
+requests>=2.31
+vosk>=0.3.45
+edge-tts>=7.0
+soundfile>=0.12
+srt>=3.5.3
+tqdm>=4.66
+

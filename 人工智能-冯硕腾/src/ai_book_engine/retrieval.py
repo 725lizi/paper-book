@@ -1,0 +1,286 @@
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+
+
+PUNCT_RE = re.compile(r"[\s，。！？；：、“”‘’（）()《》【】,.!?;:'\"\[\]{}<>/\\|_+=*#@%&$^-]+")
+
+
+def tokenize_cn(text: str) -> list[str]:
+    compact = PUNCT_RE.sub("", text.lower())
+    tokens = []
+    tokens.extend(compact[i : i + 2] for i in range(len(compact) - 1))
+    return [token for token in tokens if token]
+
+
+def hashed_embedding(text: str, dimensions: int = 512) -> np.ndarray:
+    """Local deterministic embedding for validating the vector-store path."""
+
+    vector = np.zeros(dimensions, dtype=np.float32)
+    for token in tokenize_cn(text):
+        bucket = int.from_bytes(
+            token.encode("utf-8")[:8].ljust(8, b"\0"),
+            "little",
+        )
+        bucket %= dimensions
+        vector[bucket] += 1.0 if bucket % 2 == 0 else -1.0
+    norm = float(np.linalg.norm(vector))
+    if norm:
+        vector /= norm
+    return vector
+
+
+@dataclass
+class SearchHit:
+    page_no: int
+    score: float
+    bm25_score: float
+    vector_score: float
+    text: str
+    event_ids: list[str]
+
+
+class HybridPageIndex:
+    def __init__(self, story_state: dict[str, Any]) -> None:
+        self.story_state = story_state
+        self.documents: list[dict[str, Any]] = []
+        self.term_frequencies: list[Counter[str]] = []
+        self.doc_lengths: list[int] = []
+        self.document_frequency: Counter[str] = Counter()
+        self.avg_length = 1.0
+        self.vectors: list[np.ndarray] = []
+        self._build()
+
+    def _build(self) -> None:
+        events_by_page: dict[int, list[dict[str, Any]]] = {}
+        for event in self.story_state["events"]:
+            events_by_page.setdefault(int(event["page_no"]), []).append(event)
+        for page in self.story_state["pages"]:
+            page_no = int(page["page_no"])
+            event_text = " ".join(
+                str(event.get("summary", ""))
+                for event in events_by_page.get(page_no, [])
+            )
+            segments = []
+            for segment in [
+                str(page["ocr"].get("text", "")),
+                str(page["understanding"].get("summary", "")),
+                str(page["understanding"].get("scene", "")),
+                str(page["understanding"].get("action", "")),
+                event_text,
+            ]:
+                clean = segment.strip()
+                if clean and clean not in segments:
+                    segments.append(clean)
+            text = " ".join(segments)
+            tokens = tokenize_cn(text)
+            tf = Counter(tokens)
+            self.documents.append(
+                {
+                    "page_no": page_no,
+                    "text": text,
+                    "event_ids": [
+                        event["event_id"] for event in events_by_page.get(page_no, [])
+                    ],
+                }
+            )
+            self.term_frequencies.append(tf)
+            self.doc_lengths.append(len(tokens))
+            self.document_frequency.update(set(tokens))
+            self.vectors.append(hashed_embedding(text))
+        if self.doc_lengths:
+            self.avg_length = sum(self.doc_lengths) / len(self.doc_lengths)
+
+    def search(
+        self,
+        query: str,
+        top_k: int = 3,
+        preferred_pages: list[int] | None = None,
+    ) -> list[SearchHit]:
+        query_tokens = tokenize_cn(query)
+        if not query_tokens:
+            return []
+        query_compact = PUNCT_RE.sub("", query.lower())
+        query_vector = hashed_embedding(query)
+        k1 = 1.5
+        b = 0.75
+        total_docs = len(self.documents)
+        scored: list[SearchHit] = []
+        for doc, tf, length in zip(
+            self.documents,
+            self.term_frequencies,
+            self.doc_lengths,
+        ):
+            bm25_score = 0.0
+            for token in query_tokens:
+                frequency = tf.get(token, 0)
+                if not frequency:
+                    continue
+                df = self.document_frequency[token]
+                idf = math.log(1 + (total_docs - df + 0.5) / (df + 0.5))
+                denominator = frequency + k1 * (1 - b + b * length / self.avg_length)
+                bm25_score += idf * frequency * (k1 + 1) / denominator
+            vector_score = float(
+                np.dot(query_vector, self.vectors[len(scored)])
+            )
+            compact_doc = PUNCT_RE.sub("", doc["text"].lower())
+            phrase_bonus = 0.0
+            for start in range(len(query_compact)):
+                span = min(8, len(query_compact) - start)
+                while span >= 2:
+                    phrase = query_compact[start : start + span]
+                    if phrase in compact_doc:
+                        phrase_bonus = max(
+                            phrase_bonus,
+                            min(0.8, 0.12 * span),
+                        )
+                        break
+                    span -= 1
+            score = bm25_score + 0.55 * vector_score + phrase_bonus
+            if preferred_pages and doc["page_no"] in preferred_pages:
+                score += 1.3
+            scored.append(
+                SearchHit(
+                    page_no=doc["page_no"],
+                    score=round(score, 6),
+                    bm25_score=round(bm25_score, 6),
+                    vector_score=round(vector_score, 6),
+                    text=doc["text"],
+                    event_ids=doc["event_ids"],
+                )
+            )
+        return sorted(scored, key=lambda row: (-row.score, row.page_no))[:top_k]
+
+
+class ConversationMemory:
+    def __init__(self) -> None:
+        self.current_character: str | None = None
+        self.current_page: int | None = None
+        self.turns: list[dict[str, Any]] = []
+
+    def rewrite_query(self, query: str) -> str:
+        if any(word in query for word in ["她", "他", "它"]):
+            if self.current_character:
+                return f"{self.current_character} {query}"
+        return query
+
+    def remember(
+        self,
+        query: str,
+        answer: dict[str, Any],
+        preferred_page: int | None,
+    ) -> None:
+        characters = answer.get("characters", [])
+        if characters:
+            self.current_character = characters[0]
+        if preferred_page is not None:
+            self.current_page = preferred_page
+        self.turns.append(
+            {
+                "query": query,
+                "answer": answer.get("answer"),
+                "preferred_page": preferred_page,
+                "current_character": self.current_character,
+            }
+        )
+
+
+def _clips_for_pages(story_state: dict[str, Any], page_nos: list[int]) -> list[dict]:
+    clips = []
+    for shot in story_state["shots"]:
+        if int(shot["page_no"]) in page_nos:
+            clips.append(
+                {
+                    "shot_id": shot["shot_id"],
+                    "page_no": shot["page_no"],
+                    "start": shot["start"],
+                    "end": shot["end"],
+                }
+            )
+    return clips
+
+
+def answer_question(
+    story_state: dict[str, Any],
+    index: HybridPageIndex,
+    query: str,
+    memory: ConversationMemory | None = None,
+) -> dict[str, Any]:
+    rewritten = memory.rewrite_query(query) if memory else query
+    preferred = [memory.current_page] if memory and memory.current_page else None
+    hits = index.search(rewritten, top_k=3, preferred_pages=preferred)
+    positive_hits = [hit for hit in hits if hit.score > 0.02]
+    is_cause_question = any(word in query for word in ["为什么", "原因", "前因"])
+    if is_cause_question and positive_hits:
+        anchor = positive_hits[0]
+        evidence_pages = [anchor.page_no]
+        for hit in positive_hits[1:]:
+            if (
+                abs(hit.page_no - anchor.page_no) <= 1
+                and hit.score >= anchor.score * 0.55
+            ):
+                evidence_pages.append(hit.page_no)
+                break
+    else:
+        evidence_pages = [hit.page_no for hit in positive_hits[:1]]
+    if not evidence_pages and story_state["pages"]:
+        evidence_pages = [story_state["pages"][0]["page_no"]]
+
+    evidence_rows = [
+        page for page in story_state["pages"] if page["page_no"] in evidence_pages
+    ]
+    characters: list[str] = []
+    for page in evidence_rows:
+        for character in page["understanding"].get("characters", []):
+            if character not in characters:
+                characters.append(character)
+
+    if "为什么" in query or "原因" in query:
+        answer_text = "；".join(
+            str(page["understanding"].get("summary", ""))
+            for page in evidence_rows
+        )
+    elif any(word in query for word in ["哪一页", "哪里", "片段"]):
+        answer_text = "相关内容位于第" + "、".join(
+            str(page) for page in evidence_pages
+        ) + "页，已返回对应视频片段。"
+    else:
+        answer_text = "；".join(
+            str(page["understanding"].get("summary", ""))
+            for page in evidence_rows
+        )
+
+    confidence = 0.0
+    if hits:
+        confidence = min(0.95, 0.45 + hits[0].score / 8)
+    result = {
+        "query": query,
+        "rewritten_query": rewritten,
+        "answer": answer_text or "当前绘本中没有检索到足够证据。",
+        "evidence_pages": evidence_pages,
+        "video_clips": _clips_for_pages(story_state, evidence_pages),
+        "characters": characters,
+        "confidence": round(confidence, 3),
+        "generator": "offline_extractive_baseline",
+        "retrieval": {
+            "top_hits": [
+                {
+                    "page_no": hit.page_no,
+                    "score": hit.score,
+                    "bm25": hit.bm25_score,
+                    "vector": hit.vector_score,
+                }
+                for hit in hits
+            ]
+        },
+    }
+    if memory:
+        memory.remember(query, result, preferred_page=evidence_pages[0] if evidence_pages else None)
+    return result
+

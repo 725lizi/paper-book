@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+models/vosk-model-*/
+*.egg-info/
+.pytest_cache/
+

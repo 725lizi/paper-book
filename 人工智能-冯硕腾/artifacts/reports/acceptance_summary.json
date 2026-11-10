@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 11.109,
+  "sample_pages": 3,
+  "ocr_pages": 3,
+  "ocr_chars": 79,
+  "ocr_char_accuracy": 0.9942,
+  "story_pages": 3,
+  "qa_cases": 4,
+  "qa_with_evidence": 4,
+  "qa_evidence_hit_rate": 1.0,
+  "grounding_iou": 0.5612,
+  "grounding_ambiguous": false,
+  "tts_status": "ok",
+  "tts_audio": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\audio\\story_narration.mp3",
+  "asr_status": "ok",
+  "asr_engine": "vosk-small-cn",
+  "asr_char_similarity": 0.8158,
+  "understanding_modes": {
+    "ocr_pages": 3,
+    "vlm_pages": 0,
+    "fallback_pages": 3
+  },
+  "artifacts_root": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts"
+}

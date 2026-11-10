@@ -1,0 +1,37 @@
+{
+  "ocr": {
+    "baseline": "rapidocr_onnxruntime",
+    "production_upgrade": "paddleocr_or_vlm_assisted"
+  },
+  "vlm": {
+    "provider": "openai_compatible",
+    "base_url_env": "VLM_BASE_URL",
+    "api_key_env": "VLM_API_KEY",
+    "model_env": "VLM_MODEL",
+    "recommended_family": "Qwen-VL, InternVL or MiniCPM-V after license and device review"
+  },
+  "story_llm": {
+    "provider": "deepseek",
+    "base_url_env": "DEEPSEEK_BASE_URL",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "model_env": "DEEPSEEK_MODEL"
+  },
+  "asr": {
+    "baseline": "vosk-small-cn",
+    "production_upgrade": "SenseVoice, Paraformer or Whisper-family after deployment test"
+  },
+  "tts": {
+    "baseline": "edge-tts",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "production_upgrade": "license-safe local TTS after offline test"
+  },
+  "retrieval": {
+    "local": "character bigram BM25 + hashed vector store",
+    "production_upgrade": "BGE/GTE embedding + BM25 hybrid + structured story graph"
+  },
+  "grounding": {
+    "local": "outline candidates + click-aware scoring",
+    "production_upgrade": "RT-DETR/YOLO + SAM-family instance masks"
+  }
+}
+
