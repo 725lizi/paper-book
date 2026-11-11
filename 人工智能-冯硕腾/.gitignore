@@ -6,4 +6,6 @@ models/vosk-model-*/
 *.egg-info/
 .pytest_cache/
 artifacts/m1/pdf_check/
+artifacts/m4/audio_uploads/
+artifacts/m4/touch/
 

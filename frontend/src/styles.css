@@ -836,6 +836,59 @@ textarea:disabled {
   pointer-events: none;
 }
 
+.touch-box {
+  position: absolute;
+  border: 3px solid #22a06b;
+  border-radius: 6px;
+  background: rgba(34, 160, 107, 0.12);
+  box-shadow: 0 0 0 9999px rgba(20, 40, 30, 0.04);
+  pointer-events: none;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.history-turn {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.history-modality,
+.video-chip {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.video-chip {
+  background: #fff0d9;
+  color: #8c5a11;
+}
+
+.btn-danger {
+  border-color: #d95a4c;
+  background: #d95a4c;
+  color: #fff;
+}
+
+.warning-text {
+  color: #a34d12;
+  font-weight: 700;
+}
+
 @media (max-width: 980px) {
   .touch-layout,
   .m1-page-card {
