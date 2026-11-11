@@ -10,6 +10,7 @@ from .m1.contracts import json_schema
 from .m1.model_gateway import DeepSeekFlashModel
 from .m1.pipeline import build_m1_from_manifest, build_m1_from_source
 from .m4.benchmark import run_benchmark, write_report
+from .m2.generator import build_story_package
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
@@ -45,6 +46,10 @@ def main() -> None:
     schema.add_argument('--output', type=Path, default=DEFAULT_M1_OUTPUT / 'm1.schema.json')
     sub.add_parser('smoke-deepseek', help='验证DeepSeek-V4.1 Flash工厂配置')
     sub.add_parser('evaluation-status', help='显示评测接口准备状态')
+    story = sub.add_parser('m2-build', help='生成儿童故事和分镜交接包')
+    story.add_argument('--input-m1', type=Path, default=DEFAULT_M1_OUTPUT / 'sample_book.json')
+    story.add_argument('--output-dir', type=Path, default=PACKAGE_ROOT / 'artifacts' / 'm2')
+    story.add_argument('--no-deepseek', action='store_true')
     benchmark = sub.add_parser('m4-benchmark', help='运行M5基线评测')
     benchmark.add_argument(
         '--audio-wav',
@@ -67,6 +72,17 @@ def main() -> None:
     if args.command == 'schema':
         write_json(args.output.resolve(), json_schema())
         print(args.output.resolve())
+        return
+    if args.command == 'm2-build':
+        state = json.loads(args.input_m1.read_text(encoding='utf-8'))
+        package = build_story_package(state, args.output_dir.resolve(), use_deepseek=not args.no_deepseek)
+        print(json.dumps({
+            'title': package['story']['title'],
+            'shots': len(package['story']['shots']),
+            'generator': package['generator'],
+            'quality': package['quality'],
+            'output_dir': str(args.output_dir.resolve()),
+        }, ensure_ascii=False, indent=2))
         return
     if args.command == 'smoke-deepseek':
         try:

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getM1Demo } from '../api/client.js'
+import { getM1Demo, getM2Demo } from '../api/client.js'
 
 
 function percent(value) {
@@ -9,12 +9,19 @@ function percent(value) {
 
 export default function Read() {
   const [demo, setDemo] = useState(null)
+  const [story, setStory] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
-    getM1Demo({ signal: controller.signal })
-      .then(setDemo)
+    Promise.all([
+      getM1Demo({ signal: controller.signal }),
+      getM2Demo({ signal: controller.signal }),
+    ])
+      .then(([m1Data, m2Data]) => {
+        setDemo(m1Data)
+        setStory(m2Data)
+      })
       .catch((reason) => {
         if (reason?.name !== 'AbortError') {
           setError(reason?.message || 'M1演示数据加载失败')
@@ -106,6 +113,29 @@ export default function Read() {
               </article>
             ))}
           </div>
+
+          {story && (
+            <section className='card story-package'>
+              <div className='section-head'>
+                <div>
+                  <p className='eyebrow'>M2故事与分镜</p>
+                  <h3>{story.story.title}</h3>
+                </div>
+                <span className='stream-badge'>{story.quality.status}</span>
+              </div>
+              <p className='lead'>{story.story.story_text}</p>
+              <div className='shot-timeline'>
+                {story.story.shots.map((shot) => (
+                  <article className='shot-card' key={shot.shot_id}>
+                    <strong>{shot.shot_id} · 第{shot.page_no}页</strong>
+                    <span>{shot.start}s–{shot.end}s</span>
+                    <p>{shot.narration}</p>
+                    <p className='muted'>{shot.visual_prompt}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className='card sample-qa'>
             <p className='eyebrow'>样例问答 · 有证据再回答</p>

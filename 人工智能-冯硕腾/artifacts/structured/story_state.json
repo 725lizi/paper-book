@@ -50,7 +50,7 @@
           }
         ],
         "text": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠在雨里发抖",
-        "elapsed_seconds": 0.9827
+        "elapsed_seconds": 1.0922
       },
       "understanding": {
         "summary": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -100,7 +100,7 @@
           }
         ],
         "text": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大树下。",
-        "elapsed_seconds": 1.0034
+        "elapsed_seconds": 1.1127
       },
       "understanding": {
         "summary": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
@@ -151,7 +151,7 @@
           }
         ],
         "text": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑了。",
-        "elapsed_seconds": 0.9745
+        "elapsed_seconds": 1.0825
       },
       "understanding": {
         "summary": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",

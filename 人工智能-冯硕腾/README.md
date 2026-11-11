@@ -113,3 +113,5 @@ python -m ai_book_engine.m1_cli sample
 
 M5基线评测和启动命令见 `docs/M5_基线评测.md`。
 
+M2故事和吴宇婷分镜交接包见 `docs/M2_故事分镜说明.md`。
+

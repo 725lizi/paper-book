@@ -327,6 +327,12 @@ export async function getM1Demo({ signal } = {}) {
   return readJson(response, 'M1演示数据解析失败。')
 }
 
+export async function getM2Demo({ signal } = {}) {
+  const response = await fetchWithTimeout(buildUrl('/api/m2/demo'), { signal }, 15000)
+  await assertOk(response)
+  return readJson(response, 'M2故事分镜解析失败。')
+}
+
 export async function getM4Demo({ signal } = {}) {
   const response = await fetchWithTimeout(buildUrl('/api/m4/demo'), { signal }, 15000)
   await assertOk(response)
