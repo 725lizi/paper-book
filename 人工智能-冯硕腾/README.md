@@ -84,3 +84,15 @@ $env:VLM_MODEL = 视觉语言模型名称
 
 详细验收说明见 `docs/04_队长验收说明.md`。
 
+## M1内容理解
+
+M1的PDF/图片入库、OCR校验、VLM画面理解、跨页角色消歧、图文绑定和结构化叙事已经
+接入，见 `docs/M1_内容理解实施说明.md`。公开样图验证：
+
+```powershell
+$env:PYTHONPATH=src
+python -m ai_book_engine.m1_cli sample
+```
+
+官方评测接口仍在确认，预留说明见 `docs/M1_评测接口待定.md`。
+

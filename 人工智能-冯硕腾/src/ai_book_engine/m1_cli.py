@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+from .io_utils import write_json
+from .m1.contracts import json_schema
+from .m1.model_gateway import DeepSeekFlashModel
+from .m1.pipeline import build_m1_from_manifest, build_m1_from_source
+
+
+PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MANIFEST = PACKAGE_ROOT / 'artifacts' / 'samples' / 'manifest.json'
+DEFAULT_M1_OUTPUT = PACKAGE_ROOT / 'artifacts' / 'm1'
+
+
+def summary(result: dict) -> dict:
+    return {
+        'book_id': result['book']['book_id'],
+        'pages': len(result['pages']),
+        'characters': len(result['story']['characters']),
+        'events': len(result['story']['events']),
+        'quality': result['quality'],
+        'vlm': result['provenance']['vlm'],
+        'reasoning': result['provenance']['reasoning'],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description='M1 OCR/VLM内容理解流水线')
+    sub = parser.add_subparsers(dest='command', required=True)
+    sample = sub.add_parser('sample', help='运行公开样图固定验证')
+    sample.add_argument('--manifest', type=Path, default=DEFAULT_MANIFEST)
+    sample.add_argument('--output', type=Path, default=DEFAULT_M1_OUTPUT / 'sample_book.json')
+    ingest = sub.add_parser('ingest', help='处理真实PDF或图片目录')
+    ingest.add_argument('--input', type=Path, required=True)
+    ingest.add_argument('--output-dir', type=Path, default=DEFAULT_M1_OUTPUT)
+    ingest.add_argument('--dpi', type=int, default=200)
+    ingest.add_argument('--vlm-provider')
+    ingest.add_argument('--vlm-model')
+    schema = sub.add_parser('schema', help='导出M1 JSON Schema')
+    schema.add_argument('--output', type=Path, default=DEFAULT_M1_OUTPUT / 'm1.schema.json')
+    sub.add_parser('smoke-deepseek', help='验证DeepSeek-V4.1 Flash工厂配置')
+    sub.add_parser('evaluation-status', help='显示评测接口准备状态')
+    args = parser.parse_args()
+    if args.command == 'sample':
+        result = build_m1_from_manifest(args.manifest.resolve(), args.output.resolve())
+        print(json.dumps(summary(result), ensure_ascii=False, indent=2))
+        return
+    if args.command == 'ingest':
+        result = build_m1_from_source(
+            args.input.resolve(), args.output_dir.resolve(), args.dpi,
+            args.vlm_provider, args.vlm_model,
+        )
+        print(json.dumps(summary(result), ensure_ascii=False, indent=2))
+        return
+    if args.command == 'schema':
+        write_json(args.output.resolve(), json_schema())
+        print(args.output.resolve())
+        return
+    if args.command == 'smoke-deepseek':
+        try:
+            model = DeepSeekFlashModel()
+        except Exception as exc:
+            print(json.dumps({
+                'status': 'not_configured',
+                'detail': f'{type(exc).__name__}: {exc}',
+                'required_env': 'DEEPSEEK_API_KEY',
+            }, ensure_ascii=False, indent=2))
+            raise SystemExit(2)
+        try:
+            print(json.dumps(model.smoke(), ensure_ascii=False, indent=2))
+        finally:
+            model.close()
+        return
+    print(json.dumps({
+        'status': 'pending',
+        'endpoint_configured': bool(os.getenv('M1_EVALUATION_ENDPOINT')),
+        'required_env': ['M1_EVALUATION_ENDPOINT', 'M1_EVALUATION_TOKEN'],
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
+

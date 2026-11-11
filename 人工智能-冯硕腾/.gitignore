@@ -5,4 +5,5 @@ __pycache__/
 models/vosk-model-*/
 *.egg-info/
 .pytest_cache/
+artifacts/m1/pdf_check/
 
