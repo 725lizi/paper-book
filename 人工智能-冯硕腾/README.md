@@ -111,3 +111,5 @@ python -m ai_book_engine.m1_cli sample
 文字/语音问答、证据与视频片段定位、浏览器TTS、真实点击坐标和共享会话历史已接入，
 详见 `docs/M4_实时交互说明.md`。
 
+M5基线评测和启动命令见 `docs/M5_基线评测.md`。
+

@@ -2,9 +2,9 @@
   "tts": {
     "engine": "edge-tts",
     "voice": "zh-CN-XiaoxiaoNeural",
-    "path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\outputs\\人工智能+冯硕腾\\artifacts\\audio\\story_narration.mp3",
+    "path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\audio\\story_narration.mp3",
     "bytes": 118944,
-    "wav_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\outputs\\人工智能+冯硕腾\\artifacts\\audio\\story_narration_16k.wav"
+    "wav_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\audio\\story_narration_16k.wav"
   },
   "asr": {
     "status": "ok",

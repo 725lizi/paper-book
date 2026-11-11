@@ -9,6 +9,7 @@ from .io_utils import write_json
 from .m1.contracts import json_schema
 from .m1.model_gateway import DeepSeekFlashModel
 from .m1.pipeline import build_m1_from_manifest, build_m1_from_source
+from .m4.benchmark import run_benchmark, write_report
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
@@ -44,6 +45,13 @@ def main() -> None:
     schema.add_argument('--output', type=Path, default=DEFAULT_M1_OUTPUT / 'm1.schema.json')
     sub.add_parser('smoke-deepseek', help='验证DeepSeek-V4.1 Flash工厂配置')
     sub.add_parser('evaluation-status', help='显示评测接口准备状态')
+    benchmark = sub.add_parser('m4-benchmark', help='运行M5基线评测')
+    benchmark.add_argument(
+        '--audio-wav',
+        type=Path,
+        default=PACKAGE_ROOT / 'artifacts' / 'm4' / 'm5_query_16k.wav',
+    )
+    benchmark.add_argument('--output-dir', type=Path, default=DEFAULT_M1_OUTPUT)
     args = parser.parse_args()
     if args.command == 'sample':
         result = build_m1_from_manifest(args.manifest.resolve(), args.output.resolve())
@@ -74,6 +82,17 @@ def main() -> None:
             print(json.dumps(model.smoke(), ensure_ascii=False, indent=2))
         finally:
             model.close()
+        return
+    if args.command == 'm4-benchmark':
+        report = run_benchmark(PACKAGE_ROOT, args.audio_wav.resolve())
+        json_path, md_path = write_report(report, args.output_dir.resolve())
+        print(json.dumps({
+            'json': str(json_path),
+            'markdown': str(md_path),
+            'answer_accuracy': report['qa']['answer_accuracy'],
+            'touch_correct': report['touch']['correct'],
+            'voice': report['voice'],
+        }, ensure_ascii=False, indent=2))
         return
     print(json.dumps({
         'status': 'pending',

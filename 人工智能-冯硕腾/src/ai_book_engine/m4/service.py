@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import tempfile
+import time
 import wave
 from pathlib import Path
 from typing import Any
@@ -52,20 +53,27 @@ class M4DemoService:
                 'touch_grounding': True,
                 'multimodal_history': True,
             },
+            'targets': {
+                'answer_accuracy': 0.60,
+                'speech_to_first_audio_seconds': 2.0,
+            },
             'notice': 'M4公开样图演示：视频时间段由分镜表定位，正式视频待M3生成',
         }
 
     def ask_text(self, session_id: str, question: str) -> dict[str, Any]:
+        started = time.perf_counter()
         memory = self.sessions.memory(session_id)
         result = answer_question(self.story_state, self.index, question, memory=memory)
+        elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         result['session_id'] = session_id
         result['input_modality'] = 'text'
         result['answer_text_for_tts'] = result['answer']
+        result['timing_ms'] = {'retrieval': elapsed_ms, 'total': elapsed_ms}
         self.sessions.append(
             session_id,
             'text',
             {'question': question},
-            {'answer': result['answer'], 'evidence_pages': result['evidence_pages'], 'video_clips': result['video_clips']},
+            {'answer': result['answer'], 'evidence_pages': result['evidence_pages'], 'video_clips': result['video_clips'], 'timing_ms': result['timing_ms']},
         )
         return result
 
@@ -95,7 +103,9 @@ class M4DemoService:
     def ask_audio(self, session_id: str, audio_base64: str) -> dict[str, Any]:
         if not self.vosk_model.exists():
             raise M4Unavailable('Vosk中文模型未安装，请先运行models/download_models.py')
+        started = time.perf_counter()
         wav_path = self._decode_wav(audio_base64)
+        asr_started = time.perf_counter()
         try:
             asr = recognize_vosk(wav_path, self.vosk_model)
         finally:
@@ -106,7 +116,10 @@ class M4DemoService:
         question = asr.get('text', '').replace(' ', '')
         if not question:
             raise ValueError('语音中没有识别出有效文字')
+        asr_ms = round((time.perf_counter() - asr_started) * 1000, 2)
         result = self.ask_text(session_id, question)
+        result['timing_ms']['asr'] = asr_ms
+        result['timing_ms']['speech_total'] = round((time.perf_counter() - started) * 1000, 2)
         result['input_modality'] = 'voice'
         result['asr'] = asr
         result['original_question'] = question
@@ -114,9 +127,11 @@ class M4DemoService:
         if turns:
             turns[-1]['modality'] = 'voice'
             turns[-1]['user']['asr_text'] = question
+            turns[-1]['assistant']['timing_ms'] = result['timing_ms']
         return result
 
     def touch(self, session_id: str, page_no: int, x: float, y: float) -> dict[str, Any]:
+        started = time.perf_counter()
         page = next((p for p in self.story_state['pages'] if int(p['page_no']) == int(page_no)), None)
         if page is None:
             raise ValueError(f'不存在第{page_no}页')
@@ -133,6 +148,7 @@ class M4DemoService:
         result['page_no'] = page_no
         result['session_id'] = session_id
         result['input_modality'] = 'touch'
+        result['timing_ms'] = {'total': round((time.perf_counter() - started) * 1000, 2)}
         expected = self.manifest.get('click_case') if page_no == 1 else None
         if expected:
             cx = (expected['expected_bbox'][0] + expected['expected_bbox'][2]) / 2
@@ -143,7 +159,7 @@ class M4DemoService:
             session_id,
             'touch',
             {'page_no': page_no, 'x': x, 'y': y},
-            {'selected': result.get('selected'), 'target_name': result.get('target_name')},
+            {'selected': result.get('selected'), 'target_name': result.get('target_name'), 'timing_ms': result['timing_ms']},
         )
         return result
 
