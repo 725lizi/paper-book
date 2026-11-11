@@ -1,63 +1,127 @@
-// 阅读页占位：说明后续绘本识别、讲读生成与亲子共读的产品入口。
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getM1Demo } from '../api/client.js'
 
-const FEATURES = [
-  {
-    icon: '📷',
-    title: '拍照 / 翻页识别',
-    description:
-      '用平板摄像头拍下纸质绘本的当前页，识别页码、画面与文字，自动对齐阅读进度。',
-  },
-  {
-    icon: '🧠',
-    title: '图文理解',
-    description:
-      '结合 OCR 与视觉模型，提取角色、场景、情节和情绪，为后续讲读提供结构化素材。',
-  },
-  {
-    icon: '🎙️',
-    title: '讲读与提问',
-    description:
-      '按孩子年龄生成温柔讲解、互动问题和延伸故事，并通过 TTS 朗读出来。',
-  },
-  {
-    icon: '🧩',
-    title: '亲子共读任务',
-    description:
-      '每页给一个小任务或小游戏，读完后给出鼓励，记录今天一起读过的绘本。',
-  },
-]
+
+function percent(value) {
+  return typeof value === 'number' ? `${(value * 100).toFixed(1)}%` : '待测'
+}
 
 export default function Read() {
+  const [demo, setDemo] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    getM1Demo({ signal: controller.signal })
+      .then(setDemo)
+      .catch((reason) => {
+        if (reason?.name !== 'AbortError') {
+          setError(reason?.message || 'M1演示数据加载失败')
+        }
+      })
+    return () => controller.abort()
+  }, [])
+
   return (
-    <section className="page-stack">
-      <header className="card hero">
-        <p className="eyebrow">Read · 阅读</p>
-        <h2>把纸质绘本变成会说话的伙伴</h2>
-        <p className="lead">
-          这里是阅读主流程的占位页。后续会接入拍照/翻页识别、图文理解、讲读生成与朗读；
-          当前先用对话页验证前后端链路是否打通。
+    <section className='page-stack'>
+      <header className='card hero'>
+        <p className='eyebrow'>Read · 内容理解</p>
+        <h2>一页纸，变成可检索的故事</h2>
+        <p className='lead'>
+          公开样图已经走通 OCR 提字、画面理解、角色识别、图文对应和叙事排序。
+          这不是固定的前端假数据，而是后端读取 M1 的实际结构化结果。
         </p>
-        <div className="hero-actions">
-          <Link className="btn btn-primary" to="/chat">
-            去对话页试试
+        <div className='hero-actions'>
+          <Link className='btn btn-primary' to='/touch'>
+            继续体验触控
           </Link>
-          <span className="placeholder-chip">阅读主流程 · 开发中</span>
+          <Link className='btn btn-ghost' to='/chat'>
+            用语音问答
+          </Link>
+          <span className='placeholder-chip'>校赛演示 · 公开样图</span>
         </div>
       </header>
 
-      <div className="card-grid">
-        {FEATURES.map((feature) => (
-          <article className="card feature-card" key={feature.title}>
-            <span className="feature-icon" aria-hidden="true">
-              {feature.icon}
-            </span>
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-            <span className="placeholder-chip">后续接入</span>
-          </article>
-        ))}
-      </div>
+      {error && <div className='backend-banner'>{error}</div>}
+      {!demo && !error && <div className='card empty-state'>正在读取 M1 结果……</div>}
+
+      {demo && (
+        <>
+          <div className='demo-metrics'>
+            <article className='card metric-card'>
+              <strong>{demo.metrics.page_count}</strong>
+              <span>页面</span>
+            </article>
+            <article className='card metric-card'>
+              <strong>{demo.metrics.character_count}</strong>
+              <span>稳定角色</span>
+            </article>
+            <article className='card metric-card'>
+              <strong>{percent(demo.metrics.ocr_char_accuracy)}</strong>
+              <span>OCR 字符相似度</span>
+            </article>
+            <article className='card metric-card'>
+              <strong>{percent(demo.metrics.qa_evidence_hit_rate)}</strong>
+              <span>问答证据命中</span>
+            </article>
+          </div>
+
+          <section className='story-strip card'>
+            <span className='eyebrow'>叙事顺序</span>
+            <div className='sequence-row'>
+              {demo.sequence.map((item, index) => (
+                <div className='sequence-node' key={item}>
+                  <strong>{item}</strong>
+                  <span>{index === demo.sequence.length - 1 ? '结尾' : '下一页'}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className='m1-page-grid'>
+            {demo.pages.map((page) => (
+              <article className='card m1-page-card' key={page.page_no}>
+                <img
+                  className='m1-page-image'
+                  src={page.image_url}
+                  alt={`公开样图第${page.page_no}页`}
+                />
+                <div className='m1-page-body'>
+                  <div className='section-head compact'>
+                    <h3>{page.narrative_order} · 第 {page.page_no} 页</h3>
+                    <span className='stream-badge'>OCR {percent(page.confidence_avg)}</span>
+                  </div>
+                  <p><strong>原页文字：</strong>{page.text}</p>
+                  <p><strong>画面理解：</strong>{page.summary}</p>
+                  <p className='muted'>场景：{page.scene?.name || '未识别'}</p>
+                  <div className='character-tags'>
+                    {page.characters.map((character) => (
+                      <span className='chip' key={character.visual_instance_id}>
+                        {character.name} · {character.visual_instance_id}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <section className='card sample-qa'>
+            <p className='eyebrow'>样例问答 · 有证据再回答</p>
+            {demo.qa.map((item) => (
+              <div className='sample-qa-row' key={item.query}>
+                <strong>{item.query}</strong>
+                <p>{item.answer}</p>
+                <span className='muted'>
+                  证据页：{item.evidence_pages.join('、')} · 置信度 {percent(item.confidence)}
+                </span>
+              </div>
+            ))}
+            <p className='muted'>{demo.notice}</p>
+          </section>
+        </>
+      )}
     </section>
   )
 }

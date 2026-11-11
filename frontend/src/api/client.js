@@ -311,3 +311,18 @@ export async function streamChat(message, onChunk, { signal } = {}) {
 
   return fullText
 }
+
+export async function getM1Demo({ signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m1/demo'),
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal,
+    },
+    15000,
+  )
+  await assertOk(response)
+  return readJson(response, 'M1演示数据解析失败。')
+}
