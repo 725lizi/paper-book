@@ -1,0 +1,31 @@
+{
+  "note": "官方口径（2026-11-11 队内转达）：网页版、在自己电脑浏览器演示；延迟目标 2 秒，计时口径为「话音结束（松开说话按钮/检测到静音结束）→ TTS 首音（浏览器真正出声）」。本表按 p95 判定；若队内确认改按典型值/均值，把 official.stat 改成 mean 或 p50 即可，代码不用动。分环节官方阈值仍未公布，official 下各环节保持 null，报表显示“分环节阈值未公布”。",
+  "official": {
+    "source": "赛题方 2026-11-11 答复（队内转达）",
+    "metric": "eos_to_first_audio",
+    "stat": "p95",
+    "e2e_voice": 2000,
+    "capture": null,
+    "asr": null,
+    "normalize": null,
+    "retrieve": null,
+    "llm": null,
+    "tts_first_byte": null,
+    "tts_done": null,
+    "playback": null,
+    "render": null,
+    "tap_to_paint": null
+  },
+  "internal": {
+    "source": "本队开发期分环节 p95 预算（非官方），单位毫秒；各环节分别考核、不做加总（p95 不可相加），端到端仍以 official.e2e_voice 为准",
+    "e2e_voice": 2000,
+    "asr": 600,
+    "normalize": 50,
+    "retrieve": 400,
+    "llm": 1500,
+    "tts_first_byte": 500,
+    "playback": 400,
+    "tap_to_paint": 100
+  },
+  "updated_at": "2026-11-11"
+}
