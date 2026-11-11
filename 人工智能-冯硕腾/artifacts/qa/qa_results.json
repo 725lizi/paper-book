@@ -1,0 +1,185 @@
+[
+  {
+    "query": "小兔朵朵为什么把雨伞分给小松鼠？",
+    "rewritten_query": "小兔朵朵为什么把雨伞分给小松鼠？",
+    "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+    "evidence_pages": [
+      1,
+      2
+    ],
+    "video_clips": [
+      {
+        "shot_id": "shot_01",
+        "page_no": 1,
+        "start": 0.0,
+        "end": 6.0
+      },
+      {
+        "shot_id": "shot_02",
+        "page_no": 2,
+        "start": 6.0,
+        "end": 12.0
+      }
+    ],
+    "characters": [
+      "小兔朵朵",
+      "小松鼠"
+    ],
+    "confidence": 0.95,
+    "generator": "offline_extractive_baseline",
+    "retrieval": {
+      "top_hits": [
+        {
+          "page_no": 1,
+          "score": 5.037024,
+          "bm25": 4.13494,
+          "vector": 0.767424
+        },
+        {
+          "page_no": 2,
+          "score": 3.648575,
+          "bm25": 2.796991,
+          "vector": 0.89379
+        },
+        {
+          "page_no": 3,
+          "score": 1.547209,
+          "bm25": 0.743728,
+          "vector": 0.806329
+        }
+      ]
+    }
+  },
+  {
+    "query": "小松鼠送给朵朵什么礼物？",
+    "rewritten_query": "小松鼠送给朵朵什么礼物？",
+    "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+    "evidence_pages": [
+      3
+    ],
+    "video_clips": [
+      {
+        "shot_id": "shot_03",
+        "page_no": 3,
+        "start": 12.0,
+        "end": 18.0
+      }
+    ],
+    "characters": [
+      "小兔朵朵",
+      "小松鼠"
+    ],
+    "confidence": 0.95,
+    "generator": "offline_extractive_baseline",
+    "retrieval": {
+      "top_hits": [
+        {
+          "page_no": 3,
+          "score": 4.516509,
+          "bm25": 3.626045,
+          "vector": 0.746298
+        },
+        {
+          "page_no": 1,
+          "score": 2.646831,
+          "bm25": 0.651938,
+          "vector": 0.608898
+        },
+        {
+          "page_no": 2,
+          "score": 1.230898,
+          "bm25": 0.605886,
+          "vector": 0.48184
+        }
+      ]
+    }
+  },
+  {
+    "query": "雨停以后发生了什么？",
+    "rewritten_query": "雨停以后发生了什么？",
+    "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+    "evidence_pages": [
+      3
+    ],
+    "video_clips": [
+      {
+        "shot_id": "shot_03",
+        "page_no": 3,
+        "start": 12.0,
+        "end": 18.0
+      }
+    ],
+    "characters": [
+      "小兔朵朵",
+      "小松鼠"
+    ],
+    "confidence": 0.846,
+    "generator": "offline_extractive_baseline",
+    "retrieval": {
+      "top_hits": [
+        {
+          "page_no": 3,
+          "score": 3.169445,
+          "bm25": 1.441159,
+          "vector": 0.342339
+        },
+        {
+          "page_no": 2,
+          "score": 0.275408,
+          "bm25": 0.0,
+          "vector": 0.500742
+        },
+        {
+          "page_no": 1,
+          "score": 0.274434,
+          "bm25": 0.0,
+          "vector": 0.49897
+        }
+      ]
+    }
+  },
+  {
+    "query": "她为什么笑了？",
+    "rewritten_query": "小兔朵朵 她为什么笑了？",
+    "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+    "evidence_pages": [
+      3
+    ],
+    "video_clips": [
+      {
+        "shot_id": "shot_03",
+        "page_no": 3,
+        "start": 12.0,
+        "end": 18.0
+      }
+    ],
+    "characters": [
+      "小兔朵朵",
+      "小松鼠"
+    ],
+    "confidence": 0.934,
+    "generator": "offline_extractive_baseline",
+    "retrieval": {
+      "top_hits": [
+        {
+          "page_no": 3,
+          "score": 3.871229,
+          "bm25": 1.959569,
+          "vector": 0.675746
+        },
+        {
+          "page_no": 1,
+          "score": 3.778031,
+          "bm25": 2.935419,
+          "vector": 0.659296
+        },
+        {
+          "page_no": 2,
+          "score": 0.818932,
+          "bm25": 0.223119,
+          "vector": 0.646934
+        }
+      ]
+    }
+  }
+]

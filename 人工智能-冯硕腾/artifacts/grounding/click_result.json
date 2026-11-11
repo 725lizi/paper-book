@@ -1,0 +1,52 @@
+{
+  "page_image": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+  "click": [
+    858.0,
+    574.0
+  ],
+  "selected": {
+    "candidate_id": "obj_833_549_50_69",
+    "bbox": [
+      833,
+      549,
+      883,
+      618
+    ],
+    "mask_area": 2225,
+    "contains_click": true,
+    "score": 0.9318
+  },
+  "candidates": [
+    {
+      "candidate_id": "obj_833_549_50_69",
+      "bbox": [
+        833,
+        549,
+        883,
+        618
+      ],
+      "mask_area": 2225,
+      "contains_click": true,
+      "score": 0.9318
+    }
+  ],
+  "ambiguous": false,
+  "clarification_prompt": null,
+  "backend": "opencv_outline_baseline",
+  "production_upgrade": "YOLO/RT-DETR候选框 + SAM系列实例掩码",
+  "ground_truth": {
+    "page_no": 1,
+    "x": 858,
+    "y": 574,
+    "target": "小蘑菇",
+    "expected_bbox": [
+      836,
+      552,
+      880,
+      596
+    ],
+    "stress": "小目标"
+  },
+  "ground_truth_iou": 0.5612,
+  "overlay_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\grounding\\click_result.png"
+}
