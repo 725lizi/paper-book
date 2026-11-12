@@ -11,6 +11,7 @@ from typing import Optional
 
 from .base import BaseAgent
 from .context import PipelineState
+from .story import StoryAgent
 from .understand import UnderstandAgent
 
 # 进度回调：接收当前状态快照（dict）
@@ -25,8 +26,8 @@ class Orchestrator:
 
     @classmethod
     def default(cls) -> "Orchestrator":
-        """当前阶段只接内容理解；后续按 story/video/interaction 顺序追加。"""
-        return cls([UnderstandAgent()])
+        """内容理解 -> 故事分镜；后续按 video/interaction 顺序追加。"""
+        return cls([UnderstandAgent(), StoryAgent()])
 
     def run(
         self,

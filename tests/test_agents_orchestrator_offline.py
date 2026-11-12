@@ -15,6 +15,7 @@ from backend.agents import (  # noqa: E402
     BaseAgent,
     Orchestrator,
     PipelineState,
+    StoryAgent,
     UnderstandAgent,
     new_state,
 )
@@ -105,6 +106,63 @@ try:
     check("M1 缺失时友好报错", False)
 except RuntimeError as e:
     check("M1 缺失时友好报错", "合并" in str(e))
+
+
+# 8. StoryAgent：基础分镜、缺输入报错、LLM 失败降级
+def fake_book_state():
+    return {
+        "schema_version": "m1.0",
+        "pages": [
+            {
+                "page_no": 1,
+                "narrative_order": "P001",
+                "text": {"raw": "清晨，小兔朵朵撑着红雨伞走进森林。"},
+                "scene": {"name": "雨天森林入口"},
+                "characters": [{"name": "小兔朵朵", "bbox": [10, 20, 100, 200]}],
+                "visual_content": {
+                    "summary": "小兔进森林", "action": "撑着红雨伞",
+                    "emotion": "担心", "objects": ["红雨伞", "小蘑菇"],
+                },
+            },
+            {
+                "page_no": 2,
+                "narrative_order": "P002",
+                "text": {"raw": "朵朵把雨伞移到小松鼠头顶。"},
+                "scene": {"name": "大树下"},
+                "characters": [{"name": "小松鼠", "bbox": None}],
+                "visual_content": {
+                    "summary": "分享雨伞", "action": "移雨伞",
+                    "emotion": "温暖", "objects": ["大树"],
+                },
+            },
+        ],
+    }
+
+
+state5 = new_state(WORK / "book.pdf", WORK / "job5")
+state5.book_state = fake_book_state()
+StoryAgent(use_llm=False).run(state5)
+shots = state5.shots
+check("分镜数=页数", len(shots) == 2)
+check("旁白取自正文", shots[0]["narration"] == "清晨，小兔朵朵撑着红雨伞走进森林。")
+check("角色与场景正确", shots[0]["characters"] == ["小兔朵朵"] and shots[0]["scene"] == "雨天森林入口")
+check("可点目标含 bbox", shots[0]["click_targets"][0]["name"] == "小兔朵朵")
+check("story 埋点 provider=deepseek", state5.timeline[0].provider == "deepseek")
+
+state6 = new_state(WORK / "book.pdf", WORK / "job6")
+try:
+    StoryAgent(use_llm=False).run(state6)
+    check("story 缺 book_state 报错", False)
+except RuntimeError:
+    check("story 缺 book_state 报错", True)
+
+state7 = new_state(WORK / "book.pdf", WORK / "job7")
+state7.book_state = fake_book_state()
+story_agent = StoryAgent(use_llm=True)
+story_agent._enhance_with_llm = lambda shots: (_ for _ in ()).throw(RuntimeError("模拟模型故障"))
+story_agent.run(state7)
+check("LLM 失败时降级出分镜", len(state7.shots) == 2)
+check("降级后仍标记成功", state7.timeline[0].status == "success")
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)
