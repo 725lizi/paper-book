@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from backend.agents import (  # noqa: E402
     BaseAgent,
+    InteractionAgent,
     Orchestrator,
     PipelineState,
     StoryAgent,
@@ -189,6 +190,31 @@ try:
     check("真实生成未接入时明确提示", False)
 except NotImplementedError:
     check("真实生成未接入时明确提示", True)
+
+# 10. InteractionAgent：M1 缺失报错、缺输入报错、触控确定性
+state11 = new_state(WORK / "book.pdf", WORK / "job11")
+state11.book_state = fake_book_state()
+try:
+    InteractionAgent().run(state11)
+    check("interaction 缺 M1 时友好报错", False)
+except RuntimeError as e:
+    check("interaction 缺 M1 时友好报错", "合并" in str(e))
+
+state12 = new_state(WORK / "book.pdf", WORK / "job12")
+try:
+    InteractionAgent().run(state12)
+    check("interaction 缺 book_state 报错", False)
+except RuntimeError:
+    check("interaction 缺 book_state 报错", True)
+
+# 触控不依赖 M1，可直接验证
+state13 = new_state(WORK / "book.pdf", WORK / "job13")
+state13.book_state = fake_book_state()
+tap_hit = InteractionAgent().tap(state13, "小兔朵朵", page_no=1)
+check("触控命中对象信息", tap_hit["target"] == "小兔朵朵" and tap_hit["page_no"] == 1)
+check("触控返回 bbox", tap_hit["bbox"] == [10, 20, 100, 200])
+tap_miss = InteractionAgent().tap(state13, "不存在的角色")
+check("触控未命中友好提示", "没有找到" in tap_miss["info"])
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)

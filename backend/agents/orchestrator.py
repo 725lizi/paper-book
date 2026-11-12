@@ -11,6 +11,7 @@ from typing import Optional
 
 from .base import BaseAgent
 from .context import PipelineState
+from .interaction import InteractionAgent
 from .story import StoryAgent
 from .understand import UnderstandAgent
 from .video import VideoAgent
@@ -27,8 +28,13 @@ class Orchestrator:
 
     @classmethod
     def default(cls) -> "Orchestrator":
-        """内容理解 -> 故事分镜 -> 视频生成；后续再追加 interaction。"""
-        return cls([UnderstandAgent(), StoryAgent(), VideoAgent()])
+        """完整顺序：理解 -> 分镜 -> 视频 -> 交互。"""
+        return cls([
+            UnderstandAgent(),
+            StoryAgent(),
+            VideoAgent(),
+            InteractionAgent(),
+        ])
 
     def run(
         self,
