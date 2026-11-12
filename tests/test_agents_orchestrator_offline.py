@@ -17,6 +17,7 @@ from backend.agents import (  # noqa: E402
     PipelineState,
     StoryAgent,
     UnderstandAgent,
+    VideoAgent,
     new_state,
 )
 
@@ -163,6 +164,31 @@ story_agent._enhance_with_llm = lambda shots: (_ for _ in ()).throw(RuntimeError
 story_agent.run(state7)
 check("LLM 失败时降级出分镜", len(state7.shots) == 2)
 check("降级后仍标记成功", state7.timeline[0].status == "success")
+
+# 9. VideoAgent：桩模式资产、缺 shots 报错、真实模式未接入
+state8 = new_state(WORK / "book.pdf", WORK / "job8")
+state8.shots = list(state7.shots)
+VideoAgent(use_real=False).run(state8)
+assets = state8.assets
+check("桩模式资产数=分镜数", len(assets) == 2)
+check("资产状态为 stub", assets[0]["status"] == "stub" and assets[0]["kind"] == "video_clip")
+check("资产关联对应 shot", assets[0]["shot_id"] == state7.shots[0]["shot_id"])
+check("video 埋点 provider=seedance", state8.timeline[0].provider == "seedance")
+
+state9 = new_state(WORK / "book.pdf", WORK / "job9")
+try:
+    VideoAgent().run(state9)
+    check("video 缺 shots 报错", False)
+except RuntimeError:
+    check("video 缺 shots 报错", True)
+
+state10 = new_state(WORK / "book.pdf", WORK / "job10")
+state10.shots = list(state7.shots)
+try:
+    VideoAgent(use_real=True).run(state10)
+    check("真实生成未接入时明确提示", False)
+except NotImplementedError:
+    check("真实生成未接入时明确提示", True)
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)

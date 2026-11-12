@@ -13,6 +13,7 @@ from .base import BaseAgent
 from .context import PipelineState
 from .story import StoryAgent
 from .understand import UnderstandAgent
+from .video import VideoAgent
 
 # 进度回调：接收当前状态快照（dict）
 ProgressCallback = Callable[[dict], None]
@@ -26,8 +27,8 @@ class Orchestrator:
 
     @classmethod
     def default(cls) -> "Orchestrator":
-        """内容理解 -> 故事分镜；后续按 video/interaction 顺序追加。"""
-        return cls([UnderstandAgent(), StoryAgent()])
+        """内容理解 -> 故事分镜 -> 视频生成；后续再追加 interaction。"""
+        return cls([UnderstandAgent(), StoryAgent(), VideoAgent()])
 
     def run(
         self,
