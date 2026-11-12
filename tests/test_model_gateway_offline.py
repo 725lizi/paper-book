@@ -41,7 +41,11 @@ check("配置加载到 5 个 provider", len(cfg.providers) == 5)
 check("默认 provider 为 deepseek", cfg.default_provider == "deepseek")
 check("启用列表含 5 项", len(list_provider_keys()) == 5)
 
-# 2. 缺密钥应明确报错
+# 2. 缺密钥应明确报错（屏蔽 .env 自动加载，模拟完全无密钥的环境）
+from model_gateway import config as gw_config  # noqa: E402
+
+_orig_load_env = gw_config.load_env
+gw_config.load_env = lambda: None
 for k in ("DEEPSEEK_API_KEY", "QWEN_API_KEY", "ZHIPU_API_KEY", "KIMI_API_KEY", "ARK_API_KEY"):
     os.environ.pop(k, None)
 try:
@@ -49,6 +53,8 @@ try:
     check("缺密钥时抛出错误", False)
 except RuntimeError as e:
     check("缺密钥时抛出错误", "DEEPSEEK_API_KEY" in str(e))
+finally:
+    gw_config.load_env = _orig_load_env
 
 # 3. 给假 key 后可实例化（构造 client 不发请求）
 os.environ["DEEPSEEK_API_KEY"] = "fake-test-key"
