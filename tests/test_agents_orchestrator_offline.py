@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from backend.agents import (  # noqa: E402
     BaseAgent,
+    EvaluationCase,
     InteractionAgent,
     M1Retriever,
     Orchestrator,
@@ -20,6 +21,7 @@ from backend.agents import (  # noqa: E402
     StoryAgent,
     UnderstandAgent,
     VideoAgent,
+    evaluate,
     new_state,
 )
 
@@ -248,6 +250,23 @@ ia2.ask(state14, "朵朵怎么了？")
 r_ref = ia2.ask(state14, "她开心吗")
 check("多轮指代被重写", "朵朵" in r_ref.get("rewritten_query", ""))
 check("检索器可独立构建", isinstance(M1Retriever(fake_book_state()), M1Retriever))
+
+# 本地评测：标注问题集自动算正确率
+eval_cases = [
+    EvaluationCase("c1", "小松鼠在做什么？", expected_pages=[2], must_contain="分享"),
+    EvaluationCase("c2", "谁在森林里？", expected_pages=[1]),
+    EvaluationCase("c3", "雨伞", expected_pages=[1]),
+    EvaluationCase("c4", "外星话题qq", expected_pages=[]),
+]
+report = evaluate(fake_book_state(), eval_cases)
+check("评测统计总数正确", report["total"] == 4)
+check("评测正确率可计算", 0.0 <= report["accuracy"] <= 1.0)
+check("评测含每条明细", len(report["details"]) == 4)
+c4_detail = next(d for d in report["details"] if d["case_id"] == "c4")
+check("无关用例正确拒绝",
+      c4_detail["correct"] is True and c4_detail["expect_no_evidence"] is True)
+check("关键词判定生效",
+      next(d for d in report["details"] if d["case_id"] == "c1")["keyword_ok"] is True)
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)

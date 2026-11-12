@@ -4,6 +4,7 @@
 """
 from .base import BaseAgent
 from .context import PipelineState, new_state
+from .evaluation import EvaluationCase, evaluate
 from .interaction import InteractionAgent
 from .orchestrator import Orchestrator
 from .retrieval import ConversationMemory, M1Retriever
@@ -22,4 +23,6 @@ __all__ = [
     "InteractionAgent",
     "M1Retriever",
     "ConversationMemory",
+    "EvaluationCase",
+    "evaluate",
 ]
