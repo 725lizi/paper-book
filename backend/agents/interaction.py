@@ -76,21 +76,49 @@ class InteractionAgent(BaseAgent):
         target: str,
         page_no: Optional[int] = None,
     ) -> dict[str, Any]:
-        """触控：不依赖大模型，基于 book_state 做确定性信息展示。"""
+        """触控：不依赖大模型，基于 book_state 做确定性信息展示。
+
+        支持两类可点对象（对应企业要求的人物/动物/物品）：
+        角色在 pages[].characters（通常带 bbox）；物品在 visual_content.objects，
+        可能只是字符串、没有坐标，此时 bbox 诚实返回 None。
+        """
         for page in state.book_state.get("pages", []):
             if page_no is not None and int(page.get("page_no", -1)) != page_no:
                 continue
+            visual = page.get("visual_content", {})
+            scene_name = page.get("scene", {}).get("name", "")
+
+            # 1) 角色（人物/动物）
             for char in page.get("characters", []):
                 if char.get("name") == target:
-                    visual = page.get("visual_content", {})
                     return {
                         "target": target,
                         "page_no": page.get("page_no"),
+                        "kind": "character",
                         "info": visual.get("summary", ""),
                         "emotion": visual.get("emotion", ""),
                         "bbox": char.get("bbox"),
                     }
-        return {"target": target, "info": "没有找到这个对象的信息。", "bbox": None}
+
+            # 2) 物品（物体）
+            for obj in visual.get("objects", []):
+                obj_name = obj if isinstance(obj, str) else obj.get("name")
+                if obj_name == target:
+                    bbox = obj.get("bbox") if isinstance(obj, dict) else None
+                    return {
+                        "target": target,
+                        "page_no": page.get("page_no"),
+                        "kind": "object",
+                        "info": f"{target}出现在{scene_name or '这一页'}。",
+                        "bbox": bbox,
+                    }
+
+        return {
+            "target": target,
+            "kind": None,
+            "info": "没有找到这个对象的信息。",
+            "bbox": None,
+        }
 
     def ask_voice(
         self,

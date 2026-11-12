@@ -213,6 +213,12 @@ state13.book_state = fake_book_state()
 tap_hit = InteractionAgent().tap(state13, "小兔朵朵", page_no=1)
 check("触控命中对象信息", tap_hit["target"] == "小兔朵朵" and tap_hit["page_no"] == 1)
 check("触控返回 bbox", tap_hit["bbox"] == [10, 20, 100, 200])
+check("角色触控标记 kind=character", tap_hit["kind"] == "character")
+# 物品（物体）触控
+tap_obj = InteractionAgent().tap(state13, "小蘑菇", page_no=1)
+check("物品触控命中", tap_obj["kind"] == "object" and tap_obj["target"] == "小蘑菇")
+check("物品无坐标时 bbox 诚实为 None", tap_obj["bbox"] is None)
+check("物品信息含场景", "雨天森林入口" in tap_obj["info"])
 tap_miss = InteractionAgent().tap(state13, "不存在的角色")
 check("触控未命中友好提示", "没有找到" in tap_miss["info"])
 
