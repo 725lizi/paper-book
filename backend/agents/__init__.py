@@ -6,6 +6,7 @@ from .base import BaseAgent
 from .context import PipelineState, new_state
 from .interaction import InteractionAgent
 from .orchestrator import Orchestrator
+from .retrieval import ConversationMemory, M1Retriever
 from .story import StoryAgent
 from .understand import UnderstandAgent
 from .video import VideoAgent
@@ -19,4 +20,6 @@ __all__ = [
     "StoryAgent",
     "VideoAgent",
     "InteractionAgent",
+    "M1Retriever",
+    "ConversationMemory",
 ]

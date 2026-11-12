@@ -5,9 +5,10 @@
 点屏幕上的东西，就暂停并展示它的信息。
 
 它和前三个一次性跑完的环节不同，是一个随时待命的服务：run() 只做初始化和
-就绪检查，真正的问答通过 ask()/ask_voice()/tap() 随时调用。语音用本地方案
-（ASR 用 vosk、TTS 用 edge-tts，都不耗大模型），问答推理默认走 DeepSeek。
-M1 未合并时，延迟导入会给出明确提示。
+就绪检查，真正的问答通过 ask()/ask_voice()/tap() 随时调用。文字问答用内置的
+关键词证据检索（不耗大模型、可复现，需要更聪明的回答时再让 DeepSeek 润色）；
+语音用本地方案（ASR 用 vosk、TTS 用 edge-tts，都不耗大模型），语音链路在
+M1 合并后通过延迟导入接通。
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from typing import Any, Optional
 
 from .base import BaseAgent
 from .context import PipelineState
+from .retrieval import ConversationMemory, M1Retriever
 
 
 class InteractionAgent(BaseAgent):
@@ -35,21 +37,15 @@ class InteractionAgent(BaseAgent):
         self.reasoning_provider = reasoning_provider
         self.asr_engine = asr_engine
         self.tts_engine = tts_engine
-        self._index = None
+        self._retriever = None
         self._memory = None
 
     def run(self, state: PipelineState) -> PipelineState:
         if not state.book_state:
             raise RuntimeError("interaction 需要先有 book_state，请确认 understand 已完成。")
         with state.stage(self.name, provider=self.reasoning_provider):
-            try:
-                from ai_book_engine.retrieval import ConversationMemory
-            except ImportError as exc:
-                raise RuntimeError(
-                    "当前分支还没有交互检索模块（ai_book_engine.retrieval）。"
-                    "请先合并 feature/feng，再运行交互编排。"
-                ) from exc
-            # 检索索引依赖 M1 合并后的最终数据结构，合并后在此建立
+            # 内置证据检索：只要 book_state 就绪就能问答，不依赖 M1 是否合并
+            self._retriever = M1Retriever(state.book_state)
             self._memory = ConversationMemory()
             state.assets.append({
                 "asset_id": "interaction_service",
@@ -58,17 +54,19 @@ class InteractionAgent(BaseAgent):
                 "asr": self.asr_engine,
                 "tts": self.tts_engine,
                 "reasoning": self.reasoning_provider,
+                "retriever": "m1_keyword_retriever",
             })
         return state
 
     def ask(self, state: PipelineState, query: str) -> dict[str, Any]:
-        """文字问答：真实检索待 M1 合并后接通。"""
-        try:
-            from ai_book_engine.retrieval import answer_question  # noqa: F401
-        except ImportError as exc:
-            raise RuntimeError("请先合并 feature/feng 以启用问答检索。") from exc
-        if self._index is None:
-            raise RuntimeError("交互索引尚未初始化，请先在编排中运行 run()。")
+        """文字问答：基于证据页检索，返回答案、证据页与置信度。"""
+        if self._retriever is None:
+            # 允许未跑 run() 时按需初始化，方便直接调用
+            if not state.book_state:
+                raise RuntimeError("还没有 book_state，无法回答，请先运行 understand。")
+            self._retriever = M1Retriever(state.book_state)
+            self._memory = ConversationMemory()
+        return self._retriever.answer(query, self._memory)
 
     def tap(
         self,

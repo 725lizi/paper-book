@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from backend.agents import (  # noqa: E402
     BaseAgent,
     InteractionAgent,
+    M1Retriever,
     Orchestrator,
     PipelineState,
     StoryAgent,
@@ -194,11 +195,10 @@ except NotImplementedError:
 # 10. InteractionAgent：M1 缺失报错、缺输入报错、触控确定性
 state11 = new_state(WORK / "book.pdf", WORK / "job11")
 state11.book_state = fake_book_state()
-try:
-    InteractionAgent().run(state11)
-    check("interaction 缺 M1 时友好报错", False)
-except RuntimeError as e:
-    check("interaction 缺 M1 时友好报错", "合并" in str(e))
+# 重构后文字问答用内置检索，只要 book_state 就绪即可正常初始化，不再被 M1 阻塞
+InteractionAgent().run(state11)
+check("interaction 有 book_state 时就绪",
+      any(a.get("kind") == "service" and a.get("status") == "ready" for a in state11.assets))
 
 state12 = new_state(WORK / "book.pdf", WORK / "job12")
 try:
@@ -221,6 +221,33 @@ check("物品无坐标时 bbox 诚实为 None", tap_obj["bbox"] is None)
 check("物品信息含场景", "雨天森林入口" in tap_obj["info"])
 tap_miss = InteractionAgent().tap(state13, "不存在的角色")
 check("触控未命中友好提示", "没有找到" in tap_miss["info"])
+
+# 文字问答（内置证据检索，不依赖 M1 是否合并）
+state14 = new_state(WORK / "book.pdf", WORK / "job14")
+state14.book_state = fake_book_state()
+ia = InteractionAgent()
+ia.run(state14)
+r = ia.ask(state14, "小松鼠在哪里？")
+check("问答命中证据页", 2 in r["evidence_pages"])
+check("问答带置信度", r["confidence"] > 0)
+r_who = ia.ask(state14, "谁在森林里？")
+check("角色问题返回角色", "小兔朵朵" in r_who["characters"])
+r_none = ia.ask(state14, "宇宙飞船火箭zzz")
+check("无关问题不硬答", r_none["evidence_pages"] == [] and r_none["confidence"] == 0.0)
+
+# 未跑 run 直接 ask 也能按需初始化
+state15 = new_state(WORK / "book.pdf", WORK / "job15")
+state15.book_state = fake_book_state()
+r_direct = InteractionAgent().ask(state15, "雨伞")
+check("未初始化时按需检索", 1 in r_direct["evidence_pages"])
+
+# 多轮指代
+ia2 = InteractionAgent()
+ia2.run(state14)
+ia2.ask(state14, "朵朵怎么了？")
+r_ref = ia2.ask(state14, "她开心吗")
+check("多轮指代被重写", "朵朵" in r_ref.get("rewritten_query", ""))
+check("检索器可独立构建", isinstance(M1Retriever(fake_book_state()), M1Retriever))
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)

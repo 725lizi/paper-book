@@ -84,6 +84,12 @@ def main() -> int:
     tap = agents[3].tap(state, first_object, page_no=1)
     check("物品触控可用", tap["kind"] == "object")
 
+    # 真实 M1 数据上的端到端问答
+    qa = agents[3].ask(state, "松果")
+    check("真实数据问答命中证据页", len(qa["evidence_pages"]) > 0 and qa["confidence"] > 0)
+    qa_miss = agents[3].ask(state, "毫无关系的外星话题qq")
+    check("真实数据无关问题不硬答", qa_miss["evidence_pages"] == [])
+
     return 0 if all(results) else 1
 
 
