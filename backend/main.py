@@ -6,7 +6,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import chat_router, health_router
+from .routers import chat_router, health_router, pipeline_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -41,8 +41,9 @@ app.add_middleware(
 # 业务接口统一挂到 /api 前缀下，后续新增路由只需在 routers/ 里加文件。
 app.include_router(health_router)
 app.include_router(chat_router, prefix="/api")
+app.include_router(pipeline_router, prefix="/api")
 
-logger.info("FastAPI 应用已创建：health=/health，chat=/api/chat，stream=/api/chat/stream")
+logger.info("FastAPI 应用已创建：health=/health，chat=/api/chat，stream=/api/chat/stream，pipeline=/api/pipeline")
 
 
 if __name__ == "__main__":
