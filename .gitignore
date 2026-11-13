@@ -67,6 +67,9 @@ logs/*
 .DS_Store
 Thumbs.db
 
+# 流水线运行产物（任务目录、上传的 PDF、生成的中间文件）
+artifacts/
+
 # ===== IDE / 编辑器 =====
 .idea/
 .vscode/*

@@ -198,12 +198,23 @@ def _try_reasoning(pages: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[st
         model.close()
 
 
+def _resolve_manifest_image(manifest_path: Path, raw_path: str) -> Path:
+    candidate = Path(raw_path)
+    if candidate.exists():
+        return candidate.resolve()
+    # 路径写死或换机器导致失效时，回退到 manifest 同目录按文件名找
+    fallback = manifest_path.parent / candidate.name
+    if fallback.exists():
+        return fallback.resolve()
+    return candidate.resolve()
+
+
 def build_m1_from_manifest(manifest_path: Path, output_path: Path) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     sources = [
         SourcePage(
             page_no=int(page['page_no']),
-            image_path=Path(page['image_path']).resolve(),
+            image_path=_resolve_manifest_image(manifest_path, page['image_path']),
             source_kind='sample',
             width=0,
             height=0,

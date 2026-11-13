@@ -312,6 +312,94 @@ export async function streamChat(message, onChunk, { signal } = {}) {
   return fullText
 }
 
+// ===== 生成流水线（pipeline）：上传绘本、查任务、问答、触控 =====
+
+export async function uploadPdf(file, { signal } = {}) {
+  const form = new FormData()
+  form.append('file', file)
+  // FormData 不手动设 Content-Type，让浏览器自动带上 boundary
+  const response = await fetchWithTimeout(
+    buildUrl('/api/pipeline/run'),
+    { method: 'POST', body: form, signal },
+    CHAT_TIMEOUT_MS,
+  )
+  await assertOk(response)
+  return readJson(response, '上传绘本返回了无法解析的数据。')
+}
+
+export async function getJob(jobId, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl(`/api/pipeline/jobs/${encodeURIComponent(jobId)}`),
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal,
+    },
+    HEALTH_TIMEOUT_MS,
+  )
+  await assertOk(response)
+  return readJson(response, '任务状态返回了无法解析的数据。')
+}
+
+export async function askJob(jobId, query, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl(`/api/pipeline/jobs/${encodeURIComponent(jobId)}/ask`),
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ query }),
+      signal,
+    },
+    CHAT_TIMEOUT_MS,
+  )
+  await assertOk(response)
+  return readJson(response, '问答返回了无法解析的数据。')
+}
+
+export async function tapJob(jobId, target, pageNo = null, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl(`/api/pipeline/jobs/${encodeURIComponent(jobId)}/tap`),
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ target, page_no: pageNo ?? null }),
+      signal,
+    },
+    CHAT_TIMEOUT_MS,
+  )
+  await assertOk(response)
+  return readJson(response, '触控返回了无法解析的数据。')
+}
+
+// ===== 当前任务 job_id 的本地共享（Read 上传后写入，Touch 直接读取）=====
+
+const CURRENT_JOB_KEY = 'paperbook.currentJobId'
+
+export function saveCurrentJob(jobId) {
+  try {
+    if (jobId) sessionStorage.setItem(CURRENT_JOB_KEY, jobId)
+  } catch {
+    // 隐私模式等场景下 sessionStorage 不可用时静默降级，页面仍可手动输入
+  }
+}
+
+export function getCurrentJob() {
+  try {
+    return sessionStorage.getItem(CURRENT_JOB_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+// ===== M1/M2/M4 演示与实时交互（冯硕腾模块）=====
+
 export async function getM1Demo({ signal } = {}) {
   const response = await fetchWithTimeout(
     buildUrl('/api/m1/demo'),

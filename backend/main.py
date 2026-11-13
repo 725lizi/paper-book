@@ -6,7 +6,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import chat_router, health_router
+from .routers import chat_router, health_router, pipeline_router
 from .routers.m1_demo import router as m1_demo_router
 from .routers.m4_demo import router as m4_demo_router
 from .routers.m2_demo import router as m2_demo_router
@@ -18,11 +18,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # 本地联调常用端口：Vite(5173/5174)、CRA(3000)、Vite Preview(4173)、
-# 后端自身(8000)、常见代理/静态服务(8080)。新增前端端口时在此追加即可。
+# 后端自身(8010)、常见代理/静态服务(8080)。新增前端端口时在此追加即可。
 ALLOWED_ORIGINS = [
     f"http://{host}:{port}"
     for host in ("localhost", "127.0.0.1")
-    for port in (3000, 4173, 5173, 5174, 8000, 8080)
+    for port in (3000, 4173, 5173, 5174, 8010, 8080)
 ]
 
 app = FastAPI(
@@ -47,12 +47,13 @@ app.include_router(m1_demo_router, prefix='/api')
 app.include_router(m4_demo_router, prefix='/api')
 app.include_router(m2_demo_router, prefix='/api')
 app.include_router(chat_router, prefix="/api")
+app.include_router(pipeline_router, prefix="/api")
 
-logger.info("FastAPI 应用已创建：health=/health，chat=/api/chat，stream=/api/chat/stream")
+logger.info("FastAPI 应用已创建：health=/health，chat=/api/chat，stream=/api/chat/stream，pipeline=/api/pipeline")
 
 
 if __name__ == "__main__":
     # 方便在项目根目录直接执行 `python -m backend.main` 启动。
     import uvicorn
 
-    uvicorn.run("backend.main:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=8010, reload=False)

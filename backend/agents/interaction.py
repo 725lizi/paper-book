@@ -1,0 +1,189 @@
+"""交互 Agent（对应 M4）：内容就绪后持续回答问题、响应触控。
+
+大白话：前面三棒把绘本看懂、分好镜、做成视频，这一棒负责“陪孩子对话”——
+孩子说话，先 ASR 把语音转成文字，再基于绘本检索答案，最后 TTS 把回答读出来；
+点屏幕上的东西，就暂停并展示它的信息。
+
+它和前三个一次性跑完的环节不同，是一个随时待命的服务：run() 只做初始化和
+就绪检查，真正的问答通过 ask()/ask_voice()/tap() 随时调用。文字问答用内置的
+关键词证据检索（不耗大模型、可复现，需要更聪明的回答时再让 DeepSeek 润色）；
+语音用本地方案（ASR 用 vosk、TTS 用 edge-tts，都不耗大模型），语音链路在
+M1 合并后通过延迟导入接通。
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Optional
+
+from .base import BaseAgent
+from .context import PipelineState
+from .retrieval import ConversationMemory, M1Retriever
+from .safety import ContentSafetyFilter
+
+
+class InteractionAgent(BaseAgent):
+    name = "interaction"
+
+    def __init__(
+        self,
+        reasoning_provider: str = "deepseek",
+        reasoning_model: str = "deepseek-chat",
+        asr_engine: str = "vosk",
+        tts_engine: str = "edge-tts",
+        use_llm: bool = False,
+        safety_enabled: bool = True,
+    ) -> None:
+        super().__init__(
+            reasoning_provider=reasoning_provider,
+            reasoning_model=reasoning_model,
+            asr_engine=asr_engine,
+            tts_engine=tts_engine,
+            use_llm=use_llm,
+            safety_enabled=safety_enabled,
+        )
+        self.reasoning_provider = reasoning_provider
+        self.reasoning_model = reasoning_model
+        self.asr_engine = asr_engine
+        self.tts_engine = tts_engine
+        # 默认关闭：检索基线始终可复现、不耗模型；开启后才让 DeepSeek 润色
+        self.use_llm = use_llm
+        # 内容安全默认开启：所有输出先过安全检查
+        self.safety = ContentSafetyFilter(enabled=safety_enabled)
+        self._retriever = None
+        self._memory = None
+
+    def run(self, state: PipelineState) -> PipelineState:
+        if not state.book_state:
+            raise RuntimeError("interaction 需要先有 book_state，请确认 understand 已完成。")
+        with state.stage(self.name, provider=self.reasoning_provider):
+            # 内置证据检索：只要 book_state 就绪就能问答，不依赖 M1 是否合并
+            self._retriever = M1Retriever(state.book_state)
+            self._memory = ConversationMemory()
+            state.assets.append({
+                "asset_id": "interaction_service",
+                "kind": "service",
+                "status": "ready",
+                "asr": self.asr_engine,
+                "tts": self.tts_engine,
+                "reasoning": self.reasoning_provider,
+                "retriever": "m1_keyword_retriever",
+            })
+        return state
+
+    def _polish_with_llm(self, query: str, evidence_answer: str) -> str:
+        """让 DeepSeek 只基于证据，把答案改成一两句温暖的儿童口吻。"""
+        from model_gateway import ChatRequest, Message, get_provider
+
+        provider = get_provider(self.reasoning_provider)
+        prompt = (
+            "你是给3到8岁孩子讲绘本的温柔伴读。请只根据下面的绘本证据，"
+            "用一两句简短、温暖、口语化的中文回答孩子的问题；不要添加证据之外的"
+            "内容，也不要说“根据证据”这类生硬的话。\n"
+            f"孩子问：{query}\n绘本证据：{evidence_answer}"
+        )
+        resp = provider.chat(ChatRequest(messages=[Message.user(prompt)]))
+        return str(resp.content).strip()
+
+    def ask(self, state: PipelineState, query: str) -> dict[str, Any]:
+        """文字问答：先证据检索，再按开关决定是否 DeepSeek 润色，返回答案与证据页。"""
+        if self._retriever is None:
+            # 允许未跑 run() 时按需初始化，方便直接调用
+            if not state.book_state:
+                raise RuntimeError("还没有 book_state，无法回答，请先运行 understand。")
+            self._retriever = M1Retriever(state.book_state)
+            self._memory = ConversationMemory()
+
+        result = self._retriever.answer(query, self._memory)
+        # 仅在有证据且开启润色时调用；任何异常都降级到证据答案，保证可运行、可复现
+        if self.use_llm and result.get("evidence_pages"):
+            try:
+                result["raw_answer"] = result["answer"]
+                result["answer"] = self._polish_with_llm(query, result["answer"])
+                result["polished_by"] = self.reasoning_model
+            except Exception:  # noqa: BLE001 - 降级保留证据答案
+                result.pop("raw_answer", None)
+
+        # 输出前过内容安全检查；命中则替换为安全话术并留痕
+        safety = self.safety.check(result.get("answer", ""))
+        if not safety["safe"]:
+            result["answer"] = safety["text"]
+            result["blocked_categories"] = safety["blocked_categories"]
+        return result
+
+    def tap(
+        self,
+        state: PipelineState,
+        target: str,
+        page_no: Optional[int] = None,
+    ) -> dict[str, Any]:
+        """触控：不依赖大模型，基于 book_state 做确定性信息展示。
+
+        支持两类可点对象（对应企业要求的人物/动物/物品）：
+        角色在 pages[].characters（通常带 bbox）；物品在 visual_content.objects，
+        可能只是字符串、没有坐标，此时 bbox 诚实返回 None。
+        """
+        result = None
+        for page in state.book_state.get("pages", []):
+            if page_no is not None and int(page.get("page_no", -1)) != page_no:
+                continue
+            visual = page.get("visual_content", {})
+            scene_name = page.get("scene", {}).get("name", "")
+
+            # 1) 角色（人物/动物）
+            for char in page.get("characters", []):
+                if char.get("name") == target:
+                    result = {
+                        "target": target,
+                        "page_no": page.get("page_no"),
+                        "kind": "character",
+                        "info": visual.get("summary", ""),
+                        "emotion": visual.get("emotion", ""),
+                        "bbox": char.get("bbox"),
+                    }
+                    break
+
+            # 2) 物品（物体）
+            if result is None:
+                for obj in visual.get("objects", []):
+                    obj_name = obj if isinstance(obj, str) else obj.get("name")
+                    if obj_name == target:
+                        bbox = obj.get("bbox") if isinstance(obj, dict) else None
+                        result = {
+                            "target": target,
+                            "page_no": page.get("page_no"),
+                            "kind": "object",
+                            "info": f"{target}出现在{scene_name or '这一页'}。",
+                            "bbox": bbox,
+                        }
+                        break
+            if result is not None:
+                break
+
+        if result is None:
+            result = {
+                "target": target,
+                "kind": None,
+                "info": "没有找到这个对象的信息。",
+                "bbox": None,
+            }
+
+        # 触控信息同样过安全检查
+        safety = self.safety.check(result.get("info", ""))
+        if not safety["safe"]:
+            result["info"] = safety["text"]
+            result["blocked_categories"] = safety["blocked_categories"]
+        return result
+
+    def ask_voice(
+        self,
+        state: PipelineState,
+        audio_path: str,
+        output_path: str,
+    ) -> dict[str, Any]:
+        """语音问答：ASR 转文字 -> 问答 -> TTS 播报，待 M1/speech 接通。"""
+        try:
+            from ai_book_engine.speech import recognize_vosk, synthesize  # noqa: F401
+        except ImportError as exc:
+            raise RuntimeError(
+                "请先合并 feature/feng 并安装语音依赖，以启用语音问答。"
+            ) from exc
