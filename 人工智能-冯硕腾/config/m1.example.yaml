@@ -1,0 +1,28 @@
+# M1 内容理解配置。真实密钥只写项目根目录 .env。
+reasoning_provider: deepseek_flash
+deepseek_flash_model: deepseek-v4.1-flash
+
+# VLM 通过 model_gateway 工厂热切换。可改成 doubao、qwen 或 zhipu。
+vlm_provider: doubao
+vlm_model: ''
+
+ocr:
+  engine: rapidocr_onnxruntime
+  min_score: 0.45
+  page_low_confidence: 0.72
+  page_min_score: 0.45
+
+ingest:
+  pdf_dpi: 200
+  image_extensions:
+    - .png
+    - .jpg
+    - .jpeg
+    - .webp
+    - .bmp
+
+evaluation:
+  status: pending
+  endpoint_env: M1_EVALUATION_ENDPOINT
+  token_env: M1_EVALUATION_TOKEN
+

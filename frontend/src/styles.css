@@ -696,6 +696,253 @@ textarea:disabled {
   text-align: right;
 }
 
+.demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 112px;
+  justify-content: center;
+}
+
+.metric-card strong {
+  color: var(--mint-ink);
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+}
+
+.metric-card span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sequence-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.sequence-node {
+  display: flex;
+  min-width: 128px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.sequence-node span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.m1-page-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.m1-page-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 36%) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.m1-page-image {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.m1-page-body {
+  display: grid;
+  gap: 10px;
+}
+
+.m1-page-body p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.section-head.compact {
+  align-items: center;
+  gap: 10px;
+}
+
+.character-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sample-qa,
+.result-card {
+  display: grid;
+  gap: 12px;
+}
+
+.sample-qa-row {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--border);
+}
+
+.sample-qa-row p,
+.result-card p {
+  margin: 0;
+}
+
+.touch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.touch-stage {
+  display: grid;
+  gap: 14px;
+}
+
+.touch-image-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.touch-image,
+.touch-overlay {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.touch-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.touch-box {
+  position: absolute;
+  border: 3px solid #22a06b;
+  border-radius: 6px;
+  background: rgba(34, 160, 107, 0.12);
+  box-shadow: 0 0 0 9999px rgba(20, 40, 30, 0.04);
+  pointer-events: none;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.history-turn {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.history-modality,
+.video-chip {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.video-chip {
+  background: #fff0d9;
+  color: #8c5a11;
+}
+
+.btn-danger {
+  border-color: #d95a4c;
+  background: #d95a4c;
+  color: #fff;
+}
+
+.warning-text {
+  color: #a34d12;
+  font-weight: 700;
+}
+
+.story-package {
+  display: grid;
+  gap: 14px;
+}
+
+.shot-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shot-card {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.shot-card span {
+  color: var(--mint-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.shot-card p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .shot-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .touch-layout,
+  .m1-page-card {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .demo-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 @keyframes pulse {
   0%,
   100% {
@@ -953,5 +1200,28 @@ textarea:disabled {
   .text-input-small {
     width: 100%;
     flex: 1 1 auto;
+  }
+}
+
+/* 页面内模式切换（实时生成/样例演示、问答/坐标） */
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.mode-switch .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .mode-switch {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

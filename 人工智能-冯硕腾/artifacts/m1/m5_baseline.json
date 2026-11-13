@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-11-11T11:17:13.566988+00:00",
+  "scope": "原创三页公开样图，非官方绘本最终成绩",
+  "qa": {
+    "cases": 10,
+    "correct": 9,
+    "answer_accuracy": 0.9,
+    "evidence_accuracy": 0.9,
+    "latency_ms": {
+      "mean": 0.07,
+      "p50": 0.06,
+      "p95": 0.09
+    },
+    "results": [
+      {
+        "id": "q01",
+        "question": "小兔朵朵带了什么？",
+        "expected_pages": [
+          1
+        ],
+        "expected_terms": [
+          "红雨伞"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.09
+      },
+      {
+        "id": "q02",
+        "question": "谁在雨里发抖？",
+        "expected_pages": [
+          1
+        ],
+        "expected_terms": [
+          "小松鼠"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.06
+      },
+      {
+        "id": "q03",
+        "question": "朵朵为什么把雨伞分给小松鼠？",
+        "expected_pages": [
+          1,
+          2
+        ],
+        "expected_terms": [
+          "发抖"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+        "evidence_pages": [
+          2,
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.09
+      },
+      {
+        "id": "q04",
+        "question": "两个好朋友在哪里躲雨？",
+        "expected_pages": [
+          2
+        ],
+        "expected_terms": [
+          "大树下"
+        ],
+        "answer": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+        "evidence_pages": [
+          2
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.07
+      },
+      {
+        "id": "q05",
+        "question": "小松鼠送给朵朵什么礼物？",
+        "expected_pages": [
+          3
+        ],
+        "expected_terms": [
+          "松果"
+        ],
+        "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.07
+      },
+      {
+        "id": "q06",
+        "question": "雨停以后发生了什么？",
+        "expected_pages": [
+          3
+        ],
+        "expected_terms": [
+          "松果"
+        ],
+        "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.06
+      },
+      {
+        "id": "q07",
+        "question": "朵朵为什么笑了？",
+        "expected_pages": [
+          3
+        ],
+        "expected_terms": [
+          "松果"
+        ],
+        "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.05
+      },
+      {
+        "id": "q08",
+        "question": "故事一开始是什么天气？",
+        "expected_pages": [
+          1
+        ],
+        "expected_terms": [
+          "下雨"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.06
+      },
+      {
+        "id": "q09",
+        "question": "雨伞是什么颜色？",
+        "expected_pages": [
+          1
+        ],
+        "expected_terms": [
+          "红雨伞"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.05
+      },
+      {
+        "id": "q10",
+        "question": "小兔朵朵和小松鼠是什么关系？",
+        "expected_pages": [
+          2
+        ],
+        "expected_terms": [
+          "好朋友"
+        ],
+        "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": false,
+        "answer_terms_correct": false,
+        "correct": false,
+        "latency_ms": 0.07
+      }
+    ]
+  },
+  "touch": {
+    "target_name": "小蘑菇",
+    "correct": true,
+    "latency_ms": 40.34,
+    "selected_bbox": [
+      833,
+      549,
+      883,
+      618
+    ],
+    "ambiguous": false
+  },
+  "voice": {
+    "transcript": "小松鼠送给朵朵什么礼物",
+    "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+    "evidence_pages": [
+      3
+    ],
+    "timing_ms": {
+      "retrieval": 0.22,
+      "total": 0.22,
+      "asr": 1527.53,
+      "speech_total": 1529.62
+    }
+  },
+  "targets": {
+    "answer_accuracy": 0.6,
+    "speech_to_first_audio_seconds": 2.0
+  }
+}

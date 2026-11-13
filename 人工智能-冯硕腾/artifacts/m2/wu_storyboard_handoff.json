@@ -1,0 +1,180 @@
+{
+  "schema_version": "m2.0",
+  "book": {
+    "book_id": "public_sample_rabbit_umbrella",
+    "title": "小兔的雨伞"
+  },
+  "style_guide": {
+    "global_style": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色",
+    "palette": "沿用原绘本主色，低对比、温暖、柔和",
+    "camera": "以儿童平视视角为主，一镜一个主要动作"
+  },
+  "characters": [
+    {
+      "character_id": "char_001",
+      "name": "小兔朵朵",
+      "aliases": [],
+      "appearance": "小兔朵朵",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+      ],
+      "visual_prompt": "小兔朵朵，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    },
+    {
+      "character_id": "char_002",
+      "name": "小松鼠",
+      "aliases": [],
+      "appearance": "小松鼠",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+      ],
+      "visual_prompt": "小松鼠，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S001",
+      "page_no": 1,
+      "order": 1,
+      "duration_seconds": 6.0,
+      "start": 0.0,
+      "end": 6.0,
+      "start_state": "雨天森林入口；人物：小兔朵朵、小松鼠",
+      "action": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖",
+      "end_state": "雨天森林入口；清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖完成后的状态；人物：小兔朵朵、小松鼠",
+      "scene": "雨天森林入口",
+      "objects": [
+        "红雨伞",
+        "小蘑菇"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_prompt": "小兔朵朵，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_prompt": "小松鼠，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png"
+      ],
+      "visual_prompt": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色。场景：雨天森林入口。动作：清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。人物：小兔朵朵、小松鼠。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠在雨里发抖。",
+      "dialogue": [],
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S002",
+      "page_no": 2,
+      "order": 2,
+      "duration_seconds": 6.0,
+      "start": 6.0,
+      "end": 12.0,
+      "start_state": "雨天森林入口；清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖完成后的状态；人物：小兔朵朵、小松鼠",
+      "action": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨",
+      "end_state": "大树下；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨完成后的状态；人物：小兔朵朵、小松鼠",
+      "scene": "大树下",
+      "objects": [
+        "红雨伞",
+        "大树",
+        "松果"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_prompt": "小兔朵朵，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_prompt": "小松鼠，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png"
+      ],
+      "visual_prompt": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色。场景：大树下。动作：朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。人物：小兔朵朵、小松鼠。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大树下。",
+      "dialogue": [],
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S003",
+      "page_no": 3,
+      "order": 3,
+      "duration_seconds": 6.0,
+      "start": 12.0,
+      "end": 18.0,
+      "start_state": "大树下；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨完成后的状态；人物：小兔朵朵、小松鼠",
+      "action": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了",
+      "end_state": "雨后的森林；雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了完成后的状态；人物：小兔朵朵、小松鼠",
+      "scene": "雨后的森林",
+      "objects": [
+        "松果",
+        "彩虹"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_prompt": "小兔朵朵，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_prompt": "小松鼠，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png"
+      ],
+      "visual_prompt": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色。场景：雨后的森林。动作：雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。人物：小兔朵朵、小松鼠。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑了。",
+      "dialogue": [],
+      "transition": "淡出"
+    }
+  ],
+  "delivery_note": "每个分镜先生成关键帧，再用参考图和头尾状态生成视频；失败时只重跑单个shot。"
+}

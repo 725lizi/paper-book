@@ -1,0 +1,590 @@
+{
+  "schema_version": "m1.0",
+  "book": {
+    "book_id": "public_sample_rabbit_umbrella",
+    "title": "小兔的雨伞",
+    "style": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色",
+    "license": "本项目原创合成样图，可用于比赛演示",
+    "source": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\manifest.json",
+    "page_count": 3,
+    "sample_mode": true
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_01.png",
+      "source_kind": "sample",
+      "text": {
+        "raw": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠在雨里发抖",
+        "normalized": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠在雨里发抖",
+        "confidence_avg": 0.9767,
+        "confidence_min": 0.9569,
+        "character_count": 28,
+        "blocks": [
+          {
+            "text": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠",
+            "score": 0.9964,
+            "box": [
+              91.0,
+              82.0,
+              783.0,
+              117.0
+            ]
+          },
+          {
+            "text": "在雨里发抖",
+            "score": 0.9569,
+            "box": [
+              89.0,
+              124.0,
+              244.0,
+              164.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "vlm_fixture_used"
+        ],
+        "review_status": "needs_model_validation",
+        "vlm_text_similarity": 1.0
+      },
+      "visual_content": {
+        "summary": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          "红雨伞",
+          "小蘑菇"
+        ],
+        "relations": [],
+        "events": [
+          {
+            "summary": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+            "characters": [
+              "小兔朵朵",
+              "小松鼠"
+            ]
+          }
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "aliases": [],
+          "visual_instance_id": "P001_C01",
+          "appearance": "小兔朵朵",
+          "action": "朵朵撑着红雨伞，看见淋雨的小松鼠。",
+          "emotion": "担心",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "aliases": [],
+          "visual_instance_id": "P001_C02",
+          "appearance": "小松鼠",
+          "action": "朵朵撑着红雨伞，看见淋雨的小松鼠。",
+          "emotion": "担心",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "雨天森林入口",
+        "objects": [
+          "红雨伞",
+          "小蘑菇"
+        ]
+      },
+      "narrative_order": "P001",
+      "character_image_links": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_instance_id": "P001_C01",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_instance_id": "P001_C02",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_02.png",
+      "source_kind": "sample",
+      "text": {
+        "raw": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大树下。",
+        "normalized": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大树下。",
+        "confidence_avg": 0.9988,
+        "confidence_min": 0.9976,
+        "character_count": 26,
+        "blocks": [
+          {
+            "text": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大",
+            "score": 0.9976,
+            "box": [
+              92.0,
+              83.0,
+              782.0,
+              116.0
+            ]
+          },
+          {
+            "text": "树下。",
+            "score": 0.9999,
+            "box": [
+              87.0,
+              124.0,
+              165.0,
+              163.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "vlm_fixture_used"
+        ],
+        "review_status": "needs_model_validation",
+        "vlm_text_similarity": 1.0
+      },
+      "visual_content": {
+        "summary": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          "红雨伞",
+          "大树",
+          "松果"
+        ],
+        "relations": [],
+        "events": [
+          {
+            "summary": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+            "characters": [
+              "小兔朵朵",
+              "小松鼠"
+            ]
+          }
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "aliases": [],
+          "visual_instance_id": "P002_C01",
+          "appearance": "小兔朵朵",
+          "action": "朵朵把雨伞移到小松鼠头顶，它们一起躲雨。",
+          "emotion": "温暖",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "aliases": [],
+          "visual_instance_id": "P002_C02",
+          "appearance": "小松鼠",
+          "action": "朵朵把雨伞移到小松鼠头顶，它们一起躲雨。",
+          "emotion": "温暖",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "大树下",
+        "objects": [
+          "红雨伞",
+          "大树",
+          "松果"
+        ]
+      },
+      "narrative_order": "P002",
+      "character_image_links": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_instance_id": "P002_C01",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_instance_id": "P002_C02",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\samples\\page_03.png",
+      "source_kind": "sample",
+      "text": {
+        "raw": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑了。",
+        "normalized": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑了。",
+        "confidence_avg": 0.9987,
+        "confidence_min": 0.998,
+        "character_count": 25,
+        "blocks": [
+          {
+            "text": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑",
+            "score": 0.9993,
+            "box": [
+              91.0,
+              81.0,
+              784.0,
+              117.0
+            ]
+          },
+          {
+            "text": "了。",
+            "score": 0.998,
+            "box": [
+              89.0,
+              128.0,
+              135.0,
+              163.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "vlm_fixture_used"
+        ],
+        "review_status": "needs_model_validation",
+        "vlm_text_similarity": 1.0
+      },
+      "visual_content": {
+        "summary": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          "松果",
+          "彩虹"
+        ],
+        "relations": [],
+        "events": [
+          {
+            "summary": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+            "characters": [
+              "小兔朵朵",
+              "小松鼠"
+            ]
+          }
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "aliases": [],
+          "visual_instance_id": "P003_C01",
+          "appearance": "小兔朵朵",
+          "action": "小松鼠把松果送给朵朵，朵朵笑了。",
+          "emotion": "开心",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "aliases": [],
+          "visual_instance_id": "P003_C02",
+          "appearance": "小松鼠",
+          "action": "小松鼠把松果送给朵朵，朵朵笑了。",
+          "emotion": "开心",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "雨后的森林",
+        "objects": [
+          "松果",
+          "彩虹"
+        ]
+      },
+      "narrative_order": "P003",
+      "character_image_links": [
+        {
+          "character_id": "char_001",
+          "name": "小兔朵朵",
+          "visual_instance_id": "P003_C01",
+          "bbox": null,
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_002",
+          "name": "小松鼠",
+          "visual_instance_id": "P003_C02",
+          "bbox": null,
+          "confidence": 0.9
+        }
+      ]
+    }
+  ],
+  "story": {
+    "sequence": [
+      "P001",
+      "P002",
+      "P003"
+    ],
+    "characters": [
+      {
+        "character_id": "char_001",
+        "canonical_name": "小兔朵朵",
+        "aliases": [],
+        "appearance": "小兔朵朵",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "character_id": "char_002",
+        "canonical_name": "小松鼠",
+        "aliases": [],
+        "appearance": "小松鼠",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event_id": "P001_E01",
+        "page_no": 1,
+        "sequence": "P001-E01",
+        "summary": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+        "characters": [
+          "小兔朵朵",
+          "小松鼠"
+        ],
+        "causes": []
+      },
+      {
+        "event_id": "P002_E01",
+        "page_no": 2,
+        "sequence": "P002-E01",
+        "summary": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+        "characters": [
+          "小兔朵朵",
+          "小松鼠"
+        ],
+        "causes": [
+          "P001_E01"
+        ]
+      },
+      {
+        "event_id": "P003_E01",
+        "page_no": 3,
+        "sequence": "P003-E01",
+        "summary": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+        "characters": [
+          "小兔朵朵",
+          "小松鼠"
+        ],
+        "causes": [
+          "P002_E01"
+        ]
+      }
+    ],
+    "narrative_arc": [
+      "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+      "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+      "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。"
+    ]
+  },
+  "quality": {
+    "status": "needs_review",
+    "empty_pages": [],
+    "review_pages": [
+      1,
+      2,
+      3
+    ],
+    "page_count": 3,
+    "validation_errors": []
+  },
+  "provenance": {
+    "created_at": "2026-11-11T05:18:01.756503+00:00",
+    "ocr": "rapidocr_onnxruntime",
+    "vlm": {
+      "provider": "fixture",
+      "model": "manifest-ground-truth"
+    },
+    "reasoning": {
+      "status": "not_called_sample_mode"
+    },
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Linked Page M1 Book State",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "book",
+        "pages",
+        "story",
+        "quality",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "m1.0"
+        },
+        "book": {
+          "type": "object"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "character_image_links",
+              "characters",
+              "narrative_order",
+              "page_no",
+              "scene",
+              "text",
+              "visual_content"
+            ],
+            "properties": {
+              "page_no": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "image_path": {
+                "type": "string"
+              },
+              "text": {
+                "type": "object",
+                "required": [
+                  "raw",
+                  "normalized",
+                  "confidence_avg",
+                  "quality_flags"
+                ],
+                "properties": {
+                  "raw": {
+                    "type": "string"
+                  },
+                  "normalized": {
+                    "type": "string"
+                  },
+                  "confidence_avg": {
+                    "type": "number"
+                  },
+                  "confidence_min": {
+                    "type": "number"
+                  },
+                  "character_count": {
+                    "type": "integer"
+                  },
+                  "blocks": {
+                    "type": "array"
+                  },
+                  "quality_flags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "review_status": {
+                    "type": "string"
+                  },
+                  "vlm_text_similarity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "visual_content": {
+                "type": "object"
+              },
+              "characters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "character_id",
+                    "name",
+                    "visual_instance_id"
+                  ],
+                  "properties": {
+                    "character_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "aliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "visual_instance_id": {
+                      "type": "string"
+                    },
+                    "appearance": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "emotion": {
+                      "type": "string"
+                    },
+                    "bbox": {
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "confidence": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "scene": {
+                "type": "object"
+              },
+              "narrative_order": {
+                "type": "string"
+              },
+              "character_image_links": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "story": {
+          "type": "object"
+        },
+        "quality": {
+          "type": "object"
+        },
+        "provenance": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

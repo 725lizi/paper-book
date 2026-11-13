@@ -8,3 +8,5 @@ pydantic>=2.9,<3
 python-multipart>=0.0.9          # 流水线 PDF 上传（multipart/form-data）
 # 测试/本地联调用：TestClient 依赖 httpx，非线上运行必需
 httpx>=0.27
+numpy>=1.26,<3                   # M1 图像/算法处理
+opencv-python-headless>=4.8      # M1 画面读取
