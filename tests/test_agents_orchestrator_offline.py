@@ -238,6 +238,18 @@ check("角色问题返回角色", "小兔朵朵" in r_who["characters"])
 r_none = ia.ask(state14, "宇宙飞船火箭zzz")
 check("无关问题不硬答", r_none["evidence_pages"] == [] and r_none["confidence"] == 0.0)
 
+# 边界：空问题、纯标点、纯停用词都不硬答
+for index, empty_q in enumerate(["", "？？？", "的吗呢啊", "   "], start=1):
+    r_empty = ia.ask(state14, empty_q)
+    check(f"边界不硬答{index}", r_empty["evidence_pages"] == [])
+
+# 中英文切词与停用词
+from backend.agents.retrieval import content_terms, tokenize  # noqa: E402
+check("英文按整词切分", "rabbit" in tokenize("the rabbit"))
+check("英文停用词被过滤",
+      "rabbit" in content_terms("the rabbit") and "the" not in content_terms("the rabbit"))
+check("中文bigram切分", "松鼠" in tokenize("小松鼠"))
+
 # 未跑 run 直接 ask 也能按需初始化
 state15 = new_state(WORK / "book.pdf", WORK / "job15")
 state15.book_state = fake_book_state()
