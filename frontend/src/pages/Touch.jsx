@@ -1,63 +1,132 @@
-// 触控页占位：说明后续点读、角色对话、语音问答与儿童安全边界。
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getM1Demo, postM4Touch } from '../api/client.js'
+import { getM4SessionId } from '../utils/session.js'
 
-const FEATURES = [
-  {
-    icon: '👆',
-    title: '点读万物',
-    description:
-      '孩子用手指点画面里的角色或物体，系统识别目标并用简单的话解释它是什么、在做什么。',
-  },
-  {
-    icon: '🎭',
-    title: '角色扮演',
-    description:
-      '和绘本里的角色直接对话，保持角色人设与说话方式，让故事从纸面延伸到孩子身边。',
-  },
-  {
-    icon: '🗣️',
-    title: '语音问答',
-    description:
-      '接入 ASR、对话与 TTS，支持孩子直接用说的方式提问，再听到亲切的语音回答。',
-  },
-  {
-    icon: '🛡️',
-    title: '儿童安全边界',
-    description:
-      '内容审核、家长可控开关与使用时长提醒，保证互动内容适龄、温和、可解释。',
-  },
-]
 
 export default function Touch() {
+  const [demo, setDemo] = useState(null)
+  const [result, setResult] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const imageRef = useRef(null)
+  const sessionRef = useRef(getM4SessionId())
+
+  useEffect(() => {
+    const controller = new AbortController()
+    getM1Demo({ signal: controller.signal })
+      .then(setDemo)
+      .catch((reason) => {
+        if (reason?.name !== 'AbortError') setError(reason?.message || '触控演示加载失败')
+      })
+    return () => controller.abort()
+  }, [])
+
+  async function handleImageClick(event) {
+    if (!demo || busy) return
+    const image = imageRef.current
+    if (!image) return
+    const rect = image.getBoundingClientRect()
+    const x = ((event.clientX - rect.left) / rect.width) * image.naturalWidth
+    const y = ((event.clientY - rect.top) / rect.height) * image.naturalHeight
+    setBusy(true)
+    setError('')
+    try {
+      const data = await postM4Touch({
+        session_id: sessionRef.current,
+        page_no: demo.touch.page_no,
+        x,
+        y,
+      })
+      setResult(data)
+    } catch (reason) {
+      setError(reason?.message || '点击识别失败')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function overlayStyle() {
+    const bbox = result?.selected?.bbox
+    const image = imageRef.current
+    if (!bbox || !image?.naturalWidth) return null
+    return {
+      left: `${(bbox[0] / image.naturalWidth) * 100}%`,
+      top: `${(bbox[1] / image.naturalHeight) * 100}%`,
+      width: `${((bbox[2] - bbox[0]) / image.naturalWidth) * 100}%`,
+      height: `${((bbox[3] - bbox[1]) / image.naturalHeight) * 100}%`,
+    }
+  }
+
   return (
-    <section className="page-stack">
-      <header className="card hero">
-        <p className="eyebrow">Touch · 触控</p>
-        <h2>让书页回应孩子的手指</h2>
-        <p className="lead">
-          这里是触控与语音交互的占位页。后续会接入点读识别、角色对话与语音问答；
-          当前先保留页面结构与视觉规范，方便下一步迭代。
+    <section className='page-stack'>
+      <header className='card hero'>
+        <p className='eyebrow'>Touch · 点哪讲哪</p>
+        <h2>真实点击坐标，选择具体实例</h2>
+        <p className='lead'>
+          点击样图中的小蘑菇或其他目标。前端把浏览器坐标映射回原图，后端返回候选框、
+          目标得分和候选歧义信息。
         </p>
-        <div className="hero-actions">
-          <Link className="btn btn-primary" to="/chat">
-            先去对话页试试
-          </Link>
-          <span className="placeholder-chip">触控交互 · 开发中</span>
+        <div className='hero-actions'>
+          <Link className='btn btn-ghost' to='/read'>返回阅读页</Link>
+          <Link className='btn btn-ghost' to='/chat'>继续语音问答</Link>
         </div>
       </header>
 
-      <div className="card-grid">
-        {FEATURES.map((feature) => (
-          <article className="card feature-card" key={feature.title}>
-            <span className="feature-icon" aria-hidden="true">
-              {feature.icon}
-            </span>
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-            <span className="placeholder-chip">后续接入</span>
+      {error && <div className='backend-banner'>{error}</div>}
+      {!demo && !error && <div className='card empty-state'>正在准备触控样图……</div>}
+
+      {demo && (
+        <div className='touch-layout'>
+          <article className='card touch-stage'>
+            <div className='section-head compact'>
+              <div>
+                <p className='eyebrow'>交互画布</p>
+                <h3>第 {demo.touch.page_no} 页 · 直接点击画面目标</h3>
+              </div>
+              <span className='stream-badge'>{busy ? '识别中…' : '坐标已归一化'}</span>
+            </div>
+            <button className='touch-image-button' type='button' onClick={handleImageClick} disabled={busy}>
+              <img
+                ref={imageRef}
+                className='touch-image'
+                src={demo.pages[0].image_url}
+                alt='公开绘本触控样图'
+              />
+              {overlayStyle() && <span className='touch-box' style={overlayStyle()} />}
+            </button>
+            <p className='muted'>真实平板接入时复用同一接口；当前样图算法为CPU预研基线。</p>
           </article>
-        ))}
-      </div>
+
+          <aside className='page-stack'>
+            <article className='card result-card'>
+              <p className='eyebrow'>实例识别</p>
+              {result ? (
+                <>
+                  <h3>{result.target_name || '画面候选对象'}</h3>
+                  <p>边界框：<code>{result.selected.bbox.join(', ')}</code></p>
+                  <p>点击是否落在候选内：{result.selected.contains_click ? '是' : '否'}</p>
+                  <p>候选得分：{(result.selected.score * 100).toFixed(1)}%</p>
+                  <p>候选数量：{result.candidates.length}</p>
+                  <p className={result.ambiguous ? 'warning-text' : 'muted'}>
+                    {result.ambiguous ? '相似候选较多，真实界面应让儿童二次确认。' : '当前候选较明确。'}
+                  </p>
+                </>
+              ) : (
+                <p className='empty-state'>请点击画面中的小目标。</p>
+              )}
+            </article>
+
+            <article className='card result-card'>
+              <p className='eyebrow'>语音链路</p>
+              <p>TTS：{demo.speech.tts_status}</p>
+              <p>ASR：{demo.speech.asr_status}</p>
+              <p>TTS→ASR 相似度：{(demo.speech.similarity * 100).toFixed(1)}%</p>
+              <p className='muted'>语音提问入口在对话页，识别结果和触控记录会进入同一会话。</p>
+            </article>
+          </aside>
+        </div>
+      )}
     </section>
   )
 }

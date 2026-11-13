@@ -7,6 +7,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .routers import chat_router, health_router
+from .routers.m1_demo import router as m1_demo_router
+from .routers.m4_demo import router as m4_demo_router
+from .routers.m2_demo import router as m2_demo_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -40,6 +43,9 @@ app.add_middleware(
 # 健康检查保持在根路径 /health（容器探针、负载均衡的通用约定），
 # 业务接口统一挂到 /api 前缀下，后续新增路由只需在 routers/ 里加文件。
 app.include_router(health_router)
+app.include_router(m1_demo_router, prefix='/api')
+app.include_router(m4_demo_router, prefix='/api')
+app.include_router(m2_demo_router, prefix='/api')
 app.include_router(chat_router, prefix="/api")
 
 logger.info("FastAPI 应用已创建：health=/health，chat=/api/chat，stream=/api/chat/stream")

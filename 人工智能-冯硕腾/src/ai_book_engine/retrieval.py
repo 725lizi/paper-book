@@ -104,6 +104,12 @@ class HybridPageIndex:
         preferred_pages: list[int] | None = None,
     ) -> list[SearchHit]:
         query_tokens = tokenize_cn(query)
+        if any(word in query for word in ['天气', '季节']):
+            query_tokens.extend(['下雨', '晴天', '刮风', '下雪'])
+        if '颜色' in query:
+            query_tokens.extend(list('红黄蓝绿白黑灰粉紫'))
+        if '关系' in query:
+            query_tokens.extend(['朋友', '关系', '妈妈', '爸爸', '哥哥', '姐姐', '弟弟', '妹妹'])
         if not query_tokens:
             return []
         query_compact = PUNCT_RE.sub("", query.lower())
@@ -130,6 +136,11 @@ class HybridPageIndex:
                 np.dot(query_vector, self.vectors[len(scored)])
             )
             compact_doc = PUNCT_RE.sub("", doc["text"].lower())
+            intent_bonus = 0.0
+            if "颜色" in query and any(char in compact_doc for char in "红黄蓝绿白黑灰粉紫"):
+                intent_bonus += 0.8
+            if "关系" in query and any(word in compact_doc for word in ["朋友", "妈妈", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹"]):
+                intent_bonus += 0.8
             phrase_bonus = 0.0
             for start in range(len(query_compact)):
                 span = min(8, len(query_compact) - start)
@@ -142,7 +153,7 @@ class HybridPageIndex:
                         )
                         break
                     span -= 1
-            score = bm25_score + 0.55 * vector_score + phrase_bonus
+            score = bm25_score + 0.55 * vector_score + phrase_bonus + intent_bonus
             if preferred_pages and doc["page_no"] in preferred_pages:
                 score += 1.3
             scored.append(
@@ -246,7 +257,7 @@ def answer_question(
             str(page["understanding"].get("summary", ""))
             for page in evidence_rows
         )
-    elif any(word in query for word in ["哪一页", "哪里", "片段"]):
+    elif any(word in query for word in ['哪一页', '哪段视频', '视频片段']):
         answer_text = "相关内容位于第" + "、".join(
             str(page) for page in evidence_pages
         ) + "页，已返回对应视频片段。"

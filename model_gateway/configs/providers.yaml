@@ -5,6 +5,17 @@
 default_provider: deepseek
 
 providers:
+  deepseek_flash:
+    provider_class: deepseek
+    base_url: https://api.deepseek.com
+    model: deepseek-v4.1-flash
+    api_key_env: DEEPSEEK_API_KEY
+    enabled: true
+    capabilities:
+      vision: false
+      tool_calling: true
+      json_mode: true
+
   deepseek:
     provider_class: deepseek
     base_url: https://api.deepseek.com

@@ -311,3 +311,85 @@ export async function streamChat(message, onChunk, { signal } = {}) {
 
   return fullText
 }
+
+export async function getM1Demo({ signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m1/demo'),
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal,
+    },
+    15000,
+  )
+  await assertOk(response)
+  return readJson(response, 'M1演示数据解析失败。')
+}
+
+export async function getM2Demo({ signal } = {}) {
+  const response = await fetchWithTimeout(buildUrl('/api/m2/demo'), { signal }, 15000)
+  await assertOk(response)
+  return readJson(response, 'M2故事分镜解析失败。')
+}
+
+export async function getM4Demo({ signal } = {}) {
+  const response = await fetchWithTimeout(buildUrl('/api/m4/demo'), { signal }, 15000)
+  await assertOk(response)
+  return readJson(response, 'M4演示数据解析失败。')
+}
+
+export async function postM4Ask(question, sessionId, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/ask'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ question, session_id: sessionId }),
+      signal,
+    },
+    30000,
+  )
+  await assertOk(response)
+  return readJson(response, '书内问答响应解析失败。')
+}
+
+export async function postM4Audio(audioBase64, sessionId, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/ask-audio'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ audio_base64: audioBase64, session_id: sessionId }),
+      signal,
+    },
+    60000,
+  )
+  await assertOk(response)
+  return readJson(response, '语音问答响应解析失败。')
+}
+
+export async function getM4History(sessionId, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl(`/api/m4/history/${encodeURIComponent(sessionId)}`),
+    { signal },
+    15000,
+  )
+  await assertOk(response)
+  return readJson(response, '会话历史解析失败。')
+}
+
+export async function postM4Touch(payload, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/touch'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    },
+    30000,
+  )
+  await assertOk(response)
+  return readJson(response, '触控识别响应解析失败。')
+}
