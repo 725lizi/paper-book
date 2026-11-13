@@ -11,6 +11,7 @@ from .m1.model_gateway import DeepSeekFlashModel
 from .m1.pipeline import build_m1_from_manifest, build_m1_from_source
 from .m4.benchmark import run_benchmark, write_report
 from .m2.generator import build_story_package
+from .sample_book import generate_english_sample_book, generate_sample_book
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +57,14 @@ def main() -> None:
         type=Path,
         default=PACKAGE_ROOT / 'artifacts' / 'm4' / 'm5_query_16k.wav',
     )
+    benchmark.add_argument(
+        '--audio-wav-en',
+        type=Path,
+        default=PACKAGE_ROOT / 'artifacts' / 'm4' / 'm5_query_en_16k.wav',
+    )
     benchmark.add_argument('--output-dir', type=Path, default=DEFAULT_M1_OUTPUT)
+    bilingual = sub.add_parser('bilingual-sample', help='生成并验证中英文公开样书')
+    bilingual.add_argument('--output-dir', type=Path, default=PACKAGE_ROOT / 'artifacts' / 'bilingual')
     args = parser.parse_args()
     if args.command == 'sample':
         result = build_m1_from_manifest(args.manifest.resolve(), args.output.resolve())
@@ -100,14 +108,30 @@ def main() -> None:
             model.close()
         return
     if args.command == 'm4-benchmark':
-        report = run_benchmark(PACKAGE_ROOT, args.audio_wav.resolve())
+        report = run_benchmark(PACKAGE_ROOT, args.audio_wav.resolve(), args.audio_wav_en.resolve())
         json_path, md_path = write_report(report, args.output_dir.resolve())
         print(json.dumps({
             'json': str(json_path),
             'markdown': str(md_path),
             'answer_accuracy': report['qa']['answer_accuracy'],
-            'touch_correct': report['touch']['correct'],
-            'voice': report['voice'],
+            'touch_correct': all(item['correct'] for item in report['touch'].values()),
+            'voices': report['voices'],
+        }, ensure_ascii=False, indent=2))
+        return
+    if args.command == 'bilingual-sample':
+        root = args.output_dir.resolve()
+        zh_dir = root / 'zh'
+        en_dir = root / 'en'
+        zh_manifest = zh_dir / 'manifest.json'
+        en_manifest = en_dir / 'manifest.json'
+        generate_sample_book(zh_dir)
+        generate_english_sample_book(en_dir)
+        zh_result = build_m1_from_manifest(zh_manifest, root / 'zh_m1.json')
+        en_result = build_m1_from_manifest(en_manifest, root / 'en_m1.json')
+        print(json.dumps({
+            'zh': {'pages': len(zh_result['pages']), 'chars': sum(len(p['text']['normalized']) for p in zh_result['pages'])},
+            'en': {'pages': len(en_result['pages']), 'chars': sum(len(p['text']['normalized']) for p in en_result['pages'])},
+            'output_dir': str(root),
         }, ensure_ascii=False, indent=2))
         return
     print(json.dumps({

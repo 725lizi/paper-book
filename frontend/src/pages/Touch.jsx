@@ -247,7 +247,7 @@ function CoordinateTouch() {
 
   useEffect(() => {
     const controller = new AbortController()
-    getM1Demo({ signal: controller.signal })
+    getM1Demo('zh', { signal: controller.signal })
       .then(setDemo)
       .catch((reason) => {
         if (reason?.name !== 'AbortError') setError(reason?.message || '触控演示加载失败')

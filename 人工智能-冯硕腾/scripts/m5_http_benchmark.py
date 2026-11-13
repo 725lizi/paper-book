@@ -37,6 +37,11 @@ def main() -> None:
         default=PACKAGE_ROOT / 'artifacts' / 'm4' / 'm5_query_16k.wav',
     )
     parser.add_argument(
+        '--en-audio-wav',
+        type=Path,
+        default=PACKAGE_ROOT / 'artifacts' / 'm4' / 'm5_query_en_16k.wav',
+    )
+    parser.add_argument(
         '--output',
         type=Path,
         default=PACKAGE_ROOT / 'artifacts' / 'm1' / 'm5_http_latency.json',
@@ -56,6 +61,7 @@ def main() -> None:
     text = []
     touch = []
     voice = []
+    text_en = []
     for index in range(args.iterations):
         started = time.perf_counter()
         response = requests.post(
@@ -73,6 +79,14 @@ def main() -> None:
         )
         response.raise_for_status()
         touch.append((time.perf_counter() - started) * 1000)
+        started = time.perf_counter()
+        response = requests.post(
+            base_url + '/api/m4/ask',
+            json={'session_id': f'http-en-{index}', 'question': 'What gift did Little Squirrel give Duoduo?', 'book_id': 'en'},
+            timeout=10,
+        )
+        response.raise_for_status()
+        text_en.append((time.perf_counter() - started) * 1000)
     if args.audio_wav.exists():
         audio = base64.b64encode(args.audio_wav.read_bytes()).decode('ascii')
         for index in range(args.voice_iterations):
@@ -84,12 +98,26 @@ def main() -> None:
             )
             response.raise_for_status()
             voice.append((time.perf_counter() - started) * 1000)
+    voice_en = []
+    if args.en_audio_wav.exists():
+        audio = base64.b64encode(args.en_audio_wav.read_bytes()).decode('ascii')
+        for index in range(args.voice_iterations):
+            started = time.perf_counter()
+            response = requests.post(
+                base_url + '/api/m4/ask-audio',
+                json={'session_id': f'voice-en-{index}', 'audio_base64': audio, 'book_id': 'en'},
+                timeout=30,
+            )
+            response.raise_for_status()
+            voice_en.append((time.perf_counter() - started) * 1000)
     server.should_exit = True
     thread.join(timeout=5)
     report = {
         'text_ms': {'mean': round(statistics.mean(text), 2), 'p50': pct(text, 0.5), 'p95': pct(text, 0.95)},
+        'text_ms_en': {'mean': round(statistics.mean(text_en), 2), 'p50': pct(text_en, 0.5), 'p95': pct(text_en, 0.95)},
         'touch_ms': {'mean': round(statistics.mean(touch), 2), 'p50': pct(touch, 0.5), 'p95': pct(touch, 0.95)},
         'voice_ms': {'samples': [round(value, 2) for value in voice], 'mean': round(statistics.mean(voice), 2) if voice else None},
+        'voice_ms_en': {'samples': [round(value, 2) for value in voice_en], 'mean': round(statistics.mean(voice_en), 2) if voice_en else None},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

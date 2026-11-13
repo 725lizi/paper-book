@@ -9,7 +9,7 @@ SPACE_RE = re.compile(r'\s+')
 
 
 def normalize_text(text: str) -> str:
-    return SPACE_RE.sub('', text or '')
+    return SPACE_RE.sub(' ', text or '').strip()
 
 
 def assess_text_quality(
@@ -43,7 +43,7 @@ def assess_text_quality(
         'normalized': normalized,
         'confidence_avg': round(avg, 4),
         'confidence_min': round(min_score, 4),
-        'character_count': len(normalized),
+        'character_count': len(SPACE_RE.sub('', normalized)),
         'blocks': blocks,
         'quality_flags': flags,
         'review_status': 'needs_human_review' if flags else 'auto_pass',

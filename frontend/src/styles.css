@@ -586,6 +586,18 @@ textarea:disabled {
   cursor: not-allowed;
 }
 
+.book-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip.is-active {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+}
+
 .chat-actions {
   display: flex;
   flex-wrap: wrap;

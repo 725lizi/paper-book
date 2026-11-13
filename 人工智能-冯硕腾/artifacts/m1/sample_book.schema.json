@@ -24,6 +24,7 @@
         "required": [
           "character_image_links",
           "characters",
+          "hotspots",
           "narrative_order",
           "page_no",
           "scene",
@@ -138,6 +139,9 @@
             "type": "string"
           },
           "character_image_links": {
+            "type": "array"
+          },
+          "hotspots": {
             "type": "array"
           }
         }

@@ -12,6 +12,7 @@ PAGE_KEYS = {
     'scene',
     'narrative_order',
     'character_image_links',
+    'hotspots',
 }
 
 
@@ -57,6 +58,7 @@ def json_schema() -> dict[str, Any]:
             'scene': {'type': 'object'},
             'narrative_order': {'type': 'string'},
             'character_image_links': {'type': 'array'},
+            'hotspots': {'type': 'array'},
         },
     }
     return {

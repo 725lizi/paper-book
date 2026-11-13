@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 import json
+import difflib
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 
 
@@ -19,6 +20,9 @@ ASSETS = {
     'page-3': ARTIFACTS / 'samples' / 'page_03.png',
     'touch-overlay': ARTIFACTS / 'grounding' / 'click_result.png',
     'sample-pdf': ARTIFACTS / 'm1' / 'sample_book.pdf',
+    'book-en-page-1': ARTIFACTS / 'bilingual' / 'en' / 'page_01.png',
+    'book-en-page-2': ARTIFACTS / 'bilingual' / 'en' / 'page_02.png',
+    'book-en-page-3': ARTIFACTS / 'bilingual' / 'en' / 'page_03.png',
 }
 
 
@@ -29,18 +33,35 @@ def _read_json(path: Path) -> dict[str, Any] | list[Any]:
 
 
 @router.get('/m1/demo', summary='M1公开样图演示数据')
-async def m1_demo() -> dict[str, Any]:
-    state = _read_json(ARTIFACTS / 'm1' / 'sample_book.json')
-    qa = _read_json(ARTIFACTS / 'qa' / 'qa_results.json')
+async def m1_demo(book_id: str = Query('zh', pattern='^(zh|en)$')) -> dict[str, Any]:
+    state_path = ARTIFACTS / 'm1' / 'sample_book.json' if book_id == 'zh' else ARTIFACTS / 'bilingual' / 'en_m1.json'
+    state = _read_json(state_path)
+    qa = _read_json(ARTIFACTS / 'qa' / 'qa_results.json') if book_id == 'zh' else []
     touch = _read_json(ARTIFACTS / 'grounding' / 'click_result.json')
     speech = _read_json(ARTIFACTS / 'audio' / 'speech_validation.json')
     summary = _read_json(ARTIFACTS / 'reports' / 'acceptance_summary.json')
+    if book_id == 'en':
+        manifest = _read_json(ARTIFACTS / 'bilingual' / 'en' / 'manifest.json')
+        accuracy = sum(
+            difflib.SequenceMatcher(
+                None,
+                manifest['pages'][index]['text'],
+                page['text']['normalized'],
+            ).ratio()
+            for index, page in enumerate(state['pages'])
+        ) / len(state['pages'])
+        qa_evidence = None
+        asr_similarity = None
+    else:
+        accuracy = summary.get('ocr_char_accuracy')
+        qa_evidence = summary.get('qa_evidence_hit_rate')
+        asr_similarity = summary.get('asr_char_similarity')
     pages = []
     for page in state['pages']:
         page_no = page['page_no']
         pages.append({
             'page_no': page_no,
-            'image_url': f'/api/m1/assets/page-{page_no}',
+            'image_url': f'/api/m1/assets/{"page" if book_id == "zh" else "book-en-page"}-{page_no}',
             'text': page['text']['normalized'],
             'confidence_avg': page['text']['confidence_avg'],
             'quality_flags': page['text']['quality_flags'],
@@ -48,23 +69,25 @@ async def m1_demo() -> dict[str, Any]:
             'scene': page['scene'],
             'characters': page['characters'],
             'narrative_order': page['narrative_order'],
+            'hotspots': page.get('hotspots', []),
         })
     return {
-        'mode': 'public-sample',
+        'mode': f'public-sample-{book_id}',
+        'book_id': book_id,
         'notice': '公开样图预计算结果；真实绘本与真实VLM待11-12说明会后接入',
         'book': state['book'],
         'metrics': {
             'page_count': len(pages),
             'character_count': len(state['story']['characters']),
             'event_count': len(state['story']['events']),
-            'ocr_char_accuracy': summary.get('ocr_char_accuracy'),
-            'qa_evidence_hit_rate': summary.get('qa_evidence_hit_rate'),
-            'asr_char_similarity': summary.get('asr_char_similarity'),
+            'ocr_char_accuracy': accuracy,
+            'qa_evidence_hit_rate': qa_evidence,
+            'asr_char_similarity': asr_similarity,
         },
         'pages': pages,
         'sequence': state['story']['sequence'],
         'events': state['story']['events'],
-        'qa': qa[:2],
+        'qa': qa[:2] if isinstance(qa, list) else [],
         'touch': {
             'page_no': 1,
             'target': touch.get('ground_truth', {}).get('target', '小目标'),

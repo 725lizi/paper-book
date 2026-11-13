@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-11-11T11:17:13.566988+00:00",
-  "scope": "原创三页公开样图，非官方绘本最终成绩",
+  "generated_at": "2026-11-13T10:58:32.709053+00:00",
+  "scope": "原创中英文三页样书，不是官方绘本或隐藏测试集成绩",
   "qa": {
-    "cases": 10,
-    "correct": 9,
-    "answer_accuracy": 0.9,
+    "cases": 20,
+    "correct": 17,
+    "answer_accuracy": 0.85,
     "evidence_accuracy": 0.9,
     "latency_ms": {
-      "mean": 0.07,
-      "p50": 0.06,
-      "p95": 0.09
+      "mean": 0.1,
+      "p50": 0.09,
+      "p95": 0.15
     },
     "results": [
       {
-        "id": "q01",
+        "id": "zh01",
         "question": "小兔朵朵带了什么？",
-        "expected_pages": [
+        "pages": [
           1
         ],
-        "expected_terms": [
+        "terms": [
           "红雨伞"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -28,15 +28,15 @@
         "evidence_correct": true,
         "answer_terms_correct": true,
         "correct": true,
-        "latency_ms": 0.09
+        "latency_ms": 0.14
       },
       {
-        "id": "q02",
+        "id": "zh02",
         "question": "谁在雨里发抖？",
-        "expected_pages": [
+        "pages": [
           1
         ],
-        "expected_terms": [
+        "terms": [
           "小松鼠"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -49,13 +49,13 @@
         "latency_ms": 0.06
       },
       {
-        "id": "q03",
+        "id": "zh03",
         "question": "朵朵为什么把雨伞分给小松鼠？",
-        "expected_pages": [
+        "pages": [
           1,
           2
         ],
-        "expected_terms": [
+        "terms": [
           "发抖"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
@@ -69,12 +69,12 @@
         "latency_ms": 0.09
       },
       {
-        "id": "q04",
+        "id": "zh04",
         "question": "两个好朋友在哪里躲雨？",
-        "expected_pages": [
+        "pages": [
           2
         ],
-        "expected_terms": [
+        "terms": [
           "大树下"
         ],
         "answer": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
@@ -87,12 +87,12 @@
         "latency_ms": 0.07
       },
       {
-        "id": "q05",
+        "id": "zh05",
         "question": "小松鼠送给朵朵什么礼物？",
-        "expected_pages": [
+        "pages": [
           3
         ],
-        "expected_terms": [
+        "terms": [
           "松果"
         ],
         "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
@@ -102,15 +102,15 @@
         "evidence_correct": true,
         "answer_terms_correct": true,
         "correct": true,
-        "latency_ms": 0.07
+        "latency_ms": 0.08
       },
       {
-        "id": "q06",
+        "id": "zh06",
         "question": "雨停以后发生了什么？",
-        "expected_pages": [
+        "pages": [
           3
         ],
-        "expected_terms": [
+        "terms": [
           "松果"
         ],
         "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
@@ -123,12 +123,12 @@
         "latency_ms": 0.06
       },
       {
-        "id": "q07",
+        "id": "zh07",
         "question": "朵朵为什么笑了？",
-        "expected_pages": [
+        "pages": [
           3
         ],
-        "expected_terms": [
+        "terms": [
           "松果"
         ],
         "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
@@ -141,12 +141,12 @@
         "latency_ms": 0.05
       },
       {
-        "id": "q08",
+        "id": "zh08",
         "question": "故事一开始是什么天气？",
-        "expected_pages": [
+        "pages": [
           1
         ],
-        "expected_terms": [
+        "terms": [
           "下雨"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -159,12 +159,12 @@
         "latency_ms": 0.06
       },
       {
-        "id": "q09",
+        "id": "zh09",
         "question": "雨伞是什么颜色？",
-        "expected_pages": [
+        "pages": [
           1
         ],
-        "expected_terms": [
+        "terms": [
           "红雨伞"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -177,12 +177,12 @@
         "latency_ms": 0.05
       },
       {
-        "id": "q10",
+        "id": "zh10",
         "question": "小兔朵朵和小松鼠是什么关系？",
-        "expected_pages": [
+        "pages": [
           2
         ],
-        "expected_terms": [
+        "terms": [
           "好朋友"
         ],
         "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
@@ -192,33 +192,648 @@
         "evidence_correct": false,
         "answer_terms_correct": false,
         "correct": false,
-        "latency_ms": 0.07
+        "latency_ms": 0.08
+      },
+      {
+        "id": "en01",
+        "question": "What did Duoduo bring?",
+        "pages": [
+          1
+        ],
+        "terms": [
+          "umbrella"
+        ],
+        "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": false,
+        "answer_terms_correct": false,
+        "correct": false,
+        "latency_ms": 0.11
+      },
+      {
+        "id": "en02",
+        "question": "Who was shivering in the rain?",
+        "pages": [
+          1
+        ],
+        "terms": [
+          "squirrel"
+        ],
+        "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.12
+      },
+      {
+        "id": "en03",
+        "question": "Why did Duoduo share the umbrella?",
+        "pages": [
+          1,
+          2
+        ],
+        "terms": [
+          "share"
+        ],
+        "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+        "evidence_pages": [
+          2
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.13
+      },
+      {
+        "id": "en04",
+        "question": "Where did the friends shelter?",
+        "pages": [
+          2
+        ],
+        "terms": [
+          "big tree"
+        ],
+        "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+        "evidence_pages": [
+          2
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.13
+      },
+      {
+        "id": "en05",
+        "question": "What gift did Little Squirrel give Duoduo?",
+        "pages": [
+          3
+        ],
+        "terms": [
+          "acorn"
+        ],
+        "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.13
+      },
+      {
+        "id": "en06",
+        "question": "What happened after the rain stopped?",
+        "pages": [
+          3
+        ],
+        "terms": [
+          "acorn"
+        ],
+        "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.14
+      },
+      {
+        "id": "en07",
+        "question": "Why did Duoduo smile?",
+        "pages": [
+          3
+        ],
+        "terms": [
+          "acorn"
+        ],
+        "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+        "evidence_pages": [
+          3
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.08
+      },
+      {
+        "id": "en08",
+        "question": "What was the weather at the beginning?",
+        "pages": [
+          1
+        ],
+        "terms": [
+          "rain"
+        ],
+        "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.15
+      },
+      {
+        "id": "en09",
+        "question": "What color was the umbrella?",
+        "pages": [
+          1
+        ],
+        "terms": [
+          "red"
+        ],
+        "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+        "evidence_pages": [
+          1
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": false,
+        "correct": false,
+        "latency_ms": 0.12
+      },
+      {
+        "id": "en10",
+        "question": "What is the relationship between Duoduo and Little Squirrel?",
+        "pages": [
+          2
+        ],
+        "terms": [
+          "friend"
+        ],
+        "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+        "evidence_pages": [
+          2
+        ],
+        "evidence_correct": true,
+        "answer_terms_correct": true,
+        "correct": true,
+        "latency_ms": 0.22
       }
     ]
   },
+  "languages": {
+    "zh": {
+      "cases": 10,
+      "correct": 9,
+      "answer_accuracy": 0.9,
+      "evidence_accuracy": 0.9,
+      "latency_ms": {
+        "mean": 0.07,
+        "p50": 0.06,
+        "p95": 0.14
+      },
+      "results": [
+        {
+          "id": "zh01",
+          "question": "小兔朵朵带了什么？",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "红雨伞"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.14
+        },
+        {
+          "id": "zh02",
+          "question": "谁在雨里发抖？",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "小松鼠"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.06
+        },
+        {
+          "id": "zh03",
+          "question": "朵朵为什么把雨伞分给小松鼠？",
+          "pages": [
+            1,
+            2
+          ],
+          "terms": [
+            "发抖"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+          "evidence_pages": [
+            2,
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.09
+        },
+        {
+          "id": "zh04",
+          "question": "两个好朋友在哪里躲雨？",
+          "pages": [
+            2
+          ],
+          "terms": [
+            "大树下"
+          ],
+          "answer": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+          "evidence_pages": [
+            2
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.07
+        },
+        {
+          "id": "zh05",
+          "question": "小松鼠送给朵朵什么礼物？",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "松果"
+          ],
+          "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.08
+        },
+        {
+          "id": "zh06",
+          "question": "雨停以后发生了什么？",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "松果"
+          ],
+          "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.06
+        },
+        {
+          "id": "zh07",
+          "question": "朵朵为什么笑了？",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "松果"
+          ],
+          "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.05
+        },
+        {
+          "id": "zh08",
+          "question": "故事一开始是什么天气？",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "下雨"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.06
+        },
+        {
+          "id": "zh09",
+          "question": "雨伞是什么颜色？",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "红雨伞"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.05
+        },
+        {
+          "id": "zh10",
+          "question": "小兔朵朵和小松鼠是什么关系？",
+          "pages": [
+            2
+          ],
+          "terms": [
+            "好朋友"
+          ],
+          "answer": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": false,
+          "answer_terms_correct": false,
+          "correct": false,
+          "latency_ms": 0.08
+        }
+      ]
+    },
+    "en": {
+      "cases": 10,
+      "correct": 8,
+      "answer_accuracy": 0.8,
+      "evidence_accuracy": 0.9,
+      "latency_ms": {
+        "mean": 0.13,
+        "p50": 0.13,
+        "p95": 0.22
+      },
+      "results": [
+        {
+          "id": "en01",
+          "question": "What did Duoduo bring?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "umbrella"
+          ],
+          "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": false,
+          "answer_terms_correct": false,
+          "correct": false,
+          "latency_ms": 0.11
+        },
+        {
+          "id": "en02",
+          "question": "Who was shivering in the rain?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "squirrel"
+          ],
+          "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.12
+        },
+        {
+          "id": "en03",
+          "question": "Why did Duoduo share the umbrella?",
+          "pages": [
+            1,
+            2
+          ],
+          "terms": [
+            "share"
+          ],
+          "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+          "evidence_pages": [
+            2
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.13
+        },
+        {
+          "id": "en04",
+          "question": "Where did the friends shelter?",
+          "pages": [
+            2
+          ],
+          "terms": [
+            "big tree"
+          ],
+          "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+          "evidence_pages": [
+            2
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.13
+        },
+        {
+          "id": "en05",
+          "question": "What gift did Little Squirrel give Duoduo?",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "acorn"
+          ],
+          "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.13
+        },
+        {
+          "id": "en06",
+          "question": "What happened after the rain stopped?",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "acorn"
+          ],
+          "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.14
+        },
+        {
+          "id": "en07",
+          "question": "Why did Duoduo smile?",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "acorn"
+          ],
+          "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+          "evidence_pages": [
+            3
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.08
+        },
+        {
+          "id": "en08",
+          "question": "What was the weather at the beginning?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "rain"
+          ],
+          "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.15
+        },
+        {
+          "id": "en09",
+          "question": "What color was the umbrella?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "red"
+          ],
+          "answer": "Duoduo finds Little Squirrel getting wet in the rain.",
+          "evidence_pages": [
+            1
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": false,
+          "correct": false,
+          "latency_ms": 0.12
+        },
+        {
+          "id": "en10",
+          "question": "What is the relationship between Duoduo and Little Squirrel?",
+          "pages": [
+            2
+          ],
+          "terms": [
+            "friend"
+          ],
+          "answer": "Duoduo shares the umbrella, and the friends shelter under a big tree.",
+          "evidence_pages": [
+            2
+          ],
+          "evidence_correct": true,
+          "answer_terms_correct": true,
+          "correct": true,
+          "latency_ms": 0.22
+        }
+      ]
+    }
+  },
   "touch": {
-    "target_name": "小蘑菇",
-    "correct": true,
-    "latency_ms": 40.34,
-    "selected_bbox": [
-      833,
-      549,
-      883,
-      618
-    ],
-    "ambiguous": false
+    "zh": {
+      "target_name": "小蘑菇",
+      "correct": true,
+      "latency_ms": 40.57,
+      "selected_bbox": [
+        833,
+        549,
+        883,
+        618
+      ]
+    },
+    "en": {
+      "target_name": "little mushroom",
+      "correct": true,
+      "latency_ms": 15.66,
+      "selected_bbox": [
+        833,
+        549,
+        883,
+        618
+      ]
+    }
+  },
+  "voices": {
+    "zh": {
+      "status": "ok",
+      "transcript": "小松鼠送给朵朵什么礼物",
+      "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+      "evidence_pages": [
+        3
+      ],
+      "timing_ms": {
+        "retrieval": 0.25,
+        "total": 0.25,
+        "asr": 1652.74,
+        "speech_total": 1654.58
+      }
+    },
+    "en": {
+      "status": "ok",
+      "transcript": "what gifted little squirrel give do or do or",
+      "answer": "After the rain, Little Squirrel gives Duoduo an acorn and she smiles.",
+      "evidence_pages": [
+        3
+      ],
+      "timing_ms": {
+        "retrieval": 0.32,
+        "total": 0.32,
+        "asr": 1254.13,
+        "speech_total": 1255.89
+      }
+    }
   },
   "voice": {
+    "status": "ok",
     "transcript": "小松鼠送给朵朵什么礼物",
     "answer": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
     "evidence_pages": [
       3
     ],
     "timing_ms": {
-      "retrieval": 0.22,
-      "total": 0.22,
-      "asr": 1527.53,
-      "speech_total": 1529.62
+      "retrieval": 0.25,
+      "total": 0.25,
+      "asr": 1652.74,
+      "speech_total": 1654.58
     }
   },
   "targets": {

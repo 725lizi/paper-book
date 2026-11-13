@@ -1,0 +1,180 @@
+{
+  "schema_version": "m2.0",
+  "book": {
+    "book_id": "public_sample_rabbit_umbrella_en",
+    "title": "Duoduo's Umbrella"
+  },
+  "style_guide": {
+    "global_style": "warm watercolor children book, soft outlines, cream and forest green palette",
+    "palette": "沿用原绘本主色，低对比、温暖、柔和",
+    "camera": "以儿童平视视角为主，一镜一个主要动作"
+  },
+  "characters": [
+    {
+      "character_id": "char_001",
+      "name": "Duoduo",
+      "aliases": [],
+      "appearance": "Duoduo",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+      ],
+      "visual_prompt": "Duoduo，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    },
+    {
+      "character_id": "char_002",
+      "name": "Little Squirrel",
+      "aliases": [],
+      "appearance": "Little Squirrel",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+      ],
+      "visual_prompt": "Little Squirrel，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S001",
+      "page_no": 1,
+      "order": 1,
+      "duration_seconds": 9.0,
+      "start": 0.0,
+      "end": 9.0,
+      "start_state": "Rainyforestentrance；人物：Duoduo、Little Squirrel",
+      "action": "DuoduofindsLittleSquirrelgettingwetintherain.",
+      "end_state": "Rainyforestentrance；DuoduofindsLittleSquirrelgettingwetintherain.完成后的状态；人物：Duoduo、Little Squirrel",
+      "scene": "Rainyforestentrance",
+      "objects": [
+        "red umbrella",
+        "little mushroom"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Duoduo",
+          "visual_prompt": "Duoduo，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Little Squirrel",
+          "visual_prompt": "Little Squirrel，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png"
+      ],
+      "visual_prompt": "warmwatercolorchildrenbook,softoutlines,creamandforestgreenpalette。场景：Rainyforestentrance。动作：DuoduofindsLittleSquirrelgettingwetintherain.。人物：Duoduo、Little Squirrel。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "Onarainymorning,Duoduotherabbitwalksintotheforestwitharedumbrella.SheseesLittleSquirrelshiveringintherain.。",
+      "dialogue": [],
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S002",
+      "page_no": 2,
+      "order": 2,
+      "duration_seconds": 9.0,
+      "start": 9.0,
+      "end": 18.0,
+      "start_state": "Rainyforestentrance；DuoduofindsLittleSquirrelgettingwetintherain.完成后的状态；人物：Duoduo、Little Squirrel",
+      "action": "Duoduosharestheumbrella,andthefriendsshelterunderabigtree.",
+      "end_state": "Underabigtree；Duoduosharestheumbrella,andthefriendsshelterunderabigtree.完成后的状态；人物：Duoduo、Little Squirrel",
+      "scene": "Underabigtree",
+      "objects": [
+        "red umbrella",
+        "big tree",
+        "acorn"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Duoduo",
+          "visual_prompt": "Duoduo，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Little Squirrel",
+          "visual_prompt": "Little Squirrel，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png"
+      ],
+      "visual_prompt": "warmwatercolorchildrenbook,softoutlines,creamandforestgreenpalette。场景：Underabigtree。动作：Duoduosharestheumbrella,andthefriendsshelterunderabigtree.。人物：Duoduo、Little Squirrel。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "DuoduomovestheumbrellaoverLittleSquirrel.Thetwofriendssheltertogetherunderabigtree.。",
+      "dialogue": [],
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S003",
+      "page_no": 3,
+      "order": 3,
+      "duration_seconds": 9.0,
+      "start": 18.0,
+      "end": 27.0,
+      "start_state": "Underabigtree；Duoduosharestheumbrella,andthefriendsshelterunderabigtree.完成后的状态；人物：Duoduo、Little Squirrel",
+      "action": "Aftertherain,LittleSquirrelgivesDuoduoanacornandshesmiles.",
+      "end_state": "Forestafterrain；Aftertherain,LittleSquirrelgivesDuoduoanacornandshesmiles.完成后的状态；人物：Duoduo、Little Squirrel",
+      "scene": "Forestafterrain",
+      "objects": [
+        "acorn",
+        "rainbow"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Duoduo",
+          "visual_prompt": "Duoduo，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Little Squirrel",
+          "visual_prompt": "Little Squirrel，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_01.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_02.png",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\en\\page_03.png"
+      ],
+      "visual_prompt": "warmwatercolorchildrenbook,softoutlines,creamandforestgreenpalette。场景：Forestafterrain。动作：Aftertherain,LittleSquirrelgivesDuoduoanacornandshesmiles.。人物：Duoduo、Little Squirrel。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+      "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+      "narration": "Therainstops.LittleSquirrelgivesDuoduoanacornasagift.Duoduosmileshappily.。",
+      "dialogue": [],
+      "transition": "淡出"
+    }
+  ],
+  "delivery_note": "每个分镜先生成关键帧，再用参考图和头尾状态生成视频；失败时只重跑单个shot。"
+}

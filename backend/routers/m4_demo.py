@@ -32,11 +32,13 @@ def _service() -> Any:
 class AskTextIn(BaseModel):
     session_id: str = Field(default='demo', min_length=1, max_length=80)
     question: str = Field(..., min_length=1, max_length=1000)
+    book_id: str | None = None
 
 
 class AskAudioIn(BaseModel):
     session_id: str = Field(default='demo', min_length=1, max_length=80)
     audio_base64: str = Field(..., min_length=100)
+    book_id: str | None = None
 
 
 class TouchIn(BaseModel):
@@ -44,6 +46,7 @@ class TouchIn(BaseModel):
     page_no: int = Field(default=1, ge=1)
     x: float = Field(..., ge=0)
     y: float = Field(..., ge=0)
+    book_id: str | None = None
 
 
 @router.get('/m4/demo', summary='M4能力与样例入口')
@@ -54,7 +57,7 @@ async def m4_demo() -> dict[str, Any]:
 @router.post('/m4/ask', summary='书内文字问答与视频片段定位')
 async def m4_ask(payload: AskTextIn) -> dict[str, Any]:
     try:
-        return await run_in_threadpool(_service().ask_text, payload.session_id, payload.question)
+        return await run_in_threadpool(_service().ask_text, payload.session_id, payload.question, payload.book_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -62,7 +65,7 @@ async def m4_ask(payload: AskTextIn) -> dict[str, Any]:
 @router.post('/m4/ask-audio', summary='语音提问')
 async def m4_ask_audio(payload: AskAudioIn) -> dict[str, Any]:
     try:
-        return await run_in_threadpool(_service().ask_audio, payload.session_id, payload.audio_base64)
+        return await run_in_threadpool(_service().ask_audio, payload.session_id, payload.audio_base64, payload.book_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
@@ -74,7 +77,7 @@ async def m4_ask_audio(payload: AskAudioIn) -> dict[str, Any]:
 @router.post('/m4/touch', summary='点击坐标到实例识别')
 async def m4_touch(payload: TouchIn) -> dict[str, Any]:
     try:
-        return await run_in_threadpool(_service().touch, payload.session_id, payload.page_no, payload.x, payload.y)
+        return await run_in_threadpool(_service().touch, payload.session_id, payload.page_no, payload.x, payload.y, payload.book_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

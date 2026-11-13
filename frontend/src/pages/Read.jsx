@@ -251,12 +251,13 @@ function SampleDemo() {
   const [demo, setDemo] = useState(null)
   const [story, setStory] = useState(null)
   const [error, setError] = useState('')
+  const [bookId, setBookId] = useState('zh')
 
   useEffect(() => {
     const controller = new AbortController()
     Promise.all([
-      getM1Demo({ signal: controller.signal }),
-      getM2Demo({ signal: controller.signal }),
+      getM1Demo(bookId, { signal: controller.signal }),
+      getM2Demo(bookId, { signal: controller.signal }),
     ])
       .then(([m1Data, m2Data]) => {
         setDemo(m1Data)
@@ -268,7 +269,7 @@ function SampleDemo() {
         }
       })
     return () => controller.abort()
-  }, [])
+  }, [bookId])
 
   return (
     <>
@@ -280,6 +281,10 @@ function SampleDemo() {
           这不是固定的前端假数据，而是后端读取 M1 的实际结构化结果。
         </p>
         <div className="hero-actions">
+          <div className='book-switch'>
+            <button className={`chip${bookId === 'zh' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('zh')}>中文样书</button>
+            <button className={`chip${bookId === 'en' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('en')}>English sample</button>
+          </div>
           <Link className="btn btn-primary" to="/touch">
             继续体验触控
           </Link>
@@ -337,7 +342,7 @@ function SampleDemo() {
                 <div className="m1-page-body">
                   <div className="section-head compact">
                     <h3>{page.narrative_order} · 第 {page.page_no} 页</h3>
-                    <span className="stream-badge">OCR {percent(page.confidence_avg)}</span>
+                    <span className='stream-badge'>OCR {percent(page.confidence_avg)}{page.hotspots?.length ? ` · ${page.hotspots.length}个可点击标注` : ''}</span>
                   </div>
                   <p><strong>原页文字：</strong>{page.text}</p>
                   <p><strong>画面理解：</strong>{page.summary}</p>
@@ -377,8 +382,8 @@ function SampleDemo() {
             </section>
           )}
 
-          <section className="card sample-qa">
-            <p className="eyebrow">样例问答 · 有证据再回答</p>
+          {demo.qa.length > 0 && <section className='card sample-qa'>
+            <p className='eyebrow'>样例问答 · 有证据再回答</p>
             {demo.qa.map((item) => (
               <div className="sample-qa-row" key={item.query}>
                 <strong>{item.query}</strong>
@@ -388,8 +393,8 @@ function SampleDemo() {
                 </span>
               </div>
             ))}
-            <p className="muted">{demo.notice}</p>
-          </section>
+            <p className='muted'>{demo.notice}</p>
+          </section>}
         </>
       )}
     </>

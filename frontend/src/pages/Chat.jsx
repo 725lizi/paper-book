@@ -18,6 +18,7 @@ function speak(text) {
 
 export default function Chat() {
   const [sessionId] = useState(() => getM4SessionId())
+  const [bookId, setBookId] = useState('zh')
   const [demo, setDemo] = useState(null)
   const [history, setHistory] = useState([])
   const [input, setInput] = useState('')
@@ -53,7 +54,7 @@ export default function Chat() {
     setBusy(true)
     setError('')
     try {
-      await postM4Ask(text, sessionId)
+      await postM4Ask(text, sessionId, bookId)
       setInput('')
       await refreshHistory()
     } catch (reason) {
@@ -80,7 +81,7 @@ export default function Chat() {
     try {
       const audioBase64 = await recorderRef.current.stop()
       recorderRef.current = null
-      await postM4Audio(audioBase64, sessionId)
+      await postM4Audio(audioBase64, sessionId, bookId)
       await refreshHistory()
     } catch (reason) {
       setError(reason?.message || '语音问答失败')
@@ -100,7 +101,21 @@ export default function Chat() {
         </p>
         <div className='hero-actions'>
           <span className='stream-badge'>会话 {sessionId}</span>
-          {demo?.book && <span className='placeholder-chip'>{demo.book.title}</span>}
+          {demo?.books?.[bookId] && <span className='placeholder-chip'>{demo.books[bookId].title}</span>}
+          {demo?.books && (
+            <div className='book-switch'>
+              {Object.entries(demo.books).map(([key, book]) => (
+                <button
+                  className={`chip${bookId === key ? ' is-active' : ''}`}
+                  type='button'
+                  key={key}
+                  onClick={() => setBookId(key)}
+                >
+                  {book.language === 'en' ? 'English' : '中文'} · {book.title}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
@@ -116,7 +131,7 @@ export default function Chat() {
             <span className='stream-badge'>本地证据检索</span>
           </div>
           <div className='quick-prompts'>
-            {(demo?.questions || []).map((question) => (
+            {(demo?.books?.[bookId]?.questions || demo?.questions || []).map((question) => (
               <button
                 className='chip'
                 type='button'
@@ -137,7 +152,7 @@ export default function Chat() {
                 sendQuestion(input)
               }
             }}
-            placeholder='例如：小松鼠为什么送松果？'
+            placeholder={bookId === 'en' ? 'Ask about the story...' : '例如：小松鼠为什么送松果？'}
             rows={4}
             maxLength={1000}
             disabled={busy}
@@ -150,12 +165,12 @@ export default function Chat() {
               className={`btn ${recording ? 'btn-danger' : 'btn-ghost'}`}
               type='button'
               onClick={toggleRecording}
-              disabled={busy || demo?.capabilities?.voice_input === false}
+              disabled={busy || demo?.books?.[bookId]?.voice_input === false}
             >
               {recording ? '停止并识别' : '语音提问'}
             </button>
           </div>
-          {demo?.capabilities?.voice_input === false && (
+          {demo?.books?.[bookId]?.voice_input === false && (
             <p className='muted'>Vosk模型未安装，语音输入暂不可用；文字问答仍可演示。</p>
           )}
         </article>
@@ -173,6 +188,7 @@ export default function Chat() {
             {history.map((turn) => (
               <div className='history-turn' key={turn.turn_id}>
                 <span className='history-modality'>{turn.modality}</span>
+                {turn.user?.book_id && <span className='history-modality'>{turn.user.book_id}</span>}
                 <p className='answer-question'>问：{turn.user?.question || turn.user?.asr_text || '点击了画面'}</p>
                 <p className='answer-text'>{turn.assistant?.answer || '已记录触控位置'}</p>
                 {turn.assistant?.evidence_pages?.length > 0 && (

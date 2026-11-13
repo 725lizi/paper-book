@@ -72,9 +72,9 @@
         "shot_id": "S001",
         "page_no": 1,
         "order": 1,
-        "duration_seconds": 6.0,
+        "duration_seconds": 9.0,
         "start": 0.0,
-        "end": 6.0,
+        "end": 9.0,
         "start_state": "雨天森林入口；人物：小兔朵朵、小松鼠",
         "action": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖",
         "end_state": "雨天森林入口；清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖完成后的状态；人物：小兔朵朵、小松鼠",
@@ -118,9 +118,9 @@
         "shot_id": "S002",
         "page_no": 2,
         "order": 2,
-        "duration_seconds": 6.0,
-        "start": 6.0,
-        "end": 12.0,
+        "duration_seconds": 9.0,
+        "start": 9.0,
+        "end": 18.0,
         "start_state": "雨天森林入口；清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖完成后的状态；人物：小兔朵朵、小松鼠",
         "action": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨",
         "end_state": "大树下；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨完成后的状态；人物：小兔朵朵、小松鼠",
@@ -165,9 +165,9 @@
         "shot_id": "S003",
         "page_no": 3,
         "order": 3,
-        "duration_seconds": 6.0,
-        "start": 12.0,
-        "end": 18.0,
+        "duration_seconds": 9.0,
+        "start": 18.0,
+        "end": 27.0,
         "start_state": "大树下；朵朵主动分享雨伞，两个好朋友一起在大树下躲雨完成后的状态；人物：小兔朵朵、小松鼠",
         "action": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了",
         "end_state": "雨后的森林；雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了完成后的状态；人物：小兔朵朵、小松鼠",
@@ -210,13 +210,11 @@
     ]
   },
   "generator": {
-    "status": "fallback",
-    "model": null,
-    "detail": "RuntimeError: provider deepseek_flash 缺少密钥：请在 .env 中设置 DEEPSEEK_API_KEY"
+    "status": "disabled"
   },
   "quality": {
     "status": "pass",
     "errors": []
   },
-  "created_at": "2026-11-11T12:14:35.747497+00:00"
+  "created_at": "2026-11-13T10:57:42.462092+00:00"
 }

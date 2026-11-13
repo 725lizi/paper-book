@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import tempfile
 import time
 import wave
@@ -18,36 +19,133 @@ class M4Unavailable(RuntimeError):
     pass
 
 
+def _to_legacy_state(m1_state: dict[str, Any]) -> dict[str, Any]:
+    pages = []
+    events = []
+    shots = []
+    for index, page in enumerate(m1_state['pages']):
+        visual = page['visual_content']
+        pages.append({
+            'page_no': page['page_no'],
+            'image_path': page['image_path'],
+            'ocr': {
+                'text': page['text']['normalized'],
+                'lines': page['text'].get('blocks', []),
+            },
+            'understanding': {
+                'summary': visual.get('summary', ''),
+                'scene': page.get('scene', {}).get('name', ''),
+                'characters': [item['name'] for item in page.get('characters', [])],
+                'action': visual.get('action', ''),
+                'emotion': visual.get('emotion', ''),
+                'objects': visual.get('objects', []),
+            },
+        })
+        events.append({
+            'event_id': f'event_{page["page_no"]:02d}',
+            'page_no': page['page_no'],
+            'summary': visual.get('summary', ''),
+        })
+        shots.append({
+            'shot_id': f'shot_{page["page_no"]:02d}',
+            'page_no': page['page_no'],
+            'start': float(index * 6),
+            'end': float(index * 6 + 6),
+        })
+    return {
+        'book': m1_state['book'],
+        'pages': pages,
+        'events': events,
+        'shots': shots,
+    }
+
+
+def _sync_video_timeline(state: dict[str, Any], m2_path: Path) -> None:
+    if not m2_path.exists():
+        return
+    package = json.loads(m2_path.read_text(encoding='utf-8'))
+    state['shots'] = [
+        {
+            'shot_id': shot['shot_id'],
+            'page_no': shot['page_no'],
+            'start': shot['start'],
+            'end': shot['end'],
+        }
+        for shot in package['story']['shots']
+    ]
+
+
 class M4DemoService:
     def __init__(self, package_root: Path | None = None) -> None:
         self.package_root = package_root or Path(__file__).resolve().parents[3]
         self.artifacts = self.package_root / 'artifacts'
-        self.story_state = json.loads(
+        self.books: dict[str, dict[str, Any]] = {}
+        zh_state = json.loads(
             (self.artifacts / 'structured' / 'story_state.json').read_text(encoding='utf-8')
         )
-        self.m1_state = json.loads(
+        zh_m1 = json.loads(
             (self.artifacts / 'm1' / 'sample_book.json').read_text(encoding='utf-8')
         )
-        self.manifest = json.loads(
-            (self.artifacts / 'samples' / 'manifest.json').read_text(encoding='utf-8')
-        )
-        self.index = HybridPageIndex(self.story_state)
-        self.sessions = SessionStore()
-        self.vosk_model = self.package_root / 'models' / 'vosk-model-small-cn-0.22'
-
-    def info(self) -> dict[str, Any]:
-        return {
-            'mode': 'public-sample-m4',
-            'book': self.m1_state['book'],
+        _sync_video_timeline(zh_state, self.artifacts / 'm2' / 'story_package.json')
+        self.books['zh'] = {
+            'state': zh_state,
+            'index': HybridPageIndex(zh_state),
+            'm1': zh_m1,
+            'manifest': json.loads((self.artifacts / 'samples' / 'manifest.json').read_text(encoding='utf-8')),
             'questions': [
                 '小兔朵朵为什么把雨伞分给小松鼠？',
                 '小松鼠送给朵朵什么礼物？',
                 '雨停以后发生了什么？',
                 '哪些页面出现了小松鼠？',
             ],
+        }
+        en_m1_path = self.artifacts / 'bilingual' / 'en_m1.json'
+        if en_m1_path.exists():
+            en_m1 = json.loads(en_m1_path.read_text(encoding='utf-8'))
+            en_state = _to_legacy_state(en_m1)
+            _sync_video_timeline(en_state, self.artifacts / 'bilingual' / 'en_m2' / 'story_package.json')
+            self.books['en'] = {
+                'state': en_state,
+                'index': HybridPageIndex(en_state),
+                'm1': en_m1,
+                'manifest': json.loads((self.artifacts / 'bilingual' / 'en' / 'manifest.json').read_text(encoding='utf-8')),
+                'questions': [
+                    'Why did Duoduo share the umbrella?',
+                    'What gift did Little Squirrel give Duoduo?',
+                    'What happened after the rain stopped?',
+                    'Where did the two friends shelter?',
+                ],
+            }
+        self.story_state = zh_state
+        self.m1_state = zh_m1
+        self.manifest = self.books['zh']['manifest']
+        self.index = self.books['zh']['index']
+        self.sessions = SessionStore()
+        self.vosk_model = self.package_root / 'models' / 'vosk-model-small-cn-0.22'
+        self.vosk_models = {
+            'zh': self.package_root / 'models' / 'vosk-model-small-cn-0.22',
+            'en': self.package_root / 'models' / 'vosk-model-small-en-us-0.15',
+        }
+
+    def info(self) -> dict[str, Any]:
+        books = {
+            key: {
+                'title': data['m1']['book'].get('title'),
+                'language': data['m1']['book'].get('language', key),
+                'questions': data['questions'],
+                'voice_input': self.vosk_models.get(key, Path('/missing')).exists(),
+            }
+            for key, data in self.books.items()
+        }
+        return {
+            'mode': 'public-sample-m4',
+            'book': self.m1_state['book'],
+            'books': books,
+            'questions': self.books['zh']['questions'],
             'capabilities': {
                 'text_qa': True,
-                'voice_input': self.vosk_model.exists(),
+                'voice_input': any(path.exists() for path in self.vosk_models.values()),
+                'languages': list(self.books),
                 'voice_output_browser': True,
                 'video_clip_search': True,
                 'touch_grounding': True,
@@ -60,19 +158,32 @@ class M4DemoService:
             'notice': 'M4公开样图演示：视频时间段由分镜表定位，正式视频待M3生成',
         }
 
-    def ask_text(self, session_id: str, question: str) -> dict[str, Any]:
+    def _select_book(self, book_id: str | None, question: str = '') -> str:
+        if book_id in self.books:
+            return str(book_id)
+        if re.search(r'[\u4e00-\u9fff]', question):
+            return 'zh'
+        if re.search(r'[a-zA-Z]', question) and 'en' in self.books:
+            return 'en'
+        return 'zh'
+
+    def ask_text(self, session_id: str, question: str, book_id: str | None = None) -> dict[str, Any]:
         started = time.perf_counter()
-        memory = self.sessions.memory(session_id)
-        result = answer_question(self.story_state, self.index, question, memory=memory)
+        book_key = self._select_book(book_id, question)
+        book = self.books[book_key]
+        memory = self.sessions.memory(session_id + '::' + book_key)
+        result = answer_question(book['state'], book['index'], question, memory=memory)
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         result['session_id'] = session_id
+        result['book_id'] = book_key
+        result['language'] = book['m1']['book'].get('language', book_key)
         result['input_modality'] = 'text'
         result['answer_text_for_tts'] = result['answer']
         result['timing_ms'] = {'retrieval': elapsed_ms, 'total': elapsed_ms}
         self.sessions.append(
             session_id,
             'text',
-            {'question': question},
+            {'question': question, 'book_id': book_key, 'language': result['language']},
             {'answer': result['answer'], 'evidence_pages': result['evidence_pages'], 'video_clips': result['video_clips'], 'timing_ms': result['timing_ms']},
         )
         return result
@@ -100,24 +211,28 @@ class M4DemoService:
                 raise ValueError('录音采样率必须是16 kHz')
         return path
 
-    def ask_audio(self, session_id: str, audio_base64: str) -> dict[str, Any]:
-        if not self.vosk_model.exists():
-            raise M4Unavailable('Vosk中文模型未安装，请先运行models/download_models.py')
+    def ask_audio(self, session_id: str, audio_base64: str, book_id: str | None = None) -> dict[str, Any]:
+        book_key = self._select_book(book_id)
+        model_path = self.vosk_models.get(book_key, self.vosk_model)
+        if not model_path.exists():
+            raise M4Unavailable(f'Vosk {book_key} 模型未安装，请先运行models/download_models.py')
         started = time.perf_counter()
         wav_path = self._decode_wav(audio_base64)
         asr_started = time.perf_counter()
         try:
-            asr = recognize_vosk(wav_path, self.vosk_model)
+            asr = recognize_vosk(wav_path, model_path)
         finally:
             try:
                 wav_path.unlink()
             except OSError:
                 pass
-        question = asr.get('text', '').replace(' ', '')
+        question = asr.get('text', '')
+        if book_key == 'zh':
+            question = question.replace(' ', '')
         if not question:
             raise ValueError('语音中没有识别出有效文字')
         asr_ms = round((time.perf_counter() - asr_started) * 1000, 2)
-        result = self.ask_text(session_id, question)
+        result = self.ask_text(session_id, question, book_key)
         result['timing_ms']['asr'] = asr_ms
         result['timing_ms']['speech_total'] = round((time.perf_counter() - started) * 1000, 2)
         result['input_modality'] = 'voice'
@@ -127,12 +242,15 @@ class M4DemoService:
         if turns:
             turns[-1]['modality'] = 'voice'
             turns[-1]['user']['asr_text'] = question
+            turns[-1]['user']['book_id'] = book_key
             turns[-1]['assistant']['timing_ms'] = result['timing_ms']
         return result
 
-    def touch(self, session_id: str, page_no: int, x: float, y: float) -> dict[str, Any]:
+    def touch(self, session_id: str, page_no: int, x: float, y: float, book_id: str | None = None) -> dict[str, Any]:
         started = time.perf_counter()
-        page = next((p for p in self.story_state['pages'] if int(p['page_no']) == int(page_no)), None)
+        book_key = self._select_book(book_id)
+        book = self.books[book_key]
+        page = next((p for p in book['state']['pages'] if int(p['page_no']) == int(page_no)), None)
         if page is None:
             raise ValueError(f'不存在第{page_no}页')
         result = click_grounding(Path(page['image_path']), x, y)
@@ -147,9 +265,10 @@ class M4DemoService:
             result['overlay_path'] = str(overlay_path)
         result['page_no'] = page_no
         result['session_id'] = session_id
+        result['book_id'] = book_key
         result['input_modality'] = 'touch'
         result['timing_ms'] = {'total': round((time.perf_counter() - started) * 1000, 2)}
-        expected = self.manifest.get('click_case') if page_no == 1 else None
+        expected = book['manifest'].get('click_case') if page_no == 1 else None
         if expected:
             cx = (expected['expected_bbox'][0] + expected['expected_bbox'][2]) / 2
             cy = (expected['expected_bbox'][1] + expected['expected_bbox'][3]) / 2
@@ -158,7 +277,7 @@ class M4DemoService:
         self.sessions.append(
             session_id,
             'touch',
-            {'page_no': page_no, 'x': x, 'y': y},
+            {'page_no': page_no, 'x': x, 'y': y, 'book_id': book_key},
             {'selected': result.get('selected'), 'target_name': result.get('target_name'), 'timing_ms': result['timing_ms']},
         )
         return result

@@ -38,6 +38,12 @@ class M4ServiceTest(unittest.TestCase):
         self.assertTrue(info['capabilities']['video_clip_search'])
         self.assertTrue(info['capabilities']['multimodal_history'])
 
+    def test_english_text_qa(self):
+        result = self.service.ask_text('svc-en', 'What gift did Little Squirrel give Duoduo?', 'en')
+        self.assertEqual(result['book_id'], 'en')
+        self.assertIn(3, result['evidence_pages'])
+        self.assertIn('acorn', result['answer'].lower())
+
 
 class M4ApiTest(unittest.TestCase):
     @classmethod

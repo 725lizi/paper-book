@@ -1,0 +1,76 @@
+{
+  "book": {
+    "book_id": "public_sample_rabbit_umbrella",
+    "title": "小兔的雨伞",
+    "language": "zh",
+    "style": "温暖水彩儿童绘本，柔和轮廓，米白与森林绿主色",
+    "license": "本项目原创合成样图，可用于比赛演示"
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "text": "清晨，小兔朵朵撑着红雨伞走进森林。她看见小松鼠在雨里发抖。",
+      "summary": "清晨下雨，小兔朵朵带着红雨伞走进森林，发现小松鼠淋雨发抖。",
+      "scene": "雨天森林入口",
+      "characters": [
+        "小兔朵朵",
+        "小松鼠"
+      ],
+      "action": "朵朵撑着红雨伞，看见淋雨的小松鼠。",
+      "emotion": "担心",
+      "objects": [
+        "红雨伞",
+        "小蘑菇"
+      ],
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\zh\\page_01.png"
+    },
+    {
+      "page_no": 2,
+      "text": "朵朵把雨伞移到小松鼠头顶。两个好朋友一起躲到大树下。",
+      "summary": "朵朵主动分享雨伞，两个好朋友一起在大树下躲雨。",
+      "scene": "大树下",
+      "characters": [
+        "小兔朵朵",
+        "小松鼠"
+      ],
+      "action": "朵朵把雨伞移到小松鼠头顶，它们一起躲雨。",
+      "emotion": "温暖",
+      "objects": [
+        "红雨伞",
+        "大树",
+        "松果"
+      ],
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\zh\\page_02.png"
+    },
+    {
+      "page_no": 3,
+      "text": "雨停了，小松鼠把一颗松果送给朵朵。朵朵开心地笑了。",
+      "summary": "雨停后，小松鼠用松果感谢朵朵，朵朵开心地笑了。",
+      "scene": "雨后的森林",
+      "characters": [
+        "小兔朵朵",
+        "小松鼠"
+      ],
+      "action": "小松鼠把松果送给朵朵，朵朵笑了。",
+      "emotion": "开心",
+      "objects": [
+        "松果",
+        "彩虹"
+      ],
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\bilingual\\zh\\page_03.png"
+    }
+  ],
+  "click_case": {
+    "page_no": 1,
+    "x": 858,
+    "y": 574,
+    "target": "小蘑菇",
+    "expected_bbox": [
+      836,
+      552,
+      880,
+      596
+    ],
+    "stress": "小目标"
+  }
+}

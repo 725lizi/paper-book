@@ -17,6 +17,10 @@ MODELS = {
         "https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip",
         "vosk-model-small-cn-0.22.zip",
     ),
+    "vosk-model-small-en-us-0.15": (
+        "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+        "vosk-model-small-en-us-0.15.zip",
+    ),
 }
 
 
@@ -134,22 +138,25 @@ def main() -> None:
         choices=sorted(MODELS),
     )
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--all", action="store_true", help="下载中英文全部模型")
     args = parser.parse_args()
-    url, archive_name = MODELS[args.name]
     root = Path(__file__).resolve().parent
-    target = root / args.name
-    if target.exists():
-        print(f"模型已存在：{target}")
-        return
-    archive = root / archive_name
-    download(url, archive, workers=args.workers)
-    with zipfile.ZipFile(archive) as zipped:
-        bad_file = zipped.testzip()
-        if bad_file:
-            raise RuntimeError(f"模型压缩包损坏：{bad_file}")
-        zipped.extractall(root)
-    archive.unlink()
-    print(f"模型已就绪：{target}")
+    names = list(MODELS) if args.all else [args.name]
+    for name in names:
+        url, archive_name = MODELS[name]
+        target = root / name
+        if target.exists():
+            print(f"模型已存在：{target}")
+            continue
+        archive = root / archive_name
+        download(url, archive, workers=args.workers)
+        with zipfile.ZipFile(archive) as zipped:
+            bad_file = zipped.testzip()
+            if bad_file:
+                raise RuntimeError(f"模型压缩包损坏：{bad_file}")
+            zipped.extractall(root)
+        archive.unlink()
+        print(f"模型已就绪：{target}")
 
 
 if __name__ == "__main__":

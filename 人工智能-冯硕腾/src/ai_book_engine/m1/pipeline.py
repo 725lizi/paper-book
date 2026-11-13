@@ -159,6 +159,7 @@ def _assemble_book(
                 'page_no': page_no,
                 'image_path': str(source.image_path),
                 'source_kind': source.source_kind,
+                'hotspots': source.hotspots,
                 'text': text,
                 'visual_content': visual_content,
                 'characters': bound_characters,

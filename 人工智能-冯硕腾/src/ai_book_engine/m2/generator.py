@@ -73,7 +73,7 @@ def _fallback_story(state: dict[str, Any]) -> dict[str, Any]:
             f'{_fragment(style)}。场景：{scene_name}。动作：{action}。人物：{names or "无明确人物"}。'
             '角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。'
         )
-        duration = 6.0
+        duration = 9.0
         shots.append({
             'shot_id': f'S{index:03d}',
             'page_no': page['page_no'],

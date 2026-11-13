@@ -16,6 +16,7 @@ from ai_book_engine.m1.analysis import assess_text_quality
 from ai_book_engine.m1.contracts import validate_book_state
 from ai_book_engine.m1.evaluation import EvaluationNotConfigured, submit_cases
 from ai_book_engine.m1.pipeline import build_m1_from_manifest
+from ai_book_engine.m1.ingest import load_source_pages
 from model_gateway.config import load_gateway_config
 
 
@@ -65,6 +66,13 @@ class M1PipelineTest(unittest.TestCase):
     def test_evaluation_pending_contract(self):
         with self.assertRaises(EvaluationNotConfigured):
             submit_cases([], endpoint='')
+
+    def test_pdf_clickable_annotation(self):
+        pdf = PACKAGE_ROOT / 'artifacts' / 'm1' / 'annotated_sample.pdf'
+        pages = load_source_pages(pdf, Path(self.temp.name) / 'annotation', dpi=150)
+        self.assertTrue(pages[0].hotspots)
+        self.assertEqual(pages[0].hotspots[0]['type'], 'Link')
+        self.assertIn('mushroom', pages[0].hotspots[0]['label'])
 
 
 if __name__ == '__main__':

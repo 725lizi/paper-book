@@ -41,7 +41,7 @@ class M2StoryPackageTest(unittest.TestCase):
             self.assertTrue(shot['narration'])
             self.assertTrue(shot['start_state'])
             self.assertTrue(shot['end_state'])
-            self.assertEqual(shot['start'], index * 6.0)
+            self.assertEqual(shot['start'], index * 9.0)
         self.assertEqual(shots[1]['start'], shots[0]['end'])
 
     def test_wu_handoff_files(self):
@@ -58,6 +58,12 @@ class M2ApiTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['schema_version'], 'm2.0')
         self.assertEqual(len(response.json()['story']['shots']), 3)
+
+    def test_m2_english_api(self):
+        from backend.main import app
+        response = TestClient(app).get('/api/m2/demo?book_id=en')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['book']['title'], "Duoduo's Umbrella")
 
 
 if __name__ == '__main__':

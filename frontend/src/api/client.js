@@ -400,9 +400,9 @@ export function getCurrentJob() {
 
 // ===== M1/M2/M4 演示与实时交互（冯硕腾模块）=====
 
-export async function getM1Demo({ signal } = {}) {
+export async function getM1Demo(bookId = 'zh', { signal } = {}) {
   const response = await fetchWithTimeout(
-    buildUrl('/api/m1/demo'),
+    buildUrl(`/api/m1/demo?book_id=${encodeURIComponent(bookId)}`),
     {
       method: 'GET',
       headers: { Accept: 'application/json' },
@@ -415,8 +415,8 @@ export async function getM1Demo({ signal } = {}) {
   return readJson(response, 'M1演示数据解析失败。')
 }
 
-export async function getM2Demo({ signal } = {}) {
-  const response = await fetchWithTimeout(buildUrl('/api/m2/demo'), { signal }, 15000)
+export async function getM2Demo(bookId = 'zh', { signal } = {}) {
+  const response = await fetchWithTimeout(buildUrl(`/api/m2/demo?book_id=${encodeURIComponent(bookId)}`), { signal }, 15000)
   await assertOk(response)
   return readJson(response, 'M2故事分镜解析失败。')
 }
@@ -427,13 +427,13 @@ export async function getM4Demo({ signal } = {}) {
   return readJson(response, 'M4演示数据解析失败。')
 }
 
-export async function postM4Ask(question, sessionId, { signal } = {}) {
+export async function postM4Ask(question, sessionId, bookId = 'zh', { signal } = {}) {
   const response = await fetchWithTimeout(
     buildUrl('/api/m4/ask'),
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ question, session_id: sessionId }),
+      body: JSON.stringify({ question, session_id: sessionId, book_id: bookId }),
       signal,
     },
     30000,
@@ -442,13 +442,13 @@ export async function postM4Ask(question, sessionId, { signal } = {}) {
   return readJson(response, '书内问答响应解析失败。')
 }
 
-export async function postM4Audio(audioBase64, sessionId, { signal } = {}) {
+export async function postM4Audio(audioBase64, sessionId, bookId = 'zh', { signal } = {}) {
   const response = await fetchWithTimeout(
     buildUrl('/api/m4/ask-audio'),
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ audio_base64: audioBase64, session_id: sessionId }),
+      body: JSON.stringify({ audio_base64: audioBase64, session_id: sessionId, book_id: bookId }),
       signal,
     },
     60000,

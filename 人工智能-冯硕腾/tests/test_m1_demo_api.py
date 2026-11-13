@@ -22,7 +22,7 @@ class M1DemoApiTest(unittest.TestCase):
         response = self.client.get('/api/m1/demo')
         self.assertEqual(response.status_code, 200)
         data = response.json()
-        self.assertEqual(data['mode'], 'public-sample')
+        self.assertEqual(data['mode'], 'public-sample-zh')
         self.assertEqual(len(data['pages']), 3)
         self.assertEqual(data['metrics']['character_count'], 2)
         self.assertEqual(data['touch']['target'], '小蘑菇')
@@ -36,6 +36,12 @@ class M1DemoApiTest(unittest.TestCase):
     def test_unknown_asset_is_404(self):
         response = self.client.get('/api/m1/assets/not-allowed')
         self.assertEqual(response.status_code, 404)
+
+    def test_bilingual_demo(self):
+        response = self.client.get('/api/m1/demo?book_id=en')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['book_id'], 'en')
+        self.assertGreater(response.json()['metrics']['ocr_char_accuracy'], 0.8)
 
 
 if __name__ == '__main__':

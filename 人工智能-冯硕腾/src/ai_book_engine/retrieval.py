@@ -13,9 +13,12 @@ PUNCT_RE = re.compile(r"[\s，。！？；：、“”‘’（）()《》【】
 
 
 def tokenize_cn(text: str) -> list[str]:
-    compact = PUNCT_RE.sub("", text.lower())
     tokens = []
-    tokens.extend(compact[i : i + 2] for i in range(len(compact) - 1))
+    for segment in re.findall(r"[\u4e00-\u9fff]+|[a-z0-9]+", text.lower()):
+        if re.fullmatch(r"[\u4e00-\u9fff]+", segment):
+            tokens.extend(segment[i : i + 2] for i in range(len(segment) - 1))
+        else:
+            tokens.append(segment)
     return [token for token in tokens if token]
 
 
@@ -110,6 +113,12 @@ class HybridPageIndex:
             query_tokens.extend(list('红黄蓝绿白黑灰粉紫'))
         if '关系' in query:
             query_tokens.extend(['朋友', '关系', '妈妈', '爸爸', '哥哥', '姐姐', '弟弟', '妹妹'])
+        if any(word in query.lower() for word in ['weather', 'season']):
+            query_tokens.extend(['rain', 'sunny', 'snow', 'wind'])
+        if 'color' in query.lower() or 'colour' in query.lower():
+            query_tokens.extend(['red', 'yellow', 'blue', 'green', 'white', 'black'])
+        if any(word in query.lower() for word in ['relationship', 'friend']):
+            query_tokens.extend(['friend', 'mother', 'father', 'brother', 'sister'])
         if not query_tokens:
             return []
         query_compact = PUNCT_RE.sub("", query.lower())
@@ -137,9 +146,9 @@ class HybridPageIndex:
             )
             compact_doc = PUNCT_RE.sub("", doc["text"].lower())
             intent_bonus = 0.0
-            if "颜色" in query and any(char in compact_doc for char in "红黄蓝绿白黑灰粉紫"):
+            if ("颜色" in query or "color" in query.lower()) and any(char in compact_doc for char in "红黄蓝绿白黑灰粉紫"):
                 intent_bonus += 0.8
-            if "关系" in query and any(word in compact_doc for word in ["朋友", "妈妈", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹"]):
+            if ("关系" in query or "relationship" in query.lower() or "friend" in query.lower()) and any(word in compact_doc for word in ["朋友", "妈妈", "爸爸", "哥哥", "姐姐", "弟弟", "妹妹", "friend", "mother", "father"]):
                 intent_bonus += 0.8
             phrase_bonus = 0.0
             for start in range(len(query_compact)):
@@ -252,12 +261,12 @@ def answer_question(
             if character not in characters:
                 characters.append(character)
 
-    if "为什么" in query or "原因" in query:
+    if "为什么" in query or "原因" in query or "why" in query.lower():
         answer_text = "；".join(
             str(page["understanding"].get("summary", ""))
             for page in evidence_rows
         )
-    elif any(word in query for word in ['哪一页', '哪段视频', '视频片段']):
+    elif any(word in query for word in ['哪一页', '哪段视频', '视频片段', 'which page', 'video clip']):
         answer_text = "相关内容位于第" + "、".join(
             str(page) for page in evidence_pages
         ) + "页，已返回对应视频片段。"

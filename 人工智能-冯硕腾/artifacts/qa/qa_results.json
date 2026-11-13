@@ -31,21 +31,21 @@
       "top_hits": [
         {
           "page_no": 1,
-          "score": 5.037024,
-          "bm25": 4.13494,
-          "vector": 0.767424
+          "score": 5.024055,
+          "bm25": 4.13411,
+          "vector": 0.745356
         },
         {
           "page_no": 2,
-          "score": 3.648575,
-          "bm25": 2.796991,
-          "vector": 0.89379
+          "score": 3.637698,
+          "bm25": 2.779204,
+          "vector": 0.906353
         },
         {
           "page_no": 3,
-          "score": 1.547209,
-          "bm25": 0.743728,
-          "vector": 0.806329
+          "score": 1.510303,
+          "bm25": 0.729007,
+          "vector": 0.765992
         }
       ]
     }
@@ -75,21 +75,21 @@
       "top_hits": [
         {
           "page_no": 3,
-          "score": 4.516509,
-          "bm25": 3.626045,
-          "vector": 0.746298
+          "score": 4.537083,
+          "bm25": 3.63271,
+          "vector": 0.771589
         },
         {
           "page_no": 1,
-          "score": 2.646831,
-          "bm25": 0.651938,
-          "vector": 0.608898
+          "score": 2.642395,
+          "bm25": 0.651827,
+          "vector": 0.601032
         },
         {
           "page_no": 2,
-          "score": 1.230898,
-          "bm25": 0.605886,
-          "vector": 0.48184
+          "score": 1.251274,
+          "bm25": 0.60204,
+          "vector": 0.525879
         }
       ]
     }
@@ -113,27 +113,27 @@
       "小兔朵朵",
       "小松鼠"
     ],
-    "confidence": 0.846,
+    "confidence": 0.848,
     "generator": "offline_extractive_baseline",
     "retrieval": {
       "top_hits": [
         {
           "page_no": 3,
-          "score": 3.169445,
-          "bm25": 1.441159,
-          "vector": 0.342339
-        },
-        {
-          "page_no": 2,
-          "score": 0.275408,
-          "bm25": 0.0,
-          "vector": 0.500742
+          "score": 3.183267,
+          "bm25": 1.451851,
+          "vector": 0.348029
         },
         {
           "page_no": 1,
-          "score": 0.274434,
+          "score": 0.288081,
           "bm25": 0.0,
-          "vector": 0.49897
+          "vector": 0.523783
+        },
+        {
+          "page_no": 2,
+          "score": 0.260503,
+          "bm25": 0.0,
+          "vector": 0.473642
         }
       ]
     }
@@ -157,27 +157,27 @@
       "小兔朵朵",
       "小松鼠"
     ],
-    "confidence": 0.934,
+    "confidence": 0.922,
     "generator": "offline_extractive_baseline",
     "retrieval": {
       "top_hits": [
         {
           "page_no": 3,
-          "score": 3.871229,
-          "bm25": 1.959569,
-          "vector": 0.675746
+          "score": 3.775104,
+          "bm25": 1.951808,
+          "vector": 0.515083
         },
         {
           "page_no": 1,
-          "score": 3.778031,
-          "bm25": 2.935419,
-          "vector": 0.659296
+          "score": 3.724478,
+          "bm25": 2.934792,
+          "vector": 0.563066
         },
         {
           "page_no": 2,
-          "score": 0.818932,
-          "bm25": 0.223119,
-          "vector": 0.646934
+          "score": 0.789217,
+          "bm25": 0.221918,
+          "vector": 0.595088
         }
       ]
     }
