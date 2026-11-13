@@ -296,6 +296,8 @@ check("拦截替换安全话术", "危险" in blocked["text"])
 check("拦截留审计记录", len(sf.audit_log) == 1)
 check("关闭安全时放行", ContentSafetyFilter(enabled=False).check("玩火")["safe"] is True)
 check("交互默认带安全过滤", InteractionAgent().safety.enabled is True)
+check("具体词库不误伤正常词",
+      sf.check("小剪刀剪纸")["safe"] is True and sf.check("流鼻血了")["safe"] is True)
 
 # 本地评测：标注问题集自动算正确率
 eval_cases = [
@@ -313,6 +315,9 @@ check("无关用例正确拒绝",
       c4_detail["correct"] is True and c4_detail["expect_no_evidence"] is True)
 check("关键词判定生效",
       next(d for d in report["details"] if d["case_id"] == "c1")["keyword_ok"] is True)
+check("门槛常量为0.60", report["threshold"] == 0.60)
+check("门槛判定与正确率一致",
+      report["meets_threshold"] == (report["accuracy"] >= report["threshold"]))
 
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)
