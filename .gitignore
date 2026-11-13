@@ -55,6 +55,8 @@ secrets/
 weights/
 checkpoints/
 data/raw/
+# 选定的两本绘本 PDF（本地大文件，不入库，通过百度网盘素材获取）
+data/selected_books/
 assets/private/
 # Vosk 语音识别模型（本地下载，体积大，不入库；下载脚本保留）
 **/models/vosk-model-*/
