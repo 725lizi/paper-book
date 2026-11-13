@@ -251,6 +251,29 @@ r_ref = ia2.ask(state14, "她开心吗")
 check("多轮指代被重写", "朵朵" in r_ref.get("rewritten_query", ""))
 check("检索器可独立构建", isinstance(M1Retriever(fake_book_state()), M1Retriever))
 
+# DeepSeek 润色：默认关闭、失败降级、成功路径
+check("默认不润色", "polished_by" not in ia.ask(state14, "小松鼠在做什么？"))
+
+state16 = new_state(WORK / "book.pdf", WORK / "job16")
+state16.book_state = fake_book_state()
+ia_fail = InteractionAgent(use_llm=True)
+ia_fail.run(state16)
+
+def _boom(q, e):
+    raise RuntimeError("模型不可用")
+ia_fail._polish_with_llm = _boom
+r_fallback = ia_fail.ask(state16, "小松鼠在做什么？")
+check("润色失败降级不崩", "polished_by" not in r_fallback and bool(r_fallback["answer"]))
+check("降级无残留raw", "raw_answer" not in r_fallback)
+
+ia_ok = InteractionAgent(use_llm=True)
+ia_ok.run(state16)
+ia_ok._polish_with_llm = lambda q, e: "小朋友，小松鼠在躲雨哦。"
+r_polished = ia_ok.ask(state16, "小松鼠在做什么？")
+check("润色成功替换答案",
+      r_polished["answer"] == "小朋友，小松鼠在躲雨哦。" and bool(r_polished["polished_by"]))
+check("润色保留原始答案", "raw_answer" in r_polished)
+
 # 本地评测：标注问题集自动算正确率
 eval_cases = [
     EvaluationCase("c1", "小松鼠在做什么？", expected_pages=[2], must_contain="分享"),
