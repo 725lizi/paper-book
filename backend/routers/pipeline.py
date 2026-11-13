@@ -38,6 +38,11 @@ class TapRequest(BaseModel):
     page_no: int | None = None
 
 
+class VoiceRequest(BaseModel):
+    # 前端录音编码成 base64 的 16kHz 单声道 WAV
+    audio_base64: str
+
+
 class JobStore:
     """内存任务表：job_id -> 状态对象与交互 Agent。后台线程写、接口读，加锁保护。"""
 
@@ -160,3 +165,18 @@ async def tap_object(job_id: str, payload: TapRequest) -> dict:
     state = _require_ready_state(job_id)
     agent = _get_or_build_interaction(job_id, state)
     return agent.tap(state, payload.target, payload.page_no)
+
+
+@router.post("/pipeline/jobs/{job_id}/ask-voice", summary="基于绘本内容语音问答")
+async def ask_voice_question(job_id: str, payload: VoiceRequest) -> dict:
+    """接收 base64 录音，返回识别文字、答案文字和回答音频（含延迟计时）。"""
+    state = _require_ready_state(job_id)
+    agent = _get_or_build_interaction(job_id, state)
+    try:
+        return agent.ask_voice(state, payload.audio_base64)
+    except ValueError as exc:
+        # 录音格式错误、没识别出文字等，统一返回 422 让前端提示重试
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc

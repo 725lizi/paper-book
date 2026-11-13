@@ -7,8 +7,8 @@
 它和前三个一次性跑完的环节不同，是一个随时待命的服务：run() 只做初始化和
 就绪检查，真正的问答通过 ask()/ask_voice()/tap() 随时调用。文字问答用内置的
 关键词证据检索（不耗大模型、可复现，需要更聪明的回答时再让 DeepSeek 润色）；
-语音用本地方案（ASR 用 vosk、TTS 用 edge-tts，都不耗大模型），语音链路在
-M1 合并后通过延迟导入接通。
+语音用本地方案（ASR 用离线的 vosk、TTS 用 edge-tts，都不耗大模型），
+语音链路已通过 backend/voice 接通，见 ask_voice()。
 """
 from __future__ import annotations
 
@@ -177,13 +177,23 @@ class InteractionAgent(BaseAgent):
     def ask_voice(
         self,
         state: PipelineState,
-        audio_path: str,
-        output_path: str,
+        audio_base64: str,
     ) -> dict[str, Any]:
-        """语音问答：ASR 转文字 -> 问答 -> TTS 播报，待 M1/speech 接通。"""
-        try:
-            from ai_book_engine.speech import recognize_vosk, synthesize  # noqa: F401
-        except ImportError as exc:
-            raise RuntimeError(
-                "请先合并 feature/feng 并安装语音依赖，以启用语音问答。"
-            ) from exc
+        """语音问答：录音 -> ASR 转文字 -> 检索回答 -> TTS 播报，全程计时。
+
+        大白话：前端把孩子的录音（base64 的 WAV）发进来，这里交给本地语音
+        服务处理：先听成文字，再用和文字问答一样的检索逻辑找答案（含安全
+        检查、复用同一份多轮记忆），最后把答案合成成 MP3 返回，并给出
+        "话音结束到 TTS 首音"的耗时，用来核对 2 秒门槛。
+        """
+        if self._retriever is None:
+            if not state.book_state:
+                raise RuntimeError("还没有 book_state，无法语音问答，请先运行 understand。")
+            self._retriever = M1Retriever(state.book_state)
+            self._memory = ConversationMemory()
+
+        from backend.voice import VoiceService
+
+        service = VoiceService()
+        # 问答回调复用 self.ask：自动带上证据检索、安全过滤和多轮记忆
+        return service.handle_voice(audio_base64, lambda query: self.ask(state, query))
