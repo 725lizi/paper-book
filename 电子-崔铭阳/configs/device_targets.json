@@ -1,0 +1,12 @@
+{
+  "note": "网页版、自己电脑浏览器演示；只记录本机可用性口径与测量来源，换演示机时以探针页“运行环境”实测值为准，不改文档结论。",
+  "min_touch_target_px": 44,
+  "min_gap_px": 8,
+  "press_feedback_ms": 100,
+  "measured_by": "web/probe.js（屏幕/视口/DPR/触控点/安全上下文）",
+  "demo": {
+    "browser": "Edge",
+    "address": "http://127.0.0.1:8765/",
+    "gpu_required": false
+  }
+}

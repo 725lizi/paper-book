@@ -1,0 +1,49 @@
+{
+  "note": "模型接入配置：换模型只改这里，不改业务代码。primary/backup 默认关闭（没有 Key、本机无外网），local_mock 默认开启，保证离线也能把链路跑通。拿到 Key 后把 enabled 改成 true 并填 base_url 即可。密钥一律走环境变量，不写进仓库。",
+  "retry": {
+    "attempts": 3,
+    "base_delay_s": 0.15,
+    "factor": 2.0,
+    "jitter": 0.15,
+    "max_delay_s": 2.0
+  },
+  "breaker": {
+    "failure_threshold": 3,
+    "cooldown_s": 5.0,
+    "half_open_max": 1
+  },
+  "fallback": {
+    "cache_path": "logs/answer_cache.json",
+    "canned_text": "模型服务暂时有点忙，先把绘本里的原文说给你听：小兔子在森林里找到了一个大萝卜，它决定和朋友们一起分享。"
+  },
+  "providers": [
+    {
+      "name": "primary",
+      "kind": "openai",
+      "enabled": false,
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "model": "deepseek-chat",
+      "timeout_s": 8.0,
+      "note": "主服务：DeepSeek（兼容 OpenAI 协议）。Key 到位后置 enabled=true。"
+    },
+    {
+      "name": "backup",
+      "kind": "openai",
+      "enabled": false,
+      "base_url": "",
+      "api_key_env": "BACKUP_API_KEY",
+      "model": "",
+      "timeout_s": 6.0,
+      "note": "备服务：换另一家（Kimi/豆包/自建）时填这里，主服务故障自动切换。"
+    },
+    {
+      "name": "local_mock",
+      "kind": "mock",
+      "enabled": true,
+      "delay_s": 0.12,
+      "model": "mock-v0",
+      "note": "离线兜底：不联网也能返回确定文本，用于开发期联调与演练。"
+    }
+  ]
+}
