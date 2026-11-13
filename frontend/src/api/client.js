@@ -377,3 +377,23 @@ export async function tapJob(jobId, target, pageNo = null, { signal } = {}) {
   await assertOk(response)
   return readJson(response, '触控返回了无法解析的数据。')
 }
+
+// ===== 当前任务 job_id 的本地共享（Read 上传后写入，Touch 直接读取）=====
+
+const CURRENT_JOB_KEY = 'paperbook.currentJobId'
+
+export function saveCurrentJob(jobId) {
+  try {
+    if (jobId) sessionStorage.setItem(CURRENT_JOB_KEY, jobId)
+  } catch {
+    // 隐私模式等场景下 sessionStorage 不可用时静默降级，页面仍可手动输入
+  }
+}
+
+export function getCurrentJob() {
+  try {
+    return sessionStorage.getItem(CURRENT_JOB_KEY) || ''
+  } catch {
+    return ''
+  }
+}
