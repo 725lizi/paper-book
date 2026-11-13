@@ -15,11 +15,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # 本地联调常用端口：Vite(5173/5174)、CRA(3000)、Vite Preview(4173)、
-# 后端自身(8000)、常见代理/静态服务(8080)。新增前端端口时在此追加即可。
+# 后端自身(8010)、常见代理/静态服务(8080)。新增前端端口时在此追加即可。
 ALLOWED_ORIGINS = [
     f"http://{host}:{port}"
     for host in ("localhost", "127.0.0.1")
-    for port in (3000, 4173, 5173, 5174, 8000, 8080)
+    for port in (3000, 4173, 5173, 5174, 8010, 8080)
 ]
 
 app = FastAPI(
@@ -50,4 +50,4 @@ if __name__ == "__main__":
     # 方便在项目根目录直接执行 `python -m backend.main` 启动。
     import uvicorn
 
-    uvicorn.run("backend.main:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=8010, reload=False)
