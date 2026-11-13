@@ -58,6 +58,8 @@ data/raw/
 # 选定的两本绘本 PDF（本地大文件，不入库，通过百度网盘素材获取）
 data/selected_books/
 assets/private/
+# Vosk 语音识别模型（本地下载，体积大，不入库；下载脚本保留）
+**/models/vosk-model-*/
 
 # ===== 日志与临时文件 =====
 # 运行日志不入库，只保留占位文件 logs/.gitkeep
