@@ -15,7 +15,38 @@
 - `assets/` 素材（私有素材不入库）
 
 ## 快速开始
-> 待骨架补全后填写（依赖安装、模型 Key 配置、本地启动、一键部署）。
+
+### 1. 环境要求
+- Python 3.10 以上（项目目标 3.13）；只跑后端不需要 Node。
+- 想同时起网页前端，再装 Node.js 22（含 npm）。
+
+### 2. 配置模型 Key
+复制 `.env.example` 为 `.env`，把要用的模型 Key 填进去。没有 Key 也能启动，
+健康检查和离线问答可跑，需要调模型的功能会自动降级、不会崩。
+
+### 3. 一键启动（推荐）
+- Windows：双击或运行 `scripts\dev.bat`
+- macOS / Linux：`bash scripts/dev.sh`
+
+它会自动检查环境、缺依赖就装、同时起后端和前端，按 `Ctrl+C` 一起停。
+
+### 4. 只起后端
+- Windows：`scripts\run_backend.bat`
+- macOS / Linux：`bash scripts/run_backend.sh`
+
+默认服务在 `http://127.0.0.1:8000`，健康检查 `http://127.0.0.1:8000/health`。
+
+### 5. 跑测试（离线，不耗模型、不发网络）
+```
+python tests/test_agents_orchestrator_offline.py
+python tests/test_pipeline_gateway_offline.py
+```
+
+### 主要接口（前缀 /api）
+- `POST /pipeline/run`：上传绘本 PDF，后台启动整条 Agent 链路
+- `GET  /pipeline/jobs/{job_id}`：查任务状态与各环节埋点
+- `POST /pipeline/jobs/{job_id}/ask`：文字问答
+- `POST /pipeline/jobs/{job_id}/tap`：触控对象信息
 
 ## 分支规范
 - `main`：保持随时可运行
