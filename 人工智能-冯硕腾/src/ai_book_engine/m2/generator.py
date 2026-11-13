@@ -126,7 +126,7 @@ def _fallback_story(state: dict[str, Any]) -> dict[str, Any]:
 def _try_deepseek(fallback: dict[str, Any], state: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     try:
         provider_name = os.getenv('M1_REASONING_PROVIDER', 'deepseek_flash')
-        model_name = os.getenv('M1_DEEPSEEK_FLASH_MODEL', 'deepseek-v4.1-flash')
+        model_name = os.getenv('M1_DEEPSEEK_FLASH_MODEL', 'deepseek-flash')
         provider = get_provider(provider_name)
         provider.model = model_name
         provider.default_model = model_name

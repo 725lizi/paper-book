@@ -29,6 +29,8 @@ class Capabilities:
     reasoning: bool = False       # 是否带深度推理
     tts: bool = False             # 语音合成（部分平台另走专用接口）
     asr: bool = False             # 语音识别（多走专用接口，这里仅标记）
+    image_generation: bool = False  # 文生图/图生图（如 Seedream）
+    video_generation: bool = False  # 文生视频/图生视频（如 Seedance，异步任务）
 
 
 @dataclass
@@ -106,6 +108,29 @@ class ChatResponse:
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     usage: Usage = field(default_factory=Usage)
     raw: Any = None                        # 原始响应，排查问题时用
+
+
+@dataclass
+class ImageGenerationRequest:
+    """文生图统一请求参数。"""
+
+    prompt: str
+    model: Optional[str] = None
+    size: Optional[str] = None              # 比例（如 "16:9"）或具体像素（如 "1024x1024"）
+    n: int = 1
+    response_format: str = "url"            # url | b64_json
+    output_format: Optional[str] = None     # png | jpeg
+    extra: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class ImageGenerationResult:
+    """文生图返回结果（单张）。"""
+
+    url: Optional[str] = None
+    b64_json: Optional[str] = None
+    model: str = ""
+    raw: Any = None
 
 
 class BaseProvider(ABC):

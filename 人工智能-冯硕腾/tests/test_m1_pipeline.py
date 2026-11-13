@@ -60,7 +60,7 @@ class M1PipelineTest(unittest.TestCase):
     def test_deepseek_flash_is_factory_configured(self):
         config = load_gateway_config()
         self.assertIn('deepseek_flash', config.providers)
-        self.assertEqual(config.providers['deepseek_flash'].model, 'deepseek-v4.1-flash')
+        self.assertEqual(config.providers['deepseek_flash'].model, 'deepseek-flash')
 
     def test_evaluation_pending_contract(self):
         with self.assertRaises(EvaluationNotConfigured):

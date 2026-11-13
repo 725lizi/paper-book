@@ -37,9 +37,9 @@ def check(label, cond):
 
 # 1. 配置加载
 cfg = load_gateway_config()
-check("配置加载到 5 个 provider", len(cfg.providers) == 5)
+check("配置加载到 6 个 provider", len(cfg.providers) == 6)
 check("默认 provider 为 deepseek", cfg.default_provider == "deepseek")
-check("启用列表含 5 项", len(list_provider_keys()) == 5)
+check("启用列表含 6 项", len(list_provider_keys()) == 6)
 
 # 2. 缺密钥应明确报错（屏蔽 .env 自动加载，模拟完全无密钥的环境）
 from model_gateway import config as gw_config  # noqa: E402

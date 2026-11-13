@@ -8,7 +8,7 @@ providers:
   deepseek_flash:
     provider_class: deepseek
     base_url: https://api.deepseek.com
-    model: deepseek-v4.1-flash
+    model: deepseek-flash
     api_key_env: DEEPSEEK_API_KEY
     enabled: true
     capabilities:
@@ -64,7 +64,7 @@ providers:
   doubao:
     provider_class: doubao
     base_url: https://ark.cn-beijing.volces.com/api/v3
-    model: your-endpoint-id         # 火山控制台创建推理接入点后，替换为 endpoint id
+    model: ep-20261113115151-gdh6b         # 对话/视觉理解接入点（endpoint id）
     api_key_env: ARK_API_KEY
     enabled: true
     capabilities:
@@ -73,3 +73,11 @@ providers:
       json_mode: true
       tts: true
       asr: true
+      image_generation: true
+      video_generation: true
+    # 生成类模型与上面的视觉接入点分开：文生图 Seedream、文生视频 Seedance。
+    # 账号开通对应模型后直接填模型 ID（也可填各自的推理接入点 ID）；未开通则真实生成会报错。
+    extra:
+      # 低成本档用 flash（lite 已即将下线）；要更高质量可改 doubao-seedream-5-0-pro-260628
+      image_model: doubao-seedream-5-0-flash-260915
+      video_model: doubao-seedance-2-5-260628

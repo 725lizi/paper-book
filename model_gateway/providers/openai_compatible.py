@@ -16,6 +16,8 @@ from ..base import (
     Capabilities,
     ChatRequest,
     ChatResponse,
+    ImageGenerationRequest,
+    ImageGenerationResult,
     Message,
     ToolSpec,
     Usage,
@@ -27,6 +29,46 @@ except ImportError as exc:  # pragma: no cover
     raise ImportError(
         "未安装 openai 包，请先执行：python -m pip install openai"
     ) from exc
+
+
+# 文生图比例 -> 1.5K 档合法像素（取值来自官方 Seedream 尺寸表，清晰度与成本平衡）
+_IMAGE_RATIO_PRESETS: dict[str, str] = {
+    "1:1": "1536x1536",
+    "4:3": "1792x1344",
+    "3:4": "1344x1792",
+    "16:9": "2048x1152",
+    "9:16": "1152x2048",
+    "3:2": "1872x1248",
+    "2:3": "1248x1872",
+    "21:9": "2352x1008",
+}
+# 分辨率档位：方舟文生图接口直接支持
+_IMAGE_SIZE_TIERS = {"1k", "1.5k", "2k"}
+
+
+def _normalize_image_size(size: Optional[str]) -> Optional[str]:
+    """把上层友好的"比例/档位"表达归一到方舟文生图合法的 size。
+
+    - "16:9" 等比例：映射到 1.5K 档对应的合法像素
+    - "1K/1.5K/2K" 档位、"宽x高" 像素：原样透传
+    - 空值：返回 None（不传，让接口用默认值）
+    - 无法识别：原样透传，交给接口明确报错，避免静默吞掉
+    """
+    if not size:
+        return None
+    text = size.strip()
+    if not text:
+        return None
+    key = text.lower()
+    if key in _IMAGE_SIZE_TIERS:
+        return text
+    if "x" in key:
+        return text
+    if ":" in text:
+        mapped = _IMAGE_RATIO_PRESETS.get(text)
+        if mapped:
+            return mapped
+    return text
 
 
 def _image_to_image_url(image: str) -> dict[str, str]:
@@ -171,6 +213,30 @@ class OpenAICompatibleProvider:
             piece = getattr(delta, "content", None)
             if piece:
                 yield piece
+
+    def generate_image(self, request: ImageGenerationRequest) -> ImageGenerationResult:
+        """文生图：走 OpenAI 兼容的 images/generations，同步返回图片链接或 base64。"""
+        kwargs: dict[str, Any] = {
+            "model": request.model or getattr(self, "image_model", None) or self.model,
+            "prompt": request.prompt,
+            "response_format": request.response_format,
+        }
+        normalized_size = _normalize_image_size(request.size)
+        if normalized_size:
+            kwargs["size"] = normalized_size
+        if request.output_format:
+            kwargs["output_format"] = request.output_format
+        if request.n and request.n != 1:
+            kwargs["n"] = request.n
+        kwargs.update(request.extra or {})
+        resp = self.client.images.generate(**kwargs)
+        item = resp.data[0]
+        return ImageGenerationResult(
+            url=getattr(item, "url", None),
+            b64_json=getattr(item, "b64_json", None),
+            model=getattr(resp, "model", "") or request.model or self.model or "",
+            raw=resp,
+        )
 
     def close(self) -> None:
         close = getattr(self.client, "close", None)
