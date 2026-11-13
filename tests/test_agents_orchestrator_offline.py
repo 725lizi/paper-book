@@ -187,13 +187,55 @@ try:
 except RuntimeError:
     check("video 缺 shots 报错", True)
 
+# 真实模式：用假 provider 验证“文生图→图生视频→下载”链路，不发真实网络
 state10 = new_state(WORK / "book.pdf", WORK / "job10")
 state10.shots = list(state7.shots)
+
+
+class _FakeImage:
+    def __init__(self, url):
+        self.url = url
+
+
+class _FakeGenProvider:
+    image_model = "fake-seedream"
+    video_model = "fake-seedance"
+
+    def generate_image(self, request):
+        return _FakeImage("https://example.test/keyframe.png")
+
+    def create_video_task(self, prompt, ratio, duration, first_frame_url):
+        return "task-123"
+
+    def wait_for_video(self, task_id, poll_interval, timeout):
+        return {"status": "succeeded", "content": {"video_url": "https://example.test/clip.mp4"}}
+
+    def extract_video_url(self, task):
+        return task["content"]["video_url"]
+
+
+import model_gateway  # noqa: E402
+
+_orig_get_provider = model_gateway.get_provider
+_orig_download = VideoAgent._download
+
+
+def _fake_download(url, dest, timeout=60.0):
+    Path(dest).parent.mkdir(parents=True, exist_ok=True)
+    Path(dest).write_bytes(b"fake-bytes")
+
+
+model_gateway.get_provider = lambda name=None: _FakeGenProvider()
+VideoAgent._download = staticmethod(_fake_download)
 try:
     VideoAgent(use_real=True).run(state10)
-    check("真实生成未接入时明确提示", False)
-except NotImplementedError:
-    check("真实生成未接入时明确提示", True)
+    real_assets = state10.assets
+    check("真实模式资产状态为 real", real_assets[0]["status"] == "real")
+    check("真实资产含关键帧与任务id", bool(real_assets[0]["image_path"]) and real_assets[0]["video_task_id"] == "task-123")
+    check("真实产物已下载到本地", (Path(state10.work_dir) / real_assets[0]["path"]).exists())
+finally:
+    model_gateway.get_provider = _orig_get_provider
+    VideoAgent._download = staticmethod(_orig_download)
 
 # 10. InteractionAgent：M1 缺失报错、缺输入报错、触控确定性
 state11 = new_state(WORK / "book.pdf", WORK / "job11")

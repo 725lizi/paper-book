@@ -1,6 +1,6 @@
 # M1 内容理解配置。真实密钥只写项目根目录 .env。
 reasoning_provider: deepseek_flash
-deepseek_flash_model: deepseek-v4.1-flash
+deepseek_flash_model: deepseek-flash
 
 # VLM 通过 model_gateway 工厂热切换。可改成 doubao、qwen 或 zhipu。
 vlm_provider: doubao

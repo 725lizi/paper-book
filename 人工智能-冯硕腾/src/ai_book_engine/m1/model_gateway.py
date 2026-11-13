@@ -81,7 +81,7 @@ visible_text只写画面中确实可见的文字，不要改写OCR。
 class DeepSeekFlashModel:
     def __init__(self, provider_name: str | None = None, model: str | None = None) -> None:
         self.provider_name = provider_name or os.getenv('M1_REASONING_PROVIDER', 'deepseek_flash')
-        self.model = model or os.getenv('M1_DEEPSEEK_FLASH_MODEL', 'deepseek-v4.1-flash')
+        self.model = model or os.getenv('M1_DEEPSEEK_FLASH_MODEL', 'deepseek-flash')
         self.provider = get_provider(self.provider_name)
         self.provider.model = self.model
         self.provider.default_model = self.model

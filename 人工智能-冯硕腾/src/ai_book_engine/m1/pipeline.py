@@ -53,6 +53,29 @@ def _book_id(value: str) -> str:
     return f'book_{digest}'
 
 
+def _coerce_visible_text(value: Any) -> str:
+    """把视觉模型返回的 visible_text 统一成字符串。
+
+    真实模型输出不稳定：可能是字符串、字符串数组（每行一条），
+    也可能是带 text/content 字段的对象数组；manifest 真值则是字符串。
+    """
+    if value is None:
+        return ''
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, dict):
+        for key in ('text', 'content', 'value', 'name'):
+            if value.get(key):
+                return _coerce_visible_text(value[key])
+        return ''
+    if isinstance(value, (list, tuple)):
+        parts = [_coerce_visible_text(item) for item in value]
+        return '\n'.join(part for part in parts if part)
+    return str(value)
+
+
 def _normalize_character_rows(visual: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for item in visual.get('characters', []) or []:
@@ -100,7 +123,7 @@ def _assemble_book(
         visual = visual_results[page_no]
         text = assess_text_quality(
             ocr_results[page_no],
-            visual.get('visible_text'),
+            _coerce_visible_text(visual.get('visible_text')),
             low_average=low_average,
             minimum_score=minimum_score,
         )
