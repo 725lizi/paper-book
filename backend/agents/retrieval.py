@@ -27,8 +27,17 @@ STOP_WORDS = {
     "和", "吗", "呢", "啊", "呀", "把", "被", "就", "都", "也", "还", "上", "下",
     "里", "页", "第", "几", "什么", "怎么", "怎样", "为什么", "谁", "哪", "哪里",
     "哪个", "做", "回事", "一个", "这个", "那个", "着", "不", "很", "让", "给",
+    "什", "么", "怎", "哪", "啥", "为", "会", "这", "意", "思",
+    "他们", "她们", "它们", "我们",
     "the", "a", "an", "is", "are", "was", "were", "in", "on", "at", "to", "of",
     "what", "why", "who", "how", "do", "does", "did", "page",
+    "it", "can", "he", "this", "there", "they", "now", "s",
+}
+
+# 水印/版权噪声：斜向水印被 OCR 识别后产生的词，儿童绘本正文不会出现，检索时剔除
+NOISE_TERMS = {
+    "仅供", "使用", "创新", "参赛", "外传", "大赛", "智伴", "纸书", "请勿", "赛题",
+    "第二届", "北京市", "大学生", "人工智能",
 }
 
 
@@ -41,8 +50,17 @@ def tokenize(text: str) -> list[str]:
 
 
 def content_terms(text: str) -> list[str]:
-    """切词并去掉停用词，得到真正用于检索的实质词。"""
-    return [t for t in tokenize(text) if t not in STOP_WORDS]
+    """切词并去掉停用词和水印噪声，得到真正用于检索的实质词。"""
+    terms = []
+    for t in tokenize(text):
+        if t in STOP_WORDS or t in NOISE_TERMS:
+            continue
+        # 中文 bigram 里只要含一个停用单字（如“搭什/们在”），就视为噪声组合
+        if (len(t) == 2 and _HAN_RE.fullmatch(t[0]) and _HAN_RE.fullmatch(t[1])
+                and (t[0] in STOP_WORDS or t[1] in STOP_WORDS)):
+            continue
+        terms.append(t)
+    return terms
 
 
 @dataclass
@@ -60,7 +78,10 @@ class M1Retriever:
             visual.get("summary", ""),
             visual.get("action", ""),
             page.get("scene", {}).get("name", ""),
-            " ".join(visual.get("objects", []) or []),
+            " ".join(
+                o.get("name", "") if isinstance(o, dict) else str(o)
+                for o in (visual.get("objects", []) or [])
+            ),
             " ".join(c.get("name", "") for c in page.get("characters", [])),
         ]
         return " ".join(str(p) for p in parts if p)
@@ -68,37 +89,44 @@ class M1Retriever:
     def _build(self) -> None:
         for page in self.book_state.get("pages", []):
             text = self._page_text(page)
+            tokens = [t for t in tokenize(text) if t not in NOISE_TERMS]
             self._docs.append({
                 "page_no": page.get("page_no"),
                 "text": text,
-                "tokens": tokenize(text),
-                "length": len(tokenize(text)) or 1,
+                "tokens": tokens,
+                "length": len(tokens) or 1,
             })
 
     def search(self, query: str, top_k: int = 3) -> list[dict[str, Any]]:
-        q_terms = content_terms(query)
+        q_terms = list(dict.fromkeys(content_terms(query)))
         if not q_terms:
             return []
+        n_q = len(q_terms)
         hits = []
         for doc in self._docs:
-            score = 0.0
             matched = 0
+            tf = 0
             for term in q_terms:
                 count = doc["tokens"].count(term)
                 if count:
                     matched += 1
-                    score += (2.0 if len(term) > 1 else 1.0) * count
+                    tf += count
+            if not matched:
+                continue
+            # 覆盖度：问题里有多少实质词在这页命中，是最主要的相关性信号
+            coverage = matched / n_q
             # 原文连续子串命中再加分
             compact = re.sub(r"\s+", "", doc["text"].lower())
             q_compact = re.sub(r"\s+", "", query.lower())
-            if q_compact and q_compact in compact:
-                score += 3.0
-            if score > 0:
-                hits.append({
-                    "page_no": doc["page_no"],
-                    "score": round(score / (1 + 0.05 * doc["length"]), 4),
-                    "matched_terms": matched,
-                })
+            phrase = 1.0 if (q_compact and q_compact in compact) else 0.0
+            raw = coverage * 1.5 + min(tf, 5) * 0.1 + phrase
+            # 温和长度归一：长页面只做轻微折减，避免单字命中被稀释到门槛以下
+            score = raw / (1.0 + 0.005 * doc["length"])
+            hits.append({
+                "page_no": doc["page_no"],
+                "score": round(score, 4),
+                "matched_terms": matched,
+            })
         return sorted(hits, key=lambda h: (-h["score"], h["page_no"]))[:top_k]
 
     def answer(self, query: str, memory: Optional["ConversationMemory"] = None) -> dict[str, Any]:
