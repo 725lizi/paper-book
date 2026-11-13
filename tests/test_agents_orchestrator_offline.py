@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from backend.agents import (  # noqa: E402
     BaseAgent,
+    ContentSafetyFilter,
     EvaluationCase,
     InteractionAgent,
     M1Retriever,
@@ -273,6 +274,16 @@ r_polished = ia_ok.ask(state16, "小松鼠在做什么？")
 check("润色成功替换答案",
       r_polished["answer"] == "小朋友，小松鼠在躲雨哦。" and bool(r_polished["polished_by"]))
 check("润色保留原始答案", "raw_answer" in r_polished)
+
+# 儿童内容安全过滤
+sf = ContentSafetyFilter()
+check("正常内容放行", sf.check("小兔朵朵在森林里")["safe"] is True)
+blocked = sf.check("小朋友不能玩火哦")
+check("危险内容被拦截", blocked["safe"] is False and "danger" in blocked["blocked_categories"])
+check("拦截替换安全话术", "危险" in blocked["text"])
+check("拦截留审计记录", len(sf.audit_log) == 1)
+check("关闭安全时放行", ContentSafetyFilter(enabled=False).check("玩火")["safe"] is True)
+check("交互默认带安全过滤", InteractionAgent().safety.enabled is True)
 
 # 本地评测：标注问题集自动算正确率
 eval_cases = [

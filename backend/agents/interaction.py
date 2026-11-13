@@ -18,6 +18,7 @@ from typing import Any, Optional
 from .base import BaseAgent
 from .context import PipelineState
 from .retrieval import ConversationMemory, M1Retriever
+from .safety import ContentSafetyFilter
 
 
 class InteractionAgent(BaseAgent):
@@ -30,6 +31,7 @@ class InteractionAgent(BaseAgent):
         asr_engine: str = "vosk",
         tts_engine: str = "edge-tts",
         use_llm: bool = False,
+        safety_enabled: bool = True,
     ) -> None:
         super().__init__(
             reasoning_provider=reasoning_provider,
@@ -37,6 +39,7 @@ class InteractionAgent(BaseAgent):
             asr_engine=asr_engine,
             tts_engine=tts_engine,
             use_llm=use_llm,
+            safety_enabled=safety_enabled,
         )
         self.reasoning_provider = reasoning_provider
         self.reasoning_model = reasoning_model
@@ -44,6 +47,8 @@ class InteractionAgent(BaseAgent):
         self.tts_engine = tts_engine
         # 默认关闭：检索基线始终可复现、不耗模型；开启后才让 DeepSeek 润色
         self.use_llm = use_llm
+        # 内容安全默认开启：所有输出先过安全检查
+        self.safety = ContentSafetyFilter(enabled=safety_enabled)
         self._retriever = None
         self._memory = None
 
@@ -97,6 +102,12 @@ class InteractionAgent(BaseAgent):
                 result["polished_by"] = self.reasoning_model
             except Exception:  # noqa: BLE001 - 降级保留证据答案
                 result.pop("raw_answer", None)
+
+        # 输出前过内容安全检查；命中则替换为安全话术并留痕
+        safety = self.safety.check(result.get("answer", ""))
+        if not safety["safe"]:
+            result["answer"] = safety["text"]
+            result["blocked_categories"] = safety["blocked_categories"]
         return result
 
     def tap(
@@ -111,6 +122,7 @@ class InteractionAgent(BaseAgent):
         角色在 pages[].characters（通常带 bbox）；物品在 visual_content.objects，
         可能只是字符串、没有坐标，此时 bbox 诚实返回 None。
         """
+        result = None
         for page in state.book_state.get("pages", []):
             if page_no is not None and int(page.get("page_no", -1)) != page_no:
                 continue
@@ -120,7 +132,7 @@ class InteractionAgent(BaseAgent):
             # 1) 角色（人物/动物）
             for char in page.get("characters", []):
                 if char.get("name") == target:
-                    return {
+                    result = {
                         "target": target,
                         "page_no": page.get("page_no"),
                         "kind": "character",
@@ -128,26 +140,39 @@ class InteractionAgent(BaseAgent):
                         "emotion": visual.get("emotion", ""),
                         "bbox": char.get("bbox"),
                     }
+                    break
 
             # 2) 物品（物体）
-            for obj in visual.get("objects", []):
-                obj_name = obj if isinstance(obj, str) else obj.get("name")
-                if obj_name == target:
-                    bbox = obj.get("bbox") if isinstance(obj, dict) else None
-                    return {
-                        "target": target,
-                        "page_no": page.get("page_no"),
-                        "kind": "object",
-                        "info": f"{target}出现在{scene_name or '这一页'}。",
-                        "bbox": bbox,
-                    }
+            if result is None:
+                for obj in visual.get("objects", []):
+                    obj_name = obj if isinstance(obj, str) else obj.get("name")
+                    if obj_name == target:
+                        bbox = obj.get("bbox") if isinstance(obj, dict) else None
+                        result = {
+                            "target": target,
+                            "page_no": page.get("page_no"),
+                            "kind": "object",
+                            "info": f"{target}出现在{scene_name or '这一页'}。",
+                            "bbox": bbox,
+                        }
+                        break
+            if result is not None:
+                break
 
-        return {
-            "target": target,
-            "kind": None,
-            "info": "没有找到这个对象的信息。",
-            "bbox": None,
-        }
+        if result is None:
+            result = {
+                "target": target,
+                "kind": None,
+                "info": "没有找到这个对象的信息。",
+                "bbox": None,
+            }
+
+        # 触控信息同样过安全检查
+        safety = self.safety.check(result.get("info", ""))
+        if not safety["safe"]:
+            result["info"] = safety["text"]
+            result["blocked_categories"] = safety["blocked_categories"]
+        return result
 
     def ask_voice(
         self,
