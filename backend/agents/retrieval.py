@@ -55,12 +55,18 @@ class M1Retriever:
 
     def _page_text(self, page: dict[str, Any]) -> str:
         visual = page.get("visual_content", {})
+        # 真实 book_state 里 objects 可能是带 name 的对象字典，也可能直接是名词，
+        # 这里统一取出名字，避免直接 join 报错。
+        object_names = [
+            o.get("name", "") if isinstance(o, dict) else str(o)
+            for o in (visual.get("objects") or [])
+        ]
         parts = [
             page.get("text", {}).get("raw", ""),
             visual.get("summary", ""),
             visual.get("action", ""),
             page.get("scene", {}).get("name", ""),
-            " ".join(visual.get("objects", []) or []),
+            " ".join(name for name in object_names if name),
             " ".join(c.get("name", "") for c in page.get("characters", [])),
         ]
         return " ".join(str(p) for p in parts if p)
