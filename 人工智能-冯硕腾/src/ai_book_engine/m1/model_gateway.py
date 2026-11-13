@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -11,8 +12,24 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from openai import (
+    APIConnectionError,
+    APITimeoutError,
+    InternalServerError,
+    RateLimitError,
+)
+
 from model_gateway.base import ChatRequest, Message
 from model_gateway.factory import get_provider
+
+
+# 可重试的瞬时错误：请求本身没毛病，断网、超时、限流、服务端5xx，重发大概率能成。
+TRANSIENT_ERRORS = (
+    APIConnectionError,
+    APITimeoutError,
+    RateLimitError,
+    InternalServerError,
+)
 
 
 PAGE_SYSTEM_PROMPT = '''
@@ -71,8 +88,20 @@ visible_text只写画面中确实可见的文字，不要改写OCR。
             json_mode=True,
             max_tokens=2200,
         )
-        response = self.provider.chat(request)
-        return parse_json_object(response.content)
+        # 单页有限次重试：网络抖动/超时/限流/5xx，或模型偶发返回坏 JSON，都自动重发。
+        max_retries = int(os.getenv('M1_VLM_MAX_RETRIES', '4'))
+        last_exc: Exception | None = None
+        for attempt in range(max_retries + 1):
+            try:
+                response = self.provider.chat(request)
+                return parse_json_object(response.content)
+            except (TRANSIENT_ERRORS + (ValueError,)) as exc:
+                last_exc = exc
+                if attempt >= max_retries:
+                    break
+                # 指数退避 2、4、8…秒，封顶 20 秒，给网络或服务恢复留时间。
+                time.sleep(min(2 ** (attempt + 1), 20))
+        raise last_exc or RuntimeError('视觉理解失败且无具体错误')
 
     def close(self) -> None:
         self.provider.close()

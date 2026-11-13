@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ..io_utils import write_json
+from ..io_utils import read_json, write_json
 from ..ocr import recognize_with_rapidocr
 from .analysis import CharacterRegistry, assess_text_quality
 from .contracts import SCHEMA_VERSION, json_schema, validate_book_state
@@ -270,6 +270,39 @@ def build_m1_from_manifest(manifest_path: Path, output_path: Path) -> dict[str, 
     return result
 
 
+def _collect_visual_results(
+    vlm: GatewayVisionModel,
+    sources: list[SourcePage],
+    ocr_results: dict[int, dict[str, Any]],
+    page_root: Path,
+) -> dict[int, dict[str, Any]]:
+    """逐页视觉理解，带断点续跑缓存。
+
+    大白话：每看懂一页就立刻把结果存进 visual_cache.json。万一跑一半断网，
+    重跑时已看懂的页直接读缓存，不再重新调模型、不重复花钱、不浪费时间。
+    缓存放在 artifacts 下（已被 .gitignore 忽略），不进仓库。
+    """
+    cache_path = page_root / 'visual_cache.json'
+    cached: dict[str, Any] = {}
+    if cache_path.exists():
+        cached = read_json(cache_path)
+    visual_results: dict[int, dict[str, Any]] = {}
+    for page in sources:
+        key = str(page.page_no)
+        if key in cached:
+            visual_results[page.page_no] = cached[key]
+            continue
+        cached[key] = vlm.understand_page(
+            page.image_path,
+            page.page_no,
+            ocr_results[page.page_no]['text'],
+        )
+        # 每页成功立即落盘，保证崩在后面也不丢前面的成果。
+        write_json(cache_path, cached)
+        visual_results[page.page_no] = cached[key]
+    return visual_results
+
+
 def build_m1_from_source(
     input_path: Path,
     output_dir: Path,
@@ -292,14 +325,7 @@ def build_m1_from_source(
             f'并确认model_gateway配置完整。底层错误：{type(exc).__name__}: {exc}'
         ) from exc
     try:
-        visual_results = {
-            page.page_no: vlm.understand_page(
-                page.image_path,
-                page.page_no,
-                ocr_results[page.page_no]['text'],
-            )
-            for page in sources
-        }
+        visual_results = _collect_visual_results(vlm, sources, ocr_results, page_root)
         vlm_metadata = vlm.metadata
     finally:
         vlm.close()

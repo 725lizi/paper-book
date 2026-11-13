@@ -81,3 +81,5 @@ providers:
       # 低成本档用 flash（lite 已即将下线）；要更高质量可改 doubao-seedream-5-0-pro-260628
       image_model: doubao-seedream-5-0-flash-260915
       video_model: doubao-seedance-2-5-260628
+      # 图片理解带 base64 图、走代理时较慢，默认 60s 会超时，放宽到 120s
+      timeout: 120
