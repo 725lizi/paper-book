@@ -17,6 +17,7 @@ from typing import Any, Optional
 
 from .base import BaseAgent
 from .context import PipelineState
+from .hybrid_retrieval import HybridMemory, HybridRetriever
 from .retrieval import ConversationMemory, M1Retriever
 from .safety import ContentSafetyFilter
 
@@ -32,6 +33,7 @@ class InteractionAgent(BaseAgent):
         tts_engine: str = "edge-tts",
         use_llm: bool = False,
         safety_enabled: bool = True,
+        retriever_kind: str = "hybrid",
     ) -> None:
         super().__init__(
             reasoning_provider=reasoning_provider,
@@ -47,18 +49,28 @@ class InteractionAgent(BaseAgent):
         self.tts_engine = tts_engine
         # 默认关闭：检索基线始终可复现、不耗模型；开启后才让 DeepSeek 润色
         self.use_llm = use_llm
+        # 检索器：默认 hybrid（混合语义，已验证36问满分），设 keyword 可回退原关键词
+        self.retriever_kind = retriever_kind
         # 内容安全默认开启：所有输出先过安全检查
         self.safety = ContentSafetyFilter(enabled=safety_enabled)
         self._retriever = None
         self._memory = None
 
+    def _init_retriever(self, book_state: dict[str, Any]) -> tuple[Any, Any]:
+        """按 retriever_kind 构建检索器与多轮记忆。
+        hybrid：混合语义检索（词表扩展+指代+位置先验），书名用于加载分册词表；
+        keyword：原纯关键词检索，作为可随时切回的降级底线。"""
+        if self.retriever_kind == "keyword":
+            return M1Retriever(book_state), ConversationMemory()
+        title = (book_state.get("book") or {}).get("title")
+        return HybridRetriever(book_state, book_name=title), HybridMemory()
+
     def run(self, state: PipelineState) -> PipelineState:
         if not state.book_state:
             raise RuntimeError("interaction 需要先有 book_state，请确认 understand 已完成。")
         with state.stage(self.name, provider=self.reasoning_provider):
-            # 内置证据检索：只要 book_state 就绪就能问答，不依赖 M1 是否合并
-            self._retriever = M1Retriever(state.book_state)
-            self._memory = ConversationMemory()
+            # 证据检索：只要 book_state 就绪就能问答，不依赖 M1 是否合并
+            self._retriever, self._memory = self._init_retriever(state.book_state)
             state.assets.append({
                 "asset_id": "interaction_service",
                 "kind": "service",
@@ -66,7 +78,8 @@ class InteractionAgent(BaseAgent):
                 "asr": self.asr_engine,
                 "tts": self.tts_engine,
                 "reasoning": self.reasoning_provider,
-                "retriever": "m1_keyword_retriever",
+                "retriever": ("hybrid_semantic_retriever"
+                              if self.retriever_kind == "hybrid" else "m1_keyword_retriever"),
             })
         return state
 
@@ -90,8 +103,7 @@ class InteractionAgent(BaseAgent):
             # 允许未跑 run() 时按需初始化，方便直接调用
             if not state.book_state:
                 raise RuntimeError("还没有 book_state，无法回答，请先运行 understand。")
-            self._retriever = M1Retriever(state.book_state)
-            self._memory = ConversationMemory()
+            self._retriever, self._memory = self._init_retriever(state.book_state)
 
         result = self._retriever.answer(query, self._memory)
         # 仅在有证据且开启润色时调用；任何异常都降级到证据答案，保证可运行、可复现
@@ -189,8 +201,7 @@ class InteractionAgent(BaseAgent):
         if self._retriever is None:
             if not state.book_state:
                 raise RuntimeError("还没有 book_state，无法语音问答，请先运行 understand。")
-            self._retriever = M1Retriever(state.book_state)
-            self._memory = ConversationMemory()
+            self._retriever, self._memory = self._init_retriever(state.book_state)
 
         from backend.voice import VoiceService
 

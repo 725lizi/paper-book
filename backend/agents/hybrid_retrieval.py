@@ -80,6 +80,13 @@ class HybridRetriever:
         self.book_state = book_state
         self.book_name = book_name
         self.lexicon = Lexicon(book_name)
+        # 真正的指代词集合：只有命中这些词的“无实质内容”问题才走阅读窗口，
+        # 空/纯标点/纯虚词不硬答
+        self._pronoun_set = {
+            str(w).lower()
+            for words in self.lexicon.pronouns.values()
+            for w in words
+        }
         self._docs: list[_DocPage] = []
         self._build()
 
@@ -193,11 +200,13 @@ class HybridRetriever:
         e = memory.current_page if memory else None
         anchor = max(memory.context_pages) if (memory and memory.context_pages) else e
 
-        # 纯代词问题（实质词为 0，且没有命中问题模式）→ 阅读窗口路径
+        # 实质词为 0 且没命中问题模式时，只有真正含指代词的问题才走阅读窗口；
+        # 空/纯标点/纯虚词（的吗呢啊）一律判无内容，不硬答邻近页
         content_toks = [t for t in tokenize(query.lower())
                         if t not in STOP_WORDS and t not in NOISE_TERMS]
         if not content_toks and not self.lexicon.has_pattern(query):
-            if anchor is not None:
+            has_pronoun = any(t in self._pronoun_set for t in tokenize(query.lower()))
+            if has_pronoun and anchor is not None:
                 return self._pronoun_window(qtype, anchor, top_k), "pronoun_window", {"qtype": qtype, "e": anchor}
             return [], "no_content", {"qtype": qtype}
 
