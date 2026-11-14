@@ -74,6 +74,8 @@ artifacts/
 !人工智能-冯硕腾/artifacts/
 !人工智能-冯硕腾/artifacts/official/
 !人工智能-冯硕腾/artifacts/official/**
+!人工智能-冯硕腾/artifacts/defense/
+!人工智能-冯硕腾/artifacts/defense/**
 
 # ===== IDE / 编辑器 =====
 .idea/

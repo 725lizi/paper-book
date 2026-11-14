@@ -6,8 +6,8 @@
   "answer_accuracy": 1.0,
   "evidence_accuracy": 1.0,
   "latency_ms": {
-    "mean": 0.66,
-    "p95": 1.16
+    "mean": 0.63,
+    "p95": 1.14
   },
   "results": [
     {
@@ -22,7 +22,7 @@
       "answer": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.33
     },
     {
       "book_id": "official_zh",
@@ -36,7 +36,7 @@
       "answer": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.18
+      "latency_ms": 0.19
     },
     {
       "book_id": "official_zh",
@@ -81,7 +81,7 @@
       "answer": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。；花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.21
+      "latency_ms": 0.18
     },
     {
       "book_id": "official_en",
@@ -95,7 +95,7 @@
       "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.16
+      "latency_ms": 0.93
     },
     {
       "book_id": "official_en",
@@ -110,7 +110,7 @@
       "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.；人物：Kuan、Dad、Narrator",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.78
+      "latency_ms": 0.79
     },
     {
       "book_id": "official_en",
@@ -124,7 +124,7 @@
       "answer": "A fishlike cinema worker stands behind a counter of snacks.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.16
+      "latency_ms": 1.14
     },
     {
       "book_id": "official_en",
@@ -153,7 +153,7 @@
       "answer": "Dad is asleep at the dinner table after the cinema trip.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.49
+      "latency_ms": 1.46
     }
   ]
 }
