@@ -63,6 +63,17 @@ def content_terms(text: str) -> list[str]:
     return terms
 
 
+def _join_items(items: Any) -> str:
+    """把可能是字符串、或 {subject,predicate,object} 字典的列表统一拼成文本。"""
+    out: list[str] = []
+    for x in (items or []):
+        if isinstance(x, dict):
+            out.append(" ".join(str(v) for v in x.values() if v))
+        else:
+            out.append(str(x))
+    return " ".join(s for s in out if s)
+
+
 @dataclass
 class M1Retriever:
     book_state: dict[str, Any]

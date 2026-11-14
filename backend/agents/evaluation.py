@@ -54,11 +54,13 @@ def evaluate(
     book_state: dict[str, Any],
     cases: list[EvaluationCase],
     retriever: Optional[M1Retriever] = None,
+    memory: Optional[Any] = None,
 ) -> dict[str, Any]:
+    """memory 可选：多轮记忆对象，按题目顺序贯穿（模拟真实伴读会话）。不传则单轮。"""
     retriever = retriever or M1Retriever(book_state)
     details = []
     for case in cases:
-        result = retriever.answer(case.question)
+        result = retriever.answer(case.question, memory)
         details.append(judge(case, result))
 
     total = len(cases)
