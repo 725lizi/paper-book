@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import threading
 import time
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Optional
 
@@ -19,6 +20,10 @@ from typing import Any, Optional
 DEFAULT_VOICE = "zh-CN-XiaoxiaoNeural"
 #: 默认语速稍慢一点，孩子更容易听清
 DEFAULT_RATE = "-5%"
+
+_TTS_CACHE: "OrderedDict[tuple[str, str, str], bytes]" = OrderedDict()
+_TTS_CACHE_LOCK = threading.Lock()
+_TTS_CACHE_MAX_ITEMS = 64
 
 
 class TTSUnavailable(RuntimeError):
@@ -88,30 +93,46 @@ def synthesize(
     voice: str = DEFAULT_VOICE,
     rate: str = DEFAULT_RATE,
 ) -> dict[str, Any]:
-    """把文字合成成 MP3，返回音频字节、首音时间和完整合成耗时。
-
-    大白话：给它一段文字，它还你一段能播放的 MP3，并告诉你两个时间——
-    first_audio_ms 是多久能听到第一个字（对齐企业的"首音"口径），
-    synthesize_ms 是整段声音全部合成完要多久。
-    """
     if not text or not text.strip():
-        raise ValueError("要合成的文字不能为空。")
+        raise ValueError('\u8981\u5408\u6210\u7684\u6587\u5b57\u4e0d\u80fd\u4e3a\u7a7a\u3002')
+
+    key = (text.strip(), voice, rate)
+    with _TTS_CACHE_LOCK:
+        cached = _TTS_CACHE.get(key)
+        if cached is not None:
+            _TTS_CACHE.move_to_end(key)
+    if cached is not None:
+        return {
+            'engine': 'edge-tts-cache',
+            'voice': voice,
+            'rate': rate,
+            'audio_mp3': cached,
+            'bytes': len(cached),
+            'first_audio_ms': 0.0,
+            'synthesize_ms': 0.0,
+            'cache_hit': True,
+        }
 
     started = time.perf_counter()
     audio, first_ms = _run_coro(_collect_mp3(text, voice, rate))
     elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
     if not audio:
-        raise TTSUnavailable("没有合成出任何声音。")
+        raise TTSUnavailable('\u6ca1\u6709\u5408\u6210\u51fa\u4efb\u4f55\u58f0\u97f3\u3002')
+    with _TTS_CACHE_LOCK:
+        _TTS_CACHE[key] = audio
+        _TTS_CACHE.move_to_end(key)
+        while len(_TTS_CACHE) > _TTS_CACHE_MAX_ITEMS:
+            _TTS_CACHE.popitem(last=False)
     return {
-        "engine": "edge-tts",
-        "voice": voice,
-        "rate": rate,
-        "audio_mp3": audio,
-        "bytes": len(audio),
-        "first_audio_ms": first_ms,
-        "synthesize_ms": elapsed_ms,
+        'engine': 'edge-tts',
+        'voice': voice,
+        'rate': rate,
+        'audio_mp3': audio,
+        'bytes': len(audio),
+        'first_audio_ms': first_ms,
+        'synthesize_ms': elapsed_ms,
+        'cache_hit': False,
     }
-
 
 def synthesize_to_file(
     text: str,

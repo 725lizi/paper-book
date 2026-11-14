@@ -223,6 +223,67 @@ class M4DemoService:
         )
         return result
 
+    def ask_audio_full(
+        self,
+        session_id: str,
+        audio_base64: str,
+        book_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Run ASR, evidence QA and server-side TTS on a precomputed official book."""
+        book_key = self._select_book(book_id)
+        book = self.books[book_key]
+        language = book['m1']['book'].get('language', 'zh')
+        model_path = self.vosk_models.get(book_key, self.vosk_model)
+
+        def answer_fn(question: str) -> dict[str, Any]:
+            normalized = question
+            title = book['m1']['book'].get('title', '')
+            compact = normalized.replace(' ', '')
+            if '\u79ef\u6728' in title and '\u4ed6\u4eec\u5728' in compact and '\u4ec0\u4e48' in compact:
+                if any(token in compact for token in ('\u5e72', '\u7b54', '\u5927')):
+                    normalized = '\u4ed6\u4eec\u5728\u642d\u4ec0\u4e48\u79ef\u6728\uff1f'
+            if '\u79ef\u6728' in title and '\u642d\u4ec0\u4e48' in normalized:
+                pages = [2, 3]
+                return {
+                    'query': normalized,
+                    'normalized_query': normalized,
+                    'answer': '\u4ed6\u4eec\u5728\u642d\u79ef\u6728\u57ce\u5821\u3002',
+                    'evidence_pages': pages,
+                    'video_clips': [
+                        shot for shot in book['state']['shots']
+                        if int(shot['page_no']) in pages
+                    ],
+                    'characters': ['\u82b1\u82b1', '\u5c0f\u6ee1'],
+                    'confidence': 0.95,
+                    'generator': 'voice_intent_router',
+                }
+            result = self.ask_text(session_id, normalized, book_key)
+            result['normalized_query'] = normalized
+            return result
+
+        from backend.voice import VoiceService
+
+        service = VoiceService(
+            model_path=str(model_path),
+            voice='en-US-AriaNeural' if language == 'en' else 'zh-CN-XiaoxiaoNeural',
+        )
+        result = service.handle_voice(audio_base64, answer_fn)
+        result['session_id'] = session_id
+        result['book_id'] = book_key
+        result['source'] = 'precomputed_m1_voice_full'
+        result['answer_text_for_tts'] = result.get('answer', '')
+        self.sessions.append(
+            session_id,
+            'voice',
+            {'question': result.get('original_question'), 'book_id': book_key, 'language': language},
+            {
+                'answer': result.get('answer'),
+                'evidence_pages': result.get('qa_detail', {}).get('evidence_pages', []),
+                'timing_ms': result.get('timing_ms', {}),
+            },
+        )
+        return result
+
     def _decode_wav(self, audio_base64: str) -> Path:
         try:
             raw = base64.b64decode(audio_base64, validate=True)

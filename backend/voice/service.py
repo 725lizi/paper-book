@@ -75,7 +75,8 @@ class VoiceService:
         tts_result = tts_tools.synthesize(answer_text, voice=self.voice, rate=self.rate)
         tts_first_ms = float(tts_result["first_audio_ms"])
         tts_full_ms = float(tts_result["synthesize_ms"])
-        mp3_bytes = tts_result.pop("audio_mp3")
+        mp3_bytes = tts_result["audio_mp3"]
+        tts_meta = {key: value for key, value in tts_result.items() if key != "audio_mp3"}
 
         total_ms = round((time.perf_counter() - pipeline_start) * 1000, 2)
         # 企业口径"话音结束→TTS 首音"：ASR + 问答 + TTS 首音
@@ -89,6 +90,7 @@ class VoiceService:
             "qa_detail": qa,
             "answer_audio_base64": base64.b64encode(mp3_bytes).decode("ascii"),
             "answer_audio_format": "mp3",
+            "tts": tts_meta,
             "recording": recording,
             "timing_ms": {
                 "asr": asr_ms,

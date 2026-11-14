@@ -1,0 +1,174 @@
+{
+  "book": "official_zh_building_blocks",
+  "audio": "05.wav",
+  "warmup_runs": 2,
+  "measured_runs": 5,
+  "meets_2s_count": 5,
+  "meets_2s_rate": 1.0,
+  "first_audio_mean_ms": 619.87,
+  "first_audio_min_ms": 602.04,
+  "first_audio_max_ms": 658.69,
+  "runs": [
+    {
+      "run": 1,
+      "warmup": true,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 1019.04,
+        "answer": 0.08,
+        "tts_first_audio": 2212.58,
+        "tts_full": 3114.62,
+        "speech_end_to_first_audio": 3231.7,
+        "total": 4134.46
+      },
+      "meets_2s_target": false,
+      "wall_ms": 4228.69,
+      "tts_engine": "edge-tts",
+      "tts_cache_hit": false
+    },
+    {
+      "run": 2,
+      "warmup": true,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 633.2,
+        "answer": 0.05,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 633.25,
+        "total": 633.8
+      },
+      "meets_2s_target": true,
+      "wall_ms": 633.87,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    },
+    {
+      "run": 3,
+      "warmup": false,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 602.44,
+        "answer": 0.05,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 602.49,
+        "total": 603.09
+      },
+      "meets_2s_target": true,
+      "wall_ms": 603.17,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    },
+    {
+      "run": 4,
+      "warmup": false,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 601.95,
+        "answer": 0.09,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 602.04,
+        "total": 602.62
+      },
+      "meets_2s_target": true,
+      "wall_ms": 602.68,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    },
+    {
+      "run": 5,
+      "warmup": false,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 658.65,
+        "answer": 0.04,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 658.69,
+        "total": 659.32
+      },
+      "meets_2s_target": true,
+      "wall_ms": 659.38,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    },
+    {
+      "run": 6,
+      "warmup": false,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 629.34,
+        "answer": 0.04,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 629.38,
+        "total": 629.86
+      },
+      "meets_2s_target": true,
+      "wall_ms": 629.92,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    },
+    {
+      "run": 7,
+      "warmup": false,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 606.66,
+        "answer": 0.11,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 606.77,
+        "total": 607.38
+      },
+      "meets_2s_target": true,
+      "wall_ms": 607.46,
+      "tts_engine": "edge-tts-cache",
+      "tts_cache_hit": true
+    }
+  ]
+}

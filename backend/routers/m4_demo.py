@@ -74,6 +74,23 @@ async def m4_ask_audio(payload: AskAudioIn) -> dict[str, Any]:
         raise
 
 
+@router.post('/m4/ask-voice-full', summary='ASR、证据问答与服务端TTS完整语音链路')
+async def m4_ask_voice_full(payload: AskAudioIn) -> dict[str, Any]:
+    try:
+        return await run_in_threadpool(
+            _service().ask_audio_full,
+            payload.session_id,
+            payload.audio_base64,
+            payload.book_id,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        if type(exc).__name__ in {'M4Unavailable', 'TTSUnavailable', 'AudioFormatError'}:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise
+
+
 @router.post('/m4/touch', summary='点击坐标到实例识别')
 async def m4_touch(payload: TouchIn) -> dict[str, Any]:
     try:
