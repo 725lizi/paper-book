@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,6 +52,20 @@ class FixtureVisionModel:
 def _book_id(value: str) -> str:
     digest = hashlib.sha1(value.encode('utf-8')).hexdigest()[:10]
     return f'book_{digest}'
+
+
+def _clean_embedded_story(text: str) -> str:
+    value = re.sub(r'\r\n?', '\n', text or '')
+    for marker in ('\u6c49\u5b57\u6e90\u6d41', '\u9605\u8bfb\u6307\u5bfc'):
+        if marker in value:
+            value = value.split(marker, 1)[0]
+    kept = []
+    blocked = ('\u4ec5\u4f9b\u7b2c\u4e8c\u5c4a', '\u8d5b\u9898\u53c2\u8d5b', '\u8bf7\u52ff\u5916\u4f20', '\u4eba\u5de5\u667a\u80fd+', '\u7eb8\u4e66\u667a\u4f34')
+    for line in value.splitlines():
+        line = line.strip()
+        if line and not any(marker in line for marker in blocked):
+            kept.append(re.sub(r'\s+', ' ', line))
+    return ' '.join(kept).strip()
 
 
 def _coerce_visible_text(value: Any) -> str:
@@ -127,7 +142,7 @@ def _assemble_book(
             low_average=low_average,
             minimum_score=minimum_score,
         )
-        if vlm_metadata.get('provider') == 'fixture':
+        if vlm_metadata.get('provider') in {'fixture', 'offline_visual_annotation'}:
             text['quality_flags'].append('vlm_fixture_used')
             text['review_status'] = 'needs_model_validation'
         bound_characters = []
@@ -208,6 +223,80 @@ def _assemble_book(
     return result
 
 
+def build_m1_from_ocr_report(
+    manifest_path: Path,
+    ocr_report_path: Path,
+    output_path: Path,
+) -> dict[str, Any]:
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    ocr_report = json.loads(ocr_report_path.read_text(encoding='utf-8'))
+    source_name = manifest['book'].get('source_file', '')
+    book_report = next(
+        (
+            item for item in ocr_report['books']
+            if not source_name or Path(item['source_pdf']).stem == source_name
+        ),
+        None,
+    )
+    if book_report is None:
+        raise ValueError(f'OCR report has no book matching source: {source_name}')
+    ocr_by_page = {int(item['page_no']): item for item in book_report['pages']}
+    sources = []
+    for item in manifest['pages']:
+        page_no = int(item['page_no'])
+        ocr_page = ocr_by_page[page_no]
+        sources.append(SourcePage(
+            page_no=page_no,
+            image_path=_resolve_manifest_image(manifest_path, item['image_path']),
+            source_kind='official_pdf',
+            width=int(ocr_page.get('width', 0)),
+            height=int(ocr_page.get('height', 0)),
+            embedded_text=ocr_page.get('embedded_text', ''),
+            hotspots=item.get('hotspots', []),
+        ))
+    ocr_results = {}
+    language = manifest['book'].get('language', 'zh')
+    for page_no, ocr_page in ocr_by_page.items():
+        row = dict(ocr_page['ocr'])
+        row['raw_ocr_text'] = row.get('text', '')
+        if language == 'zh':
+            embedded_story = _clean_embedded_story(ocr_page.get('embedded_text', ''))
+            if len(embedded_story) >= 3:
+                row['text'] = embedded_story
+                row['normalization_source'] = 'embedded_pdf'
+        ocr_results[page_no] = row
+    fixture = FixtureVisionModel(manifest)
+    visual_results = {
+        page.page_no: fixture.understand_page(
+            page.image_path,
+            page.page_no,
+            ocr_results[page.page_no]['text'],
+        )
+        for page in sources
+    }
+    book = {
+        **manifest['book'],
+        'book_id': manifest['book'].get('book_id') or _book_id(str(manifest_path)),
+        'source': book_report['source_pdf'],
+        'page_count': len(sources),
+        'sample_mode': False,
+    }
+    result = _assemble_book(
+        book,
+        sources,
+        ocr_results,
+        visual_results,
+        {'provider': 'offline_visual_annotation', 'model': 'human-reviewed-page-annotations'},
+        {'status': 'deferred_until_live_model_configured'},
+        0.72,
+        0.45,
+    )
+    result['provenance']['ocr_report'] = str(ocr_report_path.resolve())
+    write_json(output_path, result)
+    write_json(output_path.with_name(output_path.stem + '.schema.json'), json_schema())
+    return result
+
+
 def _try_reasoning(pages: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any] | None]:
     try:
         model = DeepSeekFlashModel()
@@ -226,6 +315,9 @@ def _resolve_manifest_image(manifest_path: Path, raw_path: str) -> Path:
     candidate = Path(raw_path)
     if candidate.exists():
         return candidate.resolve()
+    relative = manifest_path.parent / candidate
+    if relative.exists():
+        return relative.resolve()
     # 路径写死或换机器导致失效时，回退到 manifest 同目录按文件名找
     fallback = manifest_path.parent / candidate.name
     if fallback.exists():

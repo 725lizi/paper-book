@@ -21,34 +21,51 @@ from ..m1.model_gateway import parse_json_object
 NEGATIVE_PROMPT = '角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化'
 
 
+def _clean_text(text: str) -> str:
+    value = re.sub(r'\s+', ' ', text or '').strip()
+    if re.search(r'[\u4e00-\u9fff]', value):
+        value = re.sub(r'\s+', '', value)
+    return value
+
+
 def _sentence(text: str) -> str:
-    value = re.sub(r'\s+', '', text or '')
-    return value if not value or value.endswith(('。', '！', '？')) else value + '。'
+    value = _clean_text(text)
+    if not value or value.endswith(('.', '!', '?', '\u3002', '\uff01', '\uff1f')):
+        return value
+    return value + ('\u3002' if re.search(r'[\u4e00-\u9fff]', value) else '.')
 
 
 def _fragment(text: str) -> str:
-    return re.sub(r'\s+', '', text or '').rstrip('。；;，,')
+    return _clean_text(text).rstrip('.;;\u3002\uff1b\uff1a')
 
 
 def _character_cards(state: dict[str, Any]) -> list[dict[str, Any]]:
     cards = []
     pages = state['pages']
+    language = state['book'].get('language', 'zh')
     for character in state['story']['characters']:
         refs = []
         for page_no in character.get('pages', []):
             page = next((p for p in pages if p['page_no'] == page_no), None)
             if page:
                 refs.append(page['image_path'])
+        if language == 'en':
+            visual_prompt = (
+                f"{character['canonical_name']}, keep the same face, outfit, body shape, accessories and main colours "
+                'as the original picture book; rounded child-book illustration style'
+            )
+        else:
+            visual_prompt = (
+                f"{character['canonical_name']}，保持绘本原有外貌、服装、体型、"
+                '配饰与主色一致，儿童绘本圆润轮廓'
+            )
         cards.append({
             'character_id': character['character_id'],
             'name': character['canonical_name'],
             'aliases': character.get('aliases', []),
             'appearance': character.get('appearance') or character['canonical_name'],
             'reference_images': refs,
-            'visual_prompt': (
-                f"{character['canonical_name']}，保持绘本原有外貌、服装、体型、"
-                '配饰与主色一致，儿童绘本圆润轮廓'
-            ),
+            'visual_prompt': visual_prompt,
         })
     return cards
 
@@ -56,24 +73,53 @@ def _character_cards(state: dict[str, Any]) -> list[dict[str, Any]]:
 def _fallback_story(state: dict[str, Any]) -> dict[str, Any]:
     cards = _character_cards(state)
     card_map = {card['character_id']: card for card in cards}
-    style = state['book'].get('style', '温暖儿童绘本风格')
+    language = state['book'].get('language', 'zh')
+    style = state['book'].get('style', 'warm children picture-book style')
     shots = []
     events = []
     cursor = 0.0
     previous_end = None
+    shot_duration = min(9.0, 160.0 / max(1, len(state['pages'])))
     for index, page in enumerate(state['pages'], start=1):
         scene = page.get('scene') or {}
-        scene_name = _fragment(scene.get('name') or scene.get('summary') or '绘本场景')
+        scene_name = _fragment(scene.get('name') or scene.get('summary') or ('picture-book scene' if language == 'en' else '绘本场景'))
         characters = page.get('characters', [])
-        names = '、'.join(character['name'] for character in characters)
+        names = (', ' if language == 'en' else '、').join(character['name'] for character in characters)
         action = _fragment(page['visual_content'].get('action') or page['visual_content'].get('summary', ''))
-        start_state = previous_end or f'{scene_name}；人物：{names or "无明确人物"}'
-        end_state = f'{scene_name}；{action}完成后的状态；人物：{names or "无明确人物"}'
-        visual_prompt = (
-            f'{_fragment(style)}。场景：{scene_name}。动作：{action}。人物：{names or "无明确人物"}。'
-            '角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。'
-        )
-        duration = 9.0
+        if language == 'en':
+            no_character = 'no clearly identified character'
+            start_state = previous_end or f'Scene: {scene_name}; characters: {names or no_character}'
+            end_state = f'Scene: {scene_name}; after action: {action}; characters: {names or no_character}'
+            visual_prompt = (
+                f'{_fragment(style)}. Scene: {scene_name}. Action: {action}. Characters: {names or no_character}. '
+                'Strictly preserve the character-card appearance and the current page reference image. '
+                'Warm composition, child-friendly, suitable for ages 4 to 8.'
+            )
+            negative_prompt = 'character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content'
+            transition = 'match cut from the final frame to the next shot' if index < len(state['pages']) else 'fade out'
+            style_guide = {
+                'global_style': style,
+                'palette': 'preserve the original palette with warm, soft, low-contrast lighting',
+                'camera': 'child-height camera, one main action per shot',
+            }
+            fallback_title = 'Untitled picture book'
+        else:
+            no_character = '无明确人物'
+            start_state = previous_end or f'{scene_name}；人物：{names or no_character}'
+            end_state = f'{scene_name}；{action}完成后的状态；人物：{names or no_character}'
+            visual_prompt = (
+                f'{_fragment(style)}。场景：{scene_name}。动作：{action}。人物：{names or no_character}。'
+                '角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。'
+            )
+            negative_prompt = NEGATIVE_PROMPT
+            transition = '尾帧与下一镜起始状态衔接' if index < len(state['pages']) else '淡出'
+            style_guide = {
+                'global_style': style,
+                'palette': '沿用原绘本主色，低对比、温暖、柔和',
+                'camera': '以儿童平视视角为主，一镜一个主要动作',
+            }
+            fallback_title = '未命名绘本'
+        duration = shot_duration
         shots.append({
             'shot_id': f'S{index:03d}',
             'page_no': page['page_no'],
@@ -97,10 +143,12 @@ def _fallback_story(state: dict[str, Any]) -> dict[str, Any]:
             ],
             'reference_images': [page['image_path']],
             'visual_prompt': visual_prompt,
-            'negative_prompt': NEGATIVE_PROMPT,
-            'narration': _sentence(page['text']['normalized']),
+            'negative_prompt': negative_prompt,
+            'narration': _sentence(
+                page['text']['normalized'] or page['visual_content'].get('summary', '')
+            ),
             'dialogue': [],
-            'transition': '尾帧与下一镜起始状态衔接' if index < len(state['pages']) else '淡出',
+            'transition': transition,
         })
         events.append({
             'order': index,
@@ -111,15 +159,11 @@ def _fallback_story(state: dict[str, Any]) -> dict[str, Any]:
         cursor += duration
         previous_end = end_state
     return {
-        'title': state['book'].get('title') or '未命名绘本',
-        'story_text': ''.join(_sentence(shot['narration']) for shot in shots),
+        'title': state['book'].get('title') or fallback_title,
+        'story_text': ' '.join(_sentence(shot['narration']) for shot in shots) if language == 'en' else ''.join(_sentence(shot['narration']) for shot in shots),
         'events': events,
         'shots': shots,
-        'style_guide': {
-            'global_style': style,
-            'palette': '沿用原绘本主色，低对比、温暖、柔和',
-            'camera': '以儿童平视视角为主，一镜一个主要动作',
-        },
+        'style_guide': style_guide,
     }
 
 

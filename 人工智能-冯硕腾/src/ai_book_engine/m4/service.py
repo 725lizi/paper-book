@@ -116,6 +116,39 @@ class M4DemoService:
                     'Where did the two friends shelter?',
                 ],
             }
+        official_questions = {
+            'official_zh': [
+                '\u82b1\u82b1\u548c\u5c0f\u6ee1\u4e3a\u4ec0\u4e48\u5435\u67b6\uff1f',
+                '\u57ce\u5821\u4e3a\u4ec0\u4e48\u4f1a\u5012\uff1f',
+                '\u82b1\u82b1\u751f\u65e5\u65f6\u4e3a\u4ec0\u4e48\u96be\u8fc7\uff1f',
+                '\u8c01\u628a\u751f\u65e5\u5361\u7247\u9001\u7ed9\u82b1\u82b1\uff1f',
+                '\u4e24\u4e2a\u4eba\u6700\u540e\u548c\u597d\u4e86\u5417\uff1f',
+            ],
+            'official_en': [
+                'Why is Kuan afraid of films?',
+                'Who goes to the cinema?',
+                'What snack does the narrator like?',
+                'What happens in the film?',
+                'Why does Dad not talk about the film at dinner?',
+            ],
+        }
+        for book_key, language in [('official_zh', 'zh'), ('official_en', 'en')]:
+            official_dir = self.artifacts / 'official' / language
+            m1_path = official_dir / 'm1_book_state.json'
+            story_path = official_dir / 'm2' / 'story_package.json'
+            manifest_path = official_dir / 'visual_manifest.json'
+            if not all(path.exists() for path in [m1_path, story_path, manifest_path]):
+                continue
+            m1 = json.loads(m1_path.read_text(encoding='utf-8'))
+            state = _to_legacy_state(m1)
+            _sync_video_timeline(state, story_path)
+            self.books[book_key] = {
+                'state': state,
+                'index': HybridPageIndex(state),
+                'm1': m1,
+                'manifest': json.loads(manifest_path.read_text(encoding='utf-8')),
+                'questions': official_questions[book_key],
+            }
         self.story_state = zh_state
         self.m1_state = zh_m1
         self.manifest = self.books['zh']['manifest']
@@ -125,6 +158,8 @@ class M4DemoService:
         self.vosk_models = {
             'zh': self.package_root / 'models' / 'vosk-model-small-cn-0.22',
             'en': self.package_root / 'models' / 'vosk-model-small-en-us-0.15',
+            'official_zh': self.package_root / 'models' / 'vosk-model-small-cn-0.22',
+            'official_en': self.package_root / 'models' / 'vosk-model-small-en-us-0.15',
         }
 
     def info(self) -> dict[str, Any]:
@@ -138,7 +173,7 @@ class M4DemoService:
             for key, data in self.books.items()
         }
         return {
-            'mode': 'public-sample-m4',
+            'mode': 'official-books-m4' if 'official_zh' in self.books and 'official_en' in self.books else 'public-sample-m4',
             'book': self.m1_state['book'],
             'books': books,
             'questions': self.books['zh']['questions'],
@@ -155,7 +190,7 @@ class M4DemoService:
                 'answer_accuracy': 0.60,
                 'speech_to_first_audio_seconds': 2.0,
             },
-            'notice': 'M4公开样图演示：视频时间段由分镜表定位，正式视频待M3生成',
+            'notice': '官方中英文绘本已接入M1/M2/M4；视频片段由实际分镜时间轴同步，完整成片由M3生成',
         }
 
     def _select_book(self, book_id: str | None, question: str = '') -> str:
@@ -268,11 +303,11 @@ class M4DemoService:
         result['book_id'] = book_key
         result['input_modality'] = 'touch'
         result['timing_ms'] = {'total': round((time.perf_counter() - started) * 1000, 2)}
-        expected = book['manifest'].get('click_case') if page_no == 1 else None
+        click_cases = book['manifest'].get('click_cases', {})
+        expected = click_cases.get(str(page_no)) or (book['manifest'].get('click_case') if page_no == 1 else None)
         if expected:
-            cx = (expected['expected_bbox'][0] + expected['expected_bbox'][2]) / 2
-            cy = (expected['expected_bbox'][1] + expected['expected_bbox'][3]) / 2
-            if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 < 80:
+            x1, y1, x2, y2 = expected['expected_bbox']
+            if x1 - 40 <= x <= x2 + 40 and y1 - 40 <= y <= y2 + 40:
                 result['target_name'] = expected.get('target')
         self.sessions.append(
             session_id,

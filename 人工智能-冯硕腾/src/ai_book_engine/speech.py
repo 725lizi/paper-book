@@ -6,6 +6,7 @@ import json
 import shutil
 import tempfile
 import wave
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -58,9 +59,8 @@ def mp3_to_vosk_wav(mp3_path: Path, wav_path: Path, target_rate: int = 16000) ->
 def recognize_vosk(wav_path: Path, model_dir: Path) -> dict[str, Any]:
     from vosk import KaldiRecognizer, Model, SetLogLevel
 
-    model_dir = _ascii_safe_model_dir(model_dir)
     SetLogLevel(-1)
-    model = Model(str(model_dir))
+    model = _cached_vosk_model(str(model_dir.resolve()))
     with wave.open(str(wav_path), "rb") as handle:
         if handle.getnchannels() != 1 or handle.getsampwidth() != 2:
             raise ValueError("Vosk需要16-bit单声道WAV")
@@ -76,6 +76,14 @@ def recognize_vosk(wav_path: Path, model_dir: Path) -> dict[str, Any]:
         pieces.append(json.loads(recognizer.FinalResult()))
     text = "".join(piece.get("text", "") for piece in pieces)
     return {"engine": "vosk-small-cn", "text": text, "raw": pieces}
+
+
+@lru_cache(maxsize=4)
+def _cached_vosk_model(model_dir: str) -> Any:
+    from vosk import Model
+
+    safe_dir = _ascii_safe_model_dir(Path(model_dir))
+    return Model(str(safe_dir))
 
 
 def _ascii_safe_model_dir(model_dir: Path) -> Path:

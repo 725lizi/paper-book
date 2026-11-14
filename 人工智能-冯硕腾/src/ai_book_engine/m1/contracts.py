@@ -50,6 +50,7 @@ def json_schema() -> dict[str, Any]:
                     'blocks': {'type': 'array'},
                     'quality_flags': {'type': 'array', 'items': {'type': 'string'}},
                     'review_status': {'type': 'string'},
+                    'normalization_source': {'type': 'string'},
                     'vlm_text_similarity': {'type': ['number', 'null']},
                 },
             },

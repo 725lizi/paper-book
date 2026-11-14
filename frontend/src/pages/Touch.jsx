@@ -247,7 +247,7 @@ function CoordinateTouch() {
 
   useEffect(() => {
     const controller = new AbortController()
-    getM1Demo('zh', { signal: controller.signal })
+    getM1Demo('official_zh', { signal: controller.signal })
       .then(setDemo)
       .catch((reason) => {
         if (reason?.name !== 'AbortError') setError(reason?.message || '触控演示加载失败')
@@ -297,7 +297,7 @@ function CoordinateTouch() {
         <p className="eyebrow">Touch · 点哪讲哪</p>
         <h2>真实点击坐标，选择具体实例</h2>
         <p className="lead">
-          点击样图中的小蘑菇或其他目标。前端把浏览器坐标映射回原图，后端返回候选框、
+          点击官方《一起搭积木吧》封面中的角色或积木目标。前端把浏览器坐标映射回原图，后端返回候选框、
           目标得分和候选歧义信息。
         </p>
         <div className="hero-actions">

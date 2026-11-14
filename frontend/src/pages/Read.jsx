@@ -251,7 +251,7 @@ function SampleDemo() {
   const [demo, setDemo] = useState(null)
   const [story, setStory] = useState(null)
   const [error, setError] = useState('')
-  const [bookId, setBookId] = useState('zh')
+  const [bookId, setBookId] = useState('official_zh')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -277,13 +277,14 @@ function SampleDemo() {
         <p className="eyebrow">Read · 内容理解</p>
         <h2>一页纸，变成可检索的故事</h2>
         <p className="lead">
-          公开样图已经走通 OCR 提字、画面理解、角色识别、图文对应和叙事排序。
-          这不是固定的前端假数据，而是后端读取 M1 的实际结构化结果。
+          已接入官方《一起搭积木吧》和《Going to the Cinema》，跑通 OCR 提字、画面理解、角色识别、图文对应和叙事排序。
+          页面展示的是后端读取的真实 PDF 结构化结果，并保留样例书离线兜底。
         </p>
         <div className="hero-actions">
           <div className='book-switch'>
-            <button className={`chip${bookId === 'zh' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('zh')}>中文样书</button>
-            <button className={`chip${bookId === 'en' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('en')}>English sample</button>
+            <button className={`chip${bookId === 'official_zh' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('official_zh')}>《一起搭积木吧》</button>
+            <button className={`chip${bookId === 'official_en' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('official_en')}>Going to the Cinema</button>
+            <button className={`chip${bookId === 'zh' ? ' is-active' : ''}`} type='button' onClick={() => setBookId('zh')}>样例兜底</button>
           </div>
           <Link className="btn btn-primary" to="/touch">
             继续体验触控
@@ -291,7 +292,7 @@ function SampleDemo() {
           <Link className="btn btn-ghost" to="/chat">
             用语音问答
           </Link>
-          <span className="placeholder-chip">校赛演示 · 公开样图</span>
+          <span className="placeholder-chip">官方绘本 · 本地可演示</span>
         </div>
       </header>
 
@@ -311,7 +312,7 @@ function SampleDemo() {
             </article>
             <article className="card metric-card">
               <strong>{percent(demo.metrics.ocr_char_accuracy)}</strong>
-              <span>OCR 字符相似度</span>
+              <span>OCR 平均置信度</span>
             </article>
             <article className="card metric-card">
               <strong>{percent(demo.metrics.qa_evidence_hit_rate)}</strong>

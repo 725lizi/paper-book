@@ -71,6 +71,9 @@ Thumbs.db
 
 # 流水线运行产物（任务目录、上传的 PDF、生成的中间文件）
 artifacts/
+!人工智能-冯硕腾/artifacts/
+!人工智能-冯硕腾/artifacts/official/
+!人工智能-冯硕腾/artifacts/official/**
 
 # ===== IDE / 编辑器 =====
 .idea/

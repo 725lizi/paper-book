@@ -20,8 +20,8 @@ def assess_text_quality(
 ) -> dict[str, Any]:
     blocks = ocr.get('lines', [])
     scores = [float(row.get('score', 0)) for row in blocks]
-    raw = str(ocr.get('text', ''))
-    normalized = normalize_text(raw)
+    raw = str(ocr.get('raw_ocr_text') or ocr.get('text', ''))
+    normalized = normalize_text(str(ocr.get('text', '')))
     avg = sum(scores) / len(scores) if scores else 0.0
     min_score = min(scores) if scores else 0.0
     flags = []
@@ -48,6 +48,7 @@ def assess_text_quality(
         'quality_flags': flags,
         'review_status': 'needs_human_review' if flags else 'auto_pass',
         'vlm_text_similarity': round(similarity, 4) if similarity is not None else None,
+        'normalization_source': ocr.get('normalization_source', 'rapidocr'),
     }
 
 

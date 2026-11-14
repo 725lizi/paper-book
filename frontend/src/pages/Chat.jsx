@@ -4,21 +4,21 @@ import { startWavRecording } from '../utils/audio.js'
 import { getM4SessionId } from '../utils/session.js'
 
 
-function speak(text) {
+function speak(text, language = 'zh') {
   if (!window.speechSynthesis) return
   window.speechSynthesis.cancel()
   const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = 'zh-CN'
+  utterance.lang = language === 'en' ? 'en-US' : 'zh-CN'
   utterance.rate = 0.92
   const voices = window.speechSynthesis.getVoices()
-  const chinese = voices.find((voice) => voice.lang?.toLowerCase().startsWith('zh'))
-  if (chinese) utterance.voice = chinese
+  const voice = voices.find((item) => item.lang?.toLowerCase().startsWith(language === 'en' ? 'en' : 'zh'))
+  if (voice) utterance.voice = voice
   window.speechSynthesis.speak(utterance)
 }
 
 export default function Chat() {
   const [sessionId] = useState(() => getM4SessionId())
-  const [bookId, setBookId] = useState('zh')
+  const [bookId, setBookId] = useState('official_zh')
   const [demo, setDemo] = useState(null)
   const [history, setHistory] = useState([])
   const [input, setInput] = useState('')
@@ -126,7 +126,7 @@ export default function Chat() {
           <div className='section-head'>
             <div>
               <p className='eyebrow'>M4对话</p>
-              <h3>小兔的雨伞 · 样书问答</h3>
+              <h3>{demo?.books?.[bookId]?.title || '书中问答'}</h3>
             </div>
             <span className='stream-badge'>本地证据检索</span>
           </div>
@@ -152,7 +152,7 @@ export default function Chat() {
                 sendQuestion(input)
               }
             }}
-            placeholder={bookId === 'en' ? 'Ask about the story...' : '例如：小松鼠为什么送松果？'}
+            placeholder={demo?.books?.[bookId]?.language === 'en' ? 'Ask about the story...' : '例如：城堡为什么会倒？'}
             rows={4}
             maxLength={1000}
             disabled={busy}
@@ -200,7 +200,7 @@ export default function Chat() {
                   </span>
                 ))}
                 {turn.assistant?.answer && (
-                  <button className='btn btn-small btn-ghost' type='button' onClick={() => speak(turn.assistant.answer)}>
+                  <button className='btn btn-small btn-ghost' type='button' onClick={() => speak(turn.assistant.answer, demo?.books?.[turn.user?.book_id]?.language || demo?.books?.[bookId]?.language)}>
                     朗读回答
                   </button>
                 )}
