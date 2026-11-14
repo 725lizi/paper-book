@@ -170,11 +170,25 @@ def _assemble_book(
         events.extend(_event_rows(page_no, visual, bound_characters))
     for current, previous in zip(events[1:], events[:-1]):
         current['causes'].append(previous['event_id'])
+
+    # 阶段二：全局聚类 + 稳定 character_id 回填
+    finalize_result = registry.finalize()
+    remap = finalize_result['remap']
+    for page in pages:
+        for character in page['characters']:
+            character['character_id'] = remap.get(
+                character['character_id'], character['character_id'])
+        for link in page['character_image_links']:
+            link['character_id'] = remap.get(link['character_id'], link['character_id'])
+
     empty_pages = [
         p['page_no'] for p in pages if 'empty_text' in p['text']['quality_flags']
     ]
     review_pages = [
         p['page_no'] for p in pages if p['text']['review_status'] != 'auto_pass'
+    ]
+    character_review = [
+        r for r in finalize_result['records'] if r['review_status'] == 'needs_human_review'
     ]
     result = {
         'schema_version': SCHEMA_VERSION,
@@ -182,14 +196,19 @@ def _assemble_book(
         'pages': pages,
         'story': {
             'sequence': [p['narrative_order'] for p in pages],
-            'characters': registry.records,
+            'characters': finalize_result['records'],
             'events': events,
             'narrative_arc': [p['visual_content']['summary'] for p in pages],
+            'character_merge': {
+                'merge_log': finalize_result['merge_log'],
+                'review_items': finalize_result['review_items'],
+            },
         },
         'quality': {
-            'status': 'needs_review' if empty_pages or review_pages else 'pass',
+            'status': 'needs_review' if (empty_pages or review_pages or character_review) else 'pass',
             'empty_pages': empty_pages,
             'review_pages': review_pages,
+            'review_characters': [r['character_id'] for r in character_review],
             'page_count': len(pages),
         },
         'provenance': {
@@ -309,6 +328,7 @@ def build_m1_from_source(
     dpi: int = 200,
     vlm_provider: str | None = None,
     vlm_model: str | None = None,
+    roster_path: Path | None = None,
 ) -> dict[str, Any]:
     book_id = _book_id(str(input_path.resolve()))
     page_root = output_dir / book_id
@@ -317,8 +337,10 @@ def build_m1_from_source(
         page.page_no: recognize_with_rapidocr(page.image_path)
         for page in sources
     }
+    # 名册可选：给了就带名册“对号入座”，不给则保持旧 ingest 行为。
+    roster = read_json(roster_path) if roster_path else None
     try:
-        vlm = GatewayVisionModel(vlm_provider, vlm_model)
+        vlm = GatewayVisionModel(vlm_provider, vlm_model, roster=roster)
     except Exception as exc:
         raise RuntimeError(
             '真实绘本必须配置VLM。请在项目根目录.env设置VLM_PROVIDER及其密钥，'

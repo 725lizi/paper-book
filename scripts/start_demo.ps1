@@ -7,8 +7,8 @@ $py = "C:\Users\qq959\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694
 $old = Get-NetTCPConnection -LocalPort 8010 -State Listen -ErrorAction SilentlyContinue
 if ($old) { Stop-Process -Id $old.OwningProcess -Force; Start-Sleep -Seconds 2 }
 
-# 1) 启动演示后端
-$be = Start-Process -FilePath $py -ArgumentList (Join-Path $root 'scripts\demo_server.py') `
+# 1) 启动演示后端（混合方案：中文新产物、英文旧产物）
+$be = Start-Process -FilePath $py -ArgumentList (Join-Path $root 'scripts\demo_server_mixed.py') `
   -WorkingDirectory $root -WindowStyle Hidden -PassThru
 Write-Output "演示后端启动中（PID $($be.Id)），等待就绪……"
 

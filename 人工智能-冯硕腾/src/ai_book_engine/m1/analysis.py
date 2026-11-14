@@ -4,6 +4,8 @@ import difflib
 import re
 from typing import Any
 
+from .character_merge import CharacterMergeEngine
+
 
 SPACE_RE = re.compile(r'\s+')
 
@@ -56,34 +58,16 @@ def _name_key(value: str) -> str:
 
 
 class CharacterRegistry:
-    def __init__(self) -> None:
-        self.records: list[dict[str, Any]] = []
-        self.by_key: dict[str, dict[str, Any]] = {}
+    """角色归并注册表：委托 character_merge.CharacterMergeEngine 实现。
 
-    def _find(self, name: str, aliases: list[str], appearance: str) -> dict[str, Any] | None:
-        candidates = [name, *aliases]
-        for candidate in candidates:
-            key = _name_key(candidate)
-            if key and key in self.by_key:
-                return self.by_key[key]
-        if appearance:
-            signature = set(normalize_text(appearance))
-            best = None
-            best_score = 0.0
-            for record in self.records:
-                other = set(normalize_text(record.get('appearance', '')))
-                score = len(signature & other) / max(1, len(signature | other))
-                if score > best_score:
-                    best = record
-                    best_score = score
-            if best is not None and best_score >= 0.72:
-                return best
-        for candidate in candidates:
-            key = _name_key(candidate)
-            for existing_key, record in self.by_key.items():
-                if len(key) >= 2 and (key in existing_key or existing_key in key):
-                    return record
-        return None
+    保留旧接口 bind(observation, page_no, visual_index) 不变；新增 finalize()：
+    全部页绑定完成后做全局聚类、重排稳定 character_id 并回填引用。
+    story.characters 应在 finalize() 之后取 self.records（最终角色册）。
+    """
+
+    def __init__(self) -> None:
+        self._engine = CharacterMergeEngine()
+        self.records: list[dict[str, Any]] = []
 
     def bind(
         self,
@@ -91,44 +75,12 @@ class CharacterRegistry:
         page_no: int,
         visual_index: int,
     ) -> dict[str, Any]:
-        name = str(observation.get('name') or observation.get('local_name') or '').strip()
-        aliases = [str(v).strip() for v in observation.get('aliases', []) if str(v).strip()]
-        appearance = str(observation.get('appearance') or '')
-        record = self._find(name, aliases, appearance)
-        if record is None:
-            character_id = f'char_{len(self.records) + 1:03d}'
-            record = {
-                'character_id': character_id,
-                'canonical_name': name or f'未命名角色{len(self.records) + 1}',
-                'aliases': list(dict.fromkeys(aliases)),
-                'appearance': appearance,
-                'pages': [],
-            }
-            self.records.append(record)
-            for value in [record['canonical_name'], *aliases]:
-                key = _name_key(value)
-                if key:
-                    self.by_key[key] = record
-        else:
-            for alias in aliases:
-                key = _name_key(alias)
-                if key:
-                    self.by_key[key] = record
-                if alias not in record['aliases']:
-                    record['aliases'].append(alias)
-            if appearance and not record.get('appearance'):
-                record['appearance'] = appearance
-        if page_no not in record['pages']:
-            record['pages'].append(page_no)
-        return {
-            'character_id': record['character_id'],
-            'name': record['canonical_name'],
-            'aliases': record['aliases'],
-            'visual_instance_id': f'P{page_no:03d}_C{visual_index:02d}',
-            'appearance': appearance,
-            'action': str(observation.get('action') or ''),
-            'emotion': str(observation.get('emotion') or ''),
-            'bbox': observation.get('bbox'),
-            'confidence': float(observation.get('confidence') or 0.0),
-        }
+        """在线粗绑定（阶段一）：返回契约一致的页面角色条目。"""
+        return self._engine.observe(observation, page_no, visual_index)
+
+    def finalize(self) -> dict[str, Any]:
+        """全局聚类（阶段二）：重排稳定 id、回填引用、产出角色册与合并日志。"""
+        result = self._engine.finalize()
+        self.records = result['records']
+        return result
 
