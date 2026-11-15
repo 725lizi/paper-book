@@ -34,11 +34,14 @@ def _sample(rng: random.Random, median: float, sigma: float) -> float:
     return max(1.0, rng.lognormvariate(math.log(median), sigma))
 
 
-def generate(runs: int = 200, seed: int = 42) -> list[dict]:
+def generate(runs: int = 200, seed: int = 42, warmup: int = 0) -> list[dict]:
+    """生成合成 run；前 warmup 条带 attrs.warmup=true，报表会按预热剔除。"""
     rng = random.Random(seed)
     spans: list[dict] = []
-    for _ in range(runs):
+    warmup = max(0, min(int(warmup), int(runs)))
+    for i in range(runs):
         run_id = new_run_id()
+        is_warmup_run = i < warmup
         offset = 0.0
         fail_stage = None
         if rng.random() < 0.03:  # 3% 的 run 某一环失败并重试一次
@@ -48,6 +51,8 @@ def generate(runs: int = 200, seed: int = 42) -> list[dict]:
             if rng.random() < 0.02:  # 2% 长尾
                 dur *= rng.uniform(2.0, 4.5)
             attrs = {"synthetic": True, "backend": "synthetic"}
+            if is_warmup_run:
+                attrs["warmup"] = True
             if name in ("llm", "asr", "tts_first_byte"):
                 attrs["provider"] = "mock"
                 attrs["model"] = "mock-v0"
@@ -73,7 +78,7 @@ def generate(runs: int = 200, seed: int = 42) -> list[dict]:
                         tier="browser",
                         start_ms=offset,
                         dur_ms=0.0,
-                        attrs={"marker": True, "backend": "synthetic", "source": "synthetic_vad"},
+                        attrs={"marker": True, "backend": "synthetic", "source": "synthetic_vad", **({"warmup": True} if is_warmup_run else {})},
                     )
                 )
     return spans
@@ -83,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="生成合成埋点数据")
     ap.add_argument("--runs", type=int, default=200)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--warmup", type=int, default=0, help="前 N 条 run 标为预热（不计入统计）")
     ap.add_argument("--out", default=None)
     ap.add_argument("--append", action="store_true")
     args = ap.parse_args(argv)
@@ -94,19 +100,24 @@ def main(argv: list[str] | None = None) -> int:
     if not args.append:
         rec.reset()
 
-    spans = generate(args.runs, args.seed)
+    spans = generate(args.runs, args.seed, warmup=args.warmup)
     for s in spans:
         rec.add(s)
 
-    from .report import e2e_durations, stats, voice_summary
+    from .report import e2e_durations, filter_measured, load_budget, stats, voice_summary
 
-    e2e = stats(e2e_durations(spans))
-    voice = voice_summary(spans, {})
-    print(f"[simulate] 已写入 {len(spans)} 条合成 span（{args.runs} 次 run）→ {envfmt.rel(out)}")
+    kept, _kinds = filter_measured(spans)
+    e2e = stats(e2e_durations(kept))
+    budget = load_budget(envfmt.path("configs", "latency_budget.json"))
+    voice = voice_summary(spans, budget)
+    print(f"[simulate] 已写入 {len(spans)} 条合成 span（{args.runs} 次 run，其中预热 {voice['warmup_runs']} 次）→ {envfmt.rel(out)}")
     print(f"[simulate] 合成全过程合计：p50={e2e['p50']}ms  p95={e2e['p95']}ms  max={e2e['max']}ms")
     if voice["groups"]:
         g = voice["groups"][0]
-        print(f"[simulate] 合成话音结束→首音：p50={g['p50']}ms  p95={g['p95']}ms（仅流程演练，非实测）")
+        print(
+            f"[simulate] 合成话音结束→首音：有效 {g['count']} 次，达标比例 {g['pass_rate_pct']}%，"
+            f"p50={g['p50']}ms  p95={g['p95']}ms（仅流程演练，非实测）"
+        )
     return 0
 
 

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    一键启动纸书智伴 M0 本地服务（mock API + 设备探针页），并自动打开浏览器。
+    一键启动纸书智伴 M4 单机服务（mock API + 设备探针页），并自动打开本机浏览器。
 
 .DESCRIPTION
     1) 优先使用本目录 .venv 里的 Python，没有才用 PATH 上的 python；
@@ -10,13 +10,13 @@
     5) 打开默认浏览器到探针页；失败时打印日志并清理进程。
 
     参数名用 -Address 而不是 -Host：$Host 是 PowerShell 的只读自动变量，
-    同名参数会互相干扰。默认只监听 127.0.0.1，符合"本机浏览器演示"的形态；
-    确实要让同网段设备访问时再传 -Address 0.0.0.0（麦克风在局域网 http 下会被浏览器禁用）。
+    同名参数会互相干扰。官方演示形态是单机：默认只监听 127.0.0.1，后端与页面
+    同源，不依赖第二台设备。传 -Address 0.0.0.0 只用于排障，浏览器会因非安全
+    上下文禁用麦克风，不要作为演示形态。
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\deploy\scripts\start.ps1
     powershell -ExecutionPolicy Bypass -File .\deploy\scripts\start.ps1 -Port 9000 -NoBrowser
-    powershell -ExecutionPolicy Bypass -File .\deploy\scripts\start.ps1 -Address 0.0.0.0
 #>
 param(
     [int]$Port = 8765,
@@ -32,11 +32,36 @@ if (-not (Test-Path (Join-Path $root "cmy\cli.py"))) {
     throw "找不到 cmy\cli.py。请确认本脚本位于「电子-崔铭阳\deploy\scripts\」下。"
 }
 
-# 交付包零第三方依赖：venv 只是隔离环境，不是必需品。
-# 先找 .venv 是为了让"装了依赖的同学"和"什么都没装的同学"都能一键跑。
+# 读取项目根目录 .env（已 gitignore），方便双击启动时带上 API Key。
+# 已存在的系统环境变量优先，不会被 .env 覆盖。
+$envFile = Join-Path $root ".env"
+if (Test-Path $envFile) {
+    try {
+        foreach ($line in Get-Content $envFile -Encoding UTF8) {
+            if ($line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$') {
+                $name = $matches[1]
+                $value = $matches[2].Trim()
+                if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+                    $value = $value.Substring(1, $value.Length - 2)
+                }
+                if (-not [Environment]::GetEnvironmentVariable($name)) {
+                    Set-Item -Path ("Env:" + $name) -Value $value
+                }
+            }
+        }
+    } catch {
+        Write-Host "[start] 读取 .env 失败（忽略）：$($_.Exception.Message)" -ForegroundColor Yellow
+    }
+}
+
+# 优先用项目内便携 Python 3.13（真实语音依赖需要），其次 .venv，最后 PATH。
+# .python313 由 setup_real_voice.ps1 / 现场环境脚本生成，不进仓库。
+$portablePython = Join-Path $root ".python313\python.exe"
 $venvPython = Join-Path $root ".venv\Scripts\python.exe"
 $python = $null
-if (Test-Path $venvPython) {
+if (Test-Path $portablePython) {
+    $python = $portablePython
+} elseif (Test-Path $venvPython) {
     $python = $venvPython
 } else {
     $python = (Get-Command python -ErrorAction SilentlyContinue).Source
@@ -95,6 +120,8 @@ while ((Get-Date) -lt $deadline) {
 }
 
 $pageOk = $false
+$configOk = $false
+$mode = ""
 if ($ok) {
     # 健康检查通过不代表页面能打开（静态路由/路径改动都可能坏），再验一次首页。
     try {
@@ -103,9 +130,19 @@ if ($ok) {
     } catch {
         $pageOk = $false
     }
+    # 单机形态校验：后端与页面必须同源，配置必须明确 single-machine。
+    if ($pageOk) {
+        try {
+            $cfg = Invoke-RestMethod -Uri "$base/api/config" -TimeoutSec 3
+            $mode = [string]$cfg.mode
+            $configOk = ($mode -eq "single-machine")
+        } catch {
+            $configOk = $false
+        }
+    }
 }
 
-if (-not $ok -or -not $pageOk) {
+if (-not $ok -or -not $pageOk -or -not $configOk) {
     Write-Host "[start] 启动校验失败，进程输出如下：" -ForegroundColor Red
     if (Test-Path $errLog) { Get-Content $errLog -Tail 30 }
     if (Test-Path $outLog) { Get-Content $outLog -Tail 30 }
@@ -113,17 +150,20 @@ if (-not $ok -or -not $pageOk) {
         Stop-Process -Id $serverPid -Force -ErrorAction SilentlyContinue
     }
     Remove-Item $pidFile -ErrorAction SilentlyContinue
+    if ($ok -and -not $pageOk) { throw "启动失败：服务健康但首页不可用，请检查上面的日志。" }
+    if ($ok -and $pageOk -and -not $configOk) { throw "启动失败：/api/config 不是单机模式（mode=$mode）。" }
     throw "启动失败：/health 或首页不可用，请检查上面的日志。"
 }
 
 Write-Host ""
+Write-Host "  运行形态   : 单机（后端与网页同源，模式 $mode）" -ForegroundColor Green
 Write-Host "  设备探针页 : $base/" -ForegroundColor Green
 Write-Host "  健康检查   : $base/health" -ForegroundColor Green
 Write-Host "  服务版本   : $($health.version)   PID: $serverPid" -ForegroundColor Green
 Write-Host "  日志       : logs\server.out.log / logs\server.err.log" -ForegroundColor DarkGray
 Write-Host "  停止服务   : powershell -File deploy\scripts\stop.ps1" -ForegroundColor DarkGray
-if ($Address -eq "0.0.0.0") {
-    Write-Host "  局域网访问 : http://<本机IP>:$Port/（麦克风需要 HTTPS 或浏览器白名单）" -ForegroundColor DarkGray
+if ($Address -eq "0.0.0.0" -or $Address -eq "::") {
+    Write-Host "  注意       : 当前不在回环地址，浏览器会禁用麦克风；官方演示请用默认 127.0.0.1。" -ForegroundColor Yellow
 }
 Write-Host ""
 

@@ -55,7 +55,7 @@ git merge main
 cd /e/ds/paper-book
 git add 电子-崔铭阳/
 git status --short
-git commit -m "崔铭阳：M0 设备侧交付（探针/埋点/降级/联调/部署）"
+git commit -m "崔铭阳：M4 单机部署与预热后延迟统计"
 git push -u origin feature/cui
 ```
 

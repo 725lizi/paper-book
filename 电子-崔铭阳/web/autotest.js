@@ -66,7 +66,8 @@
   async function testVoiceChain() {
     var runId = "autotest-voice-" + Date.now();
     var t0 = now(); // 模拟"松开按钮"= 话音结束
-    addSpan("speech_end", "browser", 0, { marker: true, backend: "mock", source: "autotest" }, 0, runId);
+    // demo=true：这是自检/演示数据，报表不计入达标比例，避免污染真实统计。
+    addSpan("speech_end", "browser", 0, { marker: true, backend: "mock", source: "autotest", demo: true }, 0, runId);
 
     var asr0 = now();
     var asr = await postJson("/api/asr", { format: "wav", sample_rate: 16000, language: "zh" });
@@ -77,7 +78,7 @@
     } catch (e) {
       R.errors.push("autotest ASR 解析失败");
     }
-    addSpan("asr", "browser", asr1 - asr0, { side: "client", backend: "mock" }, asr0 - t0, runId);
+    addSpan("asr", "browser", asr1 - asr0, { side: "client", backend: "mock", demo: true }, asr0 - t0, runId);
 
     var chat0 = now();
     var chatResp = await fetch("/api/chat", {
@@ -92,6 +93,7 @@
       backend: "mock",
       provider: chat.provider || "-",
       degraded: !!chat.degraded,
+      demo: true,
     }, chat0 - t0, runId);
 
     var tts0 = now();
@@ -101,10 +103,10 @@
       body: JSON.stringify({ text: chat.text || "小兔子把大萝卜分给了森林里的朋友。" }),
     });
     var tHeader = now();
-    addSpan("tts_first_byte", "browser", tHeader - tts0, { side: "client", backend: "mock" }, tts0 - t0, runId);
+    addSpan("tts_first_byte", "browser", tHeader - tts0, { side: "client", backend: "mock", demo: true }, tts0 - t0, runId);
     var ab = await ttsResp.arrayBuffer();
     var tBody = now();
-    addSpan("tts_done", "browser", tBody - tts0, { side: "client", backend: "mock" }, tts0 - t0, runId);
+    addSpan("tts_done", "browser", tBody - tts0, { side: "client", backend: "mock", demo: true }, tts0 - t0, runId);
 
     var ctx = new (window.AudioContext || window.webkitAudioContext)();
     var audioBuf = await ctx.decodeAudioData(ab);
@@ -121,6 +123,7 @@
       backend: "mock",
       first_audio_at_ms: firstAudio - t0,
       estimated: !hasOut,
+      demo: true,
     }, tts0 - t0, runId);
     try {
       src.onended = function () { /* 让浏览器自行释放 */ };
@@ -129,7 +132,7 @@
     }
 
     var voiceMs = firstAudio - t0;
-    record("语音链路（话音结束→首音）", voiceMs, "ms", "本地 mock 后端，仅验证链路");
+    record("语音链路（话音结束→首音）", voiceMs, "ms", "本地 mock 后端自检数据，不计入达标比例");
     R.chain = {
       runId: runId,
       voiceMs: round(voiceMs),

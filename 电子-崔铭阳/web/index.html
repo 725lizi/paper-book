@@ -10,7 +10,7 @@
   <header class="top">
     <div class="brand">
       <h1>纸书智伴 · 设备探针</h1>
-      <p class="sub">M0 技术验证：语音链路 2 秒口径、麦克风采集、音频播放、触控精度、帧率、端到端点按延迟</p>
+      <p class="sub">M4 技术验证：单机部署、语音链路 2 秒口径（预热后按达标比例）、麦克风采集、音频播放、触控精度、帧率、端到端点按延迟</p>
     </div>
     <div class="actions">
       <button id="btn-export" class="btn ghost" type="button">导出 JSON</button>
@@ -24,8 +24,10 @@
   <section class="panel">
     <h2>运行环境</h2>
     <div id="env-chips" class="chips"></div>
+    <div id="single-status" class="chips"></div>
+    <div id="real-status" class="chips"></div>
     <div id="net-status" class="chips"></div>
-    <p class="hint" id="env-note">本页只在本机回环地址工作，数据不会发到外网。</p>
+    <p class="hint" id="env-note">官方演示形态是单机：后端与页面跑在同一台设备、同一个地址，数据不会发到外网。</p>
   </section>
 
   <div class="grid">
@@ -34,11 +36,13 @@
       <p class="hint">
         按住按钮说一句话，松开后自动走 <code>ASR → 问答 → 语音合成 → 播放</code>。
         页面记录「松开按钮 → 真正出声」的毫秒数，这就是官方 2 秒口径。
+        开场前几次只做预热，不计入达标比例，避免首次加载模型把数字拉偏。
         <b id="chain-target">官方目标 2000ms</b>
       </p>
       <div class="row">
         <button id="btn-chain" class="btn big" type="button">按住说话（松开发送）</button>
         <span id="chain-status" class="status">未开始</span>
+        <span id="chain-warmup" class="status warn">预热：读取配置中…</span>
       </div>
       <div id="chain-level" class="level"><i id="chain-level-bar"></i></div>
       <div class="chain-result">
@@ -54,6 +58,7 @@
       <p class="hint" id="chain-answer"></p>
       <div class="row">
         <button id="btn-chain-fault" class="btn ghost" type="button">模拟一次网络故障</button>
+        <button id="btn-chain-fallback" class="btn ghost" type="button" hidden>用 mock 重试</button>
         <span class="hint">走 <code>/api/chat?mode=http500</code>，验证降级时仍有声音、页面不白屏。</span>
       </div>
     </section>

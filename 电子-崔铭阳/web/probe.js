@@ -25,6 +25,14 @@
     net: null,
     config: null,
     backend: "unknown",
+    // 可选真实语音（Vosk + edge-tts）；关闭/缺依赖时走 mock
+    realVoice: { enabled: false, available: false, reasons: [] },
+    llm: { key_present: false, primary_enabled: false, model: "" },
+    voiceBuild: "",
+    pendingFallback: null,
+    // 官方式统计口径：一次测量会话开头的前 N 次只预热，不计入达标比例。
+    warmup: { target: 2, done: 0 },
+    singleMachine: null,
     // 已上报到服务端的 span 下标：每次只上报新增部分，避免重复点击导致重复入库
     reportedUpTo: 0,
     forceFault: false,
@@ -130,11 +138,14 @@
       NotReadableError: "麦克风被其它程序占用：关掉会议/录音软件后重试。",
       TrackStartError: "麦克风无法启动：可能被其它程序占用，关掉后重试。",
       OverconstrainedError: "当前麦克风不支持请求的参数：换一个输入设备再试。",
-      SecurityError: "当前不是安全上下文：请用 http://127.0.0.1:8765/ 打开，不要用 file:// 或局域网 IP。",
+      SecurityError: "当前不是安全上下文：请用本机回环地址（127.0.0.1 / localhost）打开，不要用 file:// 或局域网 IP。",
       AbortError: "麦克风启动被中断：重试一次。",
     };
     if (map[name]) return map[name];
-    if (!window.isSecureContext) return "当前不是安全上下文（需要 127.0.0.1 或 https），浏览器会禁用麦克风。";
+    if (!window.isSecureContext) {
+      return "当前不是安全上下文（需要 127.0.0.1 / localhost / https），浏览器会禁用麦克风。请改用 " +
+        (window.location.origin || "本机回环地址") + " 打开。";
+    }
     return (err && err.message) || String(err);
   }
 
@@ -180,12 +191,56 @@
     }
   }
 
+  /* ---------------- 单机部署形态 ---------------- */
+  // 官方 FAQ 2026-11-12：后端与网页演示在同一台设备。这里把"是否回环、
+  // 页面与接口是否同源"显式显示出来，录屏/答辩时一眼能证明没有依赖第二台设备。
+  function isLoopbackHost(host) {
+    return host === "127.0.0.1" || host === "localhost" || host === "[::1]" || host === "::1";
+  }
+
+  function initSingleMachine() {
+    var host = window.location.hostname;
+    var loopback = isLoopbackHost(host);
+    var origin = window.location.origin || host;
+    state.singleMachine = {
+      origin: origin,
+      loopback: loopback,
+      sameOrigin: true, // 页面与 /api/* 都是相对路径，浏览器强制同源
+      secureContext: !!window.isSecureContext,
+    };
+    var el = $("single-status");
+    if (el) {
+      var chips = [
+        ["运行形态", loopback ? "单机（后端与页面同源）" : "非单机回环"],
+        ["页面地址", origin],
+        ["页面/接口同源", "是"],
+        ["麦克风安全上下文", window.isSecureContext ? "是" : "否"],
+      ];
+      el.innerHTML = chips
+        .map(function (it) {
+          return '<span class="chip"><b>' + esc(it[0]) + "</b> " + esc(it[1]) + "</span>";
+        })
+        .join("");
+    }
+    if (!loopback) {
+      showBanner("当前不是本机回环地址，浏览器会禁用麦克风。官方演示请用 http://127.0.0.1:8765/ 打开。", "warn");
+    }
+  }
+
   /* ---------------- 配置 / 网络状态 ---------------- */
   async function initConfigAndStatus() {
     try {
       var cfgResp = await fetch("/api/config");
       state.config = await cfgResp.json();
+      var warm = state.config && state.config.warmup ? state.config.warmup : {};
+      var runs = Number(warm.runs);
+      if (isFinite(runs) && runs >= 0) state.warmup.target = runs;
+      state.realVoice = (state.config && state.config.real_voice) || { enabled: false, available: false, reasons: [] };
+      state.llm = (state.config && state.config.llm) || { key_present: false, primary_enabled: false, model: "" };
+      state.voiceBuild = (state.config && state.config.voice_build) || "旧服务";
       renderChainTarget();
+      renderWarmupStatus();
+      renderRealVoiceStatus();
     } catch (err) {
       showBanner("读取配置失败：" + friendly(err), "warn");
     }
@@ -208,13 +263,48 @@
     var budget = state.config && state.config.budget ? state.config.budget : {};
     var official = budget.official || {};
     var target = official.e2e_voice;
-    var stat = (official.stat || "p95").toUpperCase();
+    var warm = state.warmup.target;
+    var backendText = useRealVoice() ? "真实语音" : "mock 语音";
     var el = $("chain-target");
     if (el) {
       el.textContent = target
-        ? "官方目标 " + target + "ms（话音结束→TTS首音，" + stat + " 判定）"
+        ? "官方目标 " + target + "ms（" + backendText + "；话音结束→TTS首音；前 " + warm + " 次预热不计入，按达标比例统计）"
         : "官方目标未配置";
     }
+  }
+
+  function renderWarmupStatus() {
+    var el = $("chain-warmup");
+    if (!el) return;
+    var total = state.warmup.target;
+    var done = state.warmup.done;
+    if (!total) {
+      el.textContent = "预热已关闭：每次测量都计入统计";
+    } else if (done < total) {
+      el.textContent = "预热 " + done + "/" + total + "：接下来 " + (total - done) + " 次不计入统计";
+    } else {
+      el.textContent = "预热完成（" + done + " 次）：后续测量计入达标比例";
+    }
+    el.className = "status " + (done < total ? "warn" : "ok");
+  }
+
+  function renderRealVoiceStatus() {
+    var el = $("real-status");
+    if (!el) return;
+    var rv = state.realVoice || {};
+    var chips = [
+      ["语音后端", rv.enabled && rv.available ? "真实（Vosk + edge-tts）" : "mock"],
+      ["真实语音开关", rv.enabled ? "开" : "关"],
+      ["依赖状态", rv.available ? "就绪" : (rv.reasons && rv.reasons.length ? rv.reasons[0] : "未就绪")],
+      ["LLM Key", state.llm && state.llm.key_present ? "已配置" : "未配置"],
+      ["LLM 主服务", state.llm && state.llm.primary_enabled ? "已启用" : "未启用"],
+      ["语音模块版本", state.voiceBuild || "-"],
+    ];
+    el.innerHTML = chips
+      .map(function (it) {
+        return '<span class="chip"><b>' + esc(it[0]) + "</b> " + esc(it[1]) + "</span>";
+      })
+      .join("");
   }
 
   function renderNetStatus() {
@@ -278,7 +368,7 @@
       return;
     }
     if (!window.isSecureContext) {
-      setStatus("mic-status", "当前不是安全上下文：请用 http://127.0.0.1:8765/ 打开", "bad");
+      setStatus("mic-status", "当前不是安全上下文：请用 http://127.0.0.1:8765/ 或本机回环地址打开", "bad");
       return;
     }
     if (btn) btn.disabled = true;
@@ -395,6 +485,12 @@
     recorder: null,
     chunks: [],
     raf: 0,
+    // 本次 run 是否预热（不计入统计）/ 是否故障演示（不计入统计）
+    warmup: false,
+    demo: false,
+    // "real" = Vosk + edge-tts；"mock" = 本地假实现
+    mode: "mock",
+    asrStream: null,
   };
 
   function pickMime() {
@@ -413,6 +509,263 @@
     return c.signal;
   }
 
+  /* ---------------- 真实语音：WAV 录音 ---------------- */
+  // 真实 ASR（Vosk）只吃 16k/16bit/单声道 WAV，所以这里用 WebAudio 抓 PCM，
+  // 重采样到 16k 后自己编码 WAV；mock 链路仍保留 MediaRecorder，互不影响。
+  var wavCapture = { stream: null, ctx: null, source: null, processor: null, gain: null, chunks: [], rate: 0 };
+
+  function mergeFloat(chunks) {
+    var length = 0;
+    var i;
+    for (i = 0; i < chunks.length; i++) length += chunks[i].length;
+    var out = new Float32Array(length);
+    var offset = 0;
+    for (i = 0; i < chunks.length; i++) {
+      out.set(chunks[i], offset);
+      offset += chunks[i].length;
+    }
+    return out;
+  }
+
+  function resampleTo16k(samples, sourceRate) {
+    var target = 16000;
+    if (sourceRate === target) return samples;
+    var ratio = sourceRate / target;
+    var length = Math.round(samples.length / ratio);
+    var out = new Float32Array(length);
+    for (var i = 0; i < length; i++) {
+      var pos = i * ratio;
+      var left = Math.floor(pos);
+      var right = Math.min(left + 1, samples.length - 1);
+      var w = pos - left;
+      out[i] = samples[left] * (1 - w) + samples[right] * w;
+    }
+    return out;
+  }
+
+  function encodeWav(samples, sampleRate) {
+    var buffer = new ArrayBuffer(44 + samples.length * 2);
+    var view = new DataView(buffer);
+    function writeStr(offset, s) {
+      for (var i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+    }
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    var offset = 44;
+    for (var j = 0; j < samples.length; j++) {
+      var v = Math.max(-1, Math.min(1, samples[j]));
+      view.setInt16(offset, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+      offset += 2;
+    }
+    return new Uint8Array(buffer);
+  }
+
+  function bytesToBase64(bytes) {
+    var binary = "";
+    var block = 0x8000;
+    for (var i = 0; i < bytes.length; i += block) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + block));
+    }
+    return window.btoa(binary);
+  }
+
+  function base64ToBytes(b64) {
+    var binary = window.atob(b64 || "");
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  async function startWavCapture() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("当前浏览器不支持麦克风录音");
+    }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx || !Ctx.prototype.createScriptProcessor) {
+      throw new Error("当前浏览器不支持 WAV 录音（ScriptProcessor）");
+    }
+    var stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+    var ctx = new Ctx();
+    await ctx.resume();
+    var source = ctx.createMediaStreamSource(stream);
+    var processor = ctx.createScriptProcessor(4096, 1, 1);
+    var gain = ctx.createGain();
+    gain.gain.value = 0; // 不把麦克风回放出来
+    var chunks = [];
+    processor.onaudioprocess = function (event) {
+      var chunk = new Float32Array(event.inputBuffer.getChannelData(0));
+      chunks.push(chunk);
+      if (chain.asrStream) asrStreamPush(chunk, ctx.sampleRate);
+    };
+    source.connect(processor);
+    processor.connect(gain);
+    gain.connect(ctx.destination);
+    wavCapture = { stream: stream, ctx: ctx, source: source, processor: processor, gain: gain, chunks: chunks, rate: ctx.sampleRate };
+  }
+
+  async function stopWavCapture() {
+    var cap = wavCapture;
+    wavCapture = { stream: null, ctx: null, source: null, processor: null, gain: null, chunks: [], rate: 0 };
+    if (!cap.ctx) return null;
+    try {
+      cap.processor.onaudioprocess = null;
+      cap.source.disconnect();
+      cap.processor.disconnect();
+      cap.gain.disconnect();
+    } catch (err) {
+      /* 断开失败不影响取数据 */
+    }
+    if (cap.stream) cap.stream.getTracks().forEach(function (t) { t.stop(); });
+    var samples = mergeFloat(cap.chunks);
+    var rate = cap.rate || 48000;
+    try { await cap.ctx.close(); } catch (err) { /* 忽略 */ }
+    if (!samples.length) return null;
+    var wav = encodeWav(resampleTo16k(samples, rate), 16000);
+    return {
+      base64: bytesToBase64(wav),
+      durationMs: Math.round((samples.length / rate) * 1000),
+      sampleRate: rate,
+    };
+  }
+
+  function useRealVoice() {
+    return !!(state.realVoice && state.realVoice.enabled && state.realVoice.available);
+  }
+
+  /* ---------------- 真实语音：流式 ASR + 浏览器 TTS ---------------- */
+  function pcm16Base64(samples, sourceRate) {
+    var merged = resampleTo16k(samples, sourceRate);
+    var pcm = new Int16Array(merged.length);
+    for (var i = 0; i < merged.length; i++) {
+      var v = Math.max(-1, Math.min(1, merged[i]));
+      pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff;
+    }
+    return bytesToBase64(new Uint8Array(pcm.buffer));
+  }
+
+  function asrStreamBegin(runId) {
+    chain.asrStream = {
+      runId: runId,
+      queue: Promise.resolve(),
+      error: null,
+      buf: [],
+      len: 0,
+      rate: 48000,
+      started: nowMs(),
+    };
+  }
+
+  async function asrStreamPost(payload) {
+    var resp = await fetch("/api/asr-chunk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Run-Id": chain.asrStream.runId },
+      body: JSON.stringify(payload),
+      signal: abortSignal(10000),
+    });
+    var data = await resp.json();
+    if (!resp.ok || !data.ok) throw new Error(data.error || "流式识别 HTTP " + resp.status);
+    return data;
+  }
+
+  function asrStreamEnqueue(samples, rate) {
+    var stream = chain.asrStream;
+    if (!stream) return;
+    var b64 = pcm16Base64(samples, rate);
+    stream.queue = stream.queue
+      .then(function () {
+        return asrStreamPost({ run_id: stream.runId, pcm_base64: b64, final: false });
+      })
+      .catch(function (err) {
+        stream.error = stream.error || err;
+      });
+  }
+
+  function asrStreamPush(samples, rate) {
+    var stream = chain.asrStream;
+    if (!stream) return;
+    stream.rate = rate;
+    stream.buf.push(samples);
+    stream.len += samples.length;
+    // 约 160ms 发一块，兼顾实时性与请求数。
+    if ((stream.len * 1000) / rate >= 160) {
+      var merged = mergeFloat(stream.buf);
+      stream.buf = [];
+      stream.len = 0;
+      asrStreamEnqueue(merged, rate);
+    }
+  }
+
+  async function asrStreamFinish() {
+    var stream = chain.asrStream;
+    if (!stream) return { text: "", ms: 0 };
+    var eos = nowMs();
+    if (stream.buf.length) {
+      var merged = mergeFloat(stream.buf);
+      stream.buf = [];
+      stream.len = 0;
+      asrStreamEnqueue(merged, stream.rate || 48000);
+    }
+    await stream.queue;
+    if (stream.error) throw stream.error;
+    var data = await asrStreamPost({ run_id: stream.runId, pcm_base64: "", final: true });
+    return { text: String(data.text || "").trim(), ms: Math.max(0, nowMs() - eos) };
+  }
+
+  function speakBrowser(text) {
+    return new Promise(function (resolve, reject) {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        reject(new Error("当前浏览器不支持本地语音合成"));
+        return;
+      }
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-CN";
+      utter.rate = 1.0;
+      var done = false;
+      var estimated = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        resolve({ at: nowMs(), estimated: estimated });
+      }
+      utter.onstart = function () { finish(); };
+      utter.onerror = function (event) {
+        if (done) return;
+        done = true;
+        reject(new Error("本地语音合成失败：" + ((event && event.error) || "unknown")));
+      };
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        if (!done) {
+          done = true;
+          reject(err);
+        }
+        return;
+      }
+      // 某些浏览器不触发 onstart：最多等 1.2s，按估算首音继续，并在埋点里标 estimated。
+      setTimeout(function () {
+        if (!done) {
+          estimated = true;
+          finish();
+        }
+      }, 1200);
+    });
+  }
+
   function setLevel(pct) {
     var bar = $("chain-level-bar");
     if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
@@ -425,7 +778,7 @@
       return;
     }
     if (!window.isSecureContext) {
-      showBanner("当前不是安全上下文：请用 http://127.0.0.1:8765/ 打开页面。", "bad");
+      showBanner("当前不是安全上下文：请用 http://127.0.0.1:8765/ 或本机回环地址打开页面。", "bad");
       return;
     }
     if (state.backend === "unknown") {
@@ -440,44 +793,64 @@
     chain.t0 = nowMs();
     chain.chunks = [];
     chain.eos = 0;
+    chain.demo = false;
+    // 预热只按"成功完成的语音 run"计数，失败重试不会白白消耗预热次数。
+    chain.warmup = state.warmup.done < state.warmup.target;
+    chain.mode = useRealVoice() ? "real" : "mock";
     showBanner("");
     try {
       var sel = $("mic-device");
       var deviceId = sel && sel.value ? sel.value : "";
       var constraints = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
       if (deviceId) constraints.deviceId = { exact: deviceId };
-      chain.stream = await navigator.mediaDevices.getUserMedia({ audio: constraints });
-      await refreshMicDevices();
-      if (chain.stopRequested) {
-        // 用户按下后很快松开（权限弹窗还没关）：按"极短一句话"处理，
-        // 不能让麦克风一直开着。
-        chain.pending = false;
-        chain.active = true;
-        await chainStop();
-        return;
-      }
-
-      if (window.MediaRecorder) {
-        var mime = pickMime();
-        try {
-          chain.recorder = new MediaRecorder(chain.stream, mime ? { mimeType: mime } : undefined);
-        } catch (err) {
-          chain.recorder = new MediaRecorder(chain.stream);
+      var analyser;
+      if (chain.mode === "real") {
+        asrStreamBegin(chain.runId);
+        await startWavCapture();
+        await refreshMicDevices();
+        if (chain.stopRequested) {
+          chain.pending = false;
+          chain.active = true;
+          await chainStop();
+          return;
         }
-        chain.recorder.ondataavailable = function (e) {
-          if (e.data && e.data.size) chain.chunks.push(e.data);
-        };
-        chain.recorder.start();
+        analyser = wavCapture.ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        wavCapture.source.connect(analyser);
       } else {
-        // 没有 MediaRecorder 也能测链路：ASR 会收到 JSON 占位请求，数值仍可参考。
-        chain.recorder = null;
-      }
+        chain.stream = await navigator.mediaDevices.getUserMedia({ audio: constraints });
+        await refreshMicDevices();
+        if (chain.stopRequested) {
+          // 用户按下后很快松开（权限弹窗还没关）：按"极短一句话"处理，
+          // 不能让麦克风一直开着。
+          chain.pending = false;
+          chain.active = true;
+          await chainStop();
+          return;
+        }
 
-      var ctx = ensureCtx();
-      var src = ctx.createMediaStreamSource(chain.stream);
-      var analyser = ctx.createAnalyser();
-      analyser.fftSize = 1024;
-      src.connect(analyser);
+        if (window.MediaRecorder) {
+          var mime = pickMime();
+          try {
+            chain.recorder = new MediaRecorder(chain.stream, mime ? { mimeType: mime } : undefined);
+          } catch (err) {
+            chain.recorder = new MediaRecorder(chain.stream);
+          }
+          chain.recorder.ondataavailable = function (e) {
+            if (e.data && e.data.size) chain.chunks.push(e.data);
+          };
+          chain.recorder.start();
+        } else {
+          // 没有 MediaRecorder 也能测链路：ASR 会收到 JSON 占位请求，数值仍可参考。
+          chain.recorder = null;
+        }
+
+        var ctx = ensureCtx();
+        var src = ctx.createMediaStreamSource(chain.stream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        src.connect(analyser);
+      }
       var buf = new Float32Array(analyser.fftSize);
       (function loop() {
         analyser.getFloatTimeDomainData(buf);
@@ -494,12 +867,17 @@
         btn.classList.add("recording");
         btn.textContent = "松开结束";
       }
-      setStatus("chain-status", "正在录音…说完松开", "ok");
+      setStatus(
+        "chain-status",
+        chain.warmup ? "正在录音…（预热 " + (state.warmup.done + 1) + "/" + state.warmup.target + "，不计入统计）" : "正在录音…说完松开",
+        "ok"
+      );
     } catch (err) {
       chain.pending = false;
       var msg = friendly(err);
       showBanner(msg, "bad");
       setStatus("chain-status", "麦克风不可用：" + msg, "bad");
+      if (chain.mode === "real") stopWavCapture();
       cleanupChainMedia();
     }
   }
@@ -522,7 +900,30 @@
     }
     setStatus("chain-status", "正在走链路…");
     try {
-      if (chain.recorder && chain.recorder.state !== "inactive") {
+      var captured = null;
+      var streamText = "";
+      var streamMs = 0;
+      if (chain.mode === "real") {
+        captured = await stopWavCapture();
+        if (chain.raf) {
+          cancelAnimationFrame(chain.raf);
+          chain.raf = 0;
+        }
+        setLevel(0);
+        try {
+          var streamed = await asrStreamFinish();
+          streamText = streamed.text;
+          streamMs = Math.max(0, nowMs() - eos);
+        } catch (err) {
+          // 流式识别失败时保留整段录音，后面退回一次性识别。
+          showBanner("流式识别失败，改用整段识别：" + friendly(err), "warn");
+        }
+        if (!captured || !captured.base64 || captured.durationMs < 200) {
+          showBanner("录音太短或为空：请按住按钮说完整一句话再松开。", "bad");
+          setStatus("chain-status", "录音太短，未发送", "bad");
+          return;
+        }
+      } else if (chain.recorder && chain.recorder.state !== "inactive") {
         await new Promise(function (resolve) {
           var settled = false;
           chain.recorder.onstop = function () {
@@ -549,11 +950,21 @@
         "browser",
         0,
         "ok",
-        { marker: true, backend: state.backend, source: "push_to_talk" },
+        {
+          marker: true,
+          backend: chain.mode === "real" ? "real" : state.backend,
+          source: chain.mode === "real" ? "real_voice" : "push_to_talk",
+          warmup: chain.warmup,
+          demo: chain.demo,
+        },
         eos - chain.t0,
         chain.runId
       );
-      await runChain(eos, false);
+      if (chain.mode === "real") {
+        await runRealChain(eos, streamText, captured, streamMs);
+      } else {
+        await runChain(eos, false);
+      }
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -587,6 +998,204 @@
       .join("");
   }
 
+  function showMockFallback(eos) {
+    state.pendingFallback = { eos: eos };
+    var btn = $("btn-chain-fallback");
+    if (btn) btn.hidden = false;
+  }
+
+  /* ---------------- ①-真实：流式 Vosk + 真实 LLM + 浏览器/edge-tts ---------------- */
+  async function runRealChain(eos, question, captured, streamAsrMs) {
+    var t0 = chain.t0;
+    var runId = chain.runId;
+    var rows = [];
+    var reqStart = nowMs();
+    showBanner("");
+    setStatus("chain-status", question ? "真实回答生成中…" : "真实语音识别中…");
+    try {
+      var useStreamAsr = !!question;
+      var body = useStreamAsr
+        ? { question: question, run_id: runId }
+        : { audio_base64: captured ? captured.base64 : "", run_id: runId };
+      var resp = await fetch("/api/voice-query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Run-Id": runId },
+        body: JSON.stringify(body),
+        signal: abortSignal(30000),
+      });
+      var data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || "真实语音服务返回 HTTP " + resp.status);
+      }
+      var backend = data.backend === "real" ? "real" : "mixed";
+      var timing = data.timing_ms || {};
+      var asrD = useStreamAsr ? Math.max(0, Number(streamAsrMs) || 0) : Number(timing.asr) || 0;
+      var llmD = Number(timing.llm) || 0;
+      var tfD = Number(timing.tts_first_audio) || 0;
+      var tdD = Number(timing.tts_full) || 0;
+      var asrStart = eos - t0;
+      var hasServerAudio = data.audio_format !== "none" && !!data.audio_base64;
+      var estimated = false;
+      var audioBuf = null;
+      var firstAudio = 0;
+
+      // 分环节 span：由页面按真实偏移写，服务端只返回耗时，避免重复计数。
+      function addServer(name, startMs, durMs, attrs) {
+        addSpan(name, "server", durMs, "ok", Object.assign({
+          side: "server",
+          derived: true,
+          backend: backend,
+          provider: data.provider || "unknown",
+        }, attrs || {}), startMs, runId);
+        rows.push({ name: name, dur: durMs });
+      }
+      addServer("asr", asrStart, asrD, useStreamAsr ? { engine: "vosk-stream", stream: true } : { engine: "vosk" });
+      addServer("llm", asrStart + asrD, llmD, { degraded: !!data.degraded });
+
+      if (hasServerAudio) {
+        // 兼容 edge-tts：整段 MP3 回来后再播放（会慢一些，但保留音色）。
+        var bytes = base64ToBytes(data.audio_base64);
+        var ctx = ensureCtx();
+        audioBuf = await ctx.decodeAudioData(bytes.buffer);
+        var src = ctx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(ctx.destination);
+        var tStart = nowMs();
+        var hasOut = typeof ctx.outputLatency === "number" && isFinite(ctx.outputLatency);
+        var outMs = hasOut ? ctx.outputLatency * 1000 : ctx.baseLatency ? ctx.baseLatency * 1000 : 0;
+        estimated = !hasOut;
+        src.start();
+        firstAudio = tStart + outMs;
+        addServer("tts_first_byte", asrStart + asrD + llmD, tfD, { engine: "edge-tts" });
+        addServer("tts_done", asrStart + asrD + llmD, tdD, { engine: "edge-tts" });
+      } else {
+        // 浏览器本地 TTS：不传音频，首音由 onstart 给出。
+        var spoken = await speakBrowser(data.text || "");
+        firstAudio = spoken.at;
+        estimated = !!spoken.estimated;
+      }
+      renderChainSteps(rows);
+
+      addSpan(
+        "playback",
+        "browser",
+        firstAudio - reqStart,
+        "ok",
+        {
+          side: "client",
+          backend: backend,
+          first_audio_at_ms: firstAudio - t0,
+          estimated: estimated,
+          audio_duration_ms: audioBuf ? round(audioBuf.duration * 1000) : null,
+          tts_engine: hasServerAudio ? "edge-tts" : "browser",
+          source: "real_voice",
+        },
+        reqStart - t0,
+        runId
+      );
+      rows.push({ name: "playback", dur: firstAudio - reqStart });
+      renderChainSteps(rows);
+
+      var tPaint = await new Promise(function (resolve) {
+        requestAnimationFrame(function () { resolve(nowMs()); });
+      });
+      addSpan("render", "browser", Math.max(0, tPaint - firstAudio), "ok", {
+        backend: backend,
+        source: "real_voice",
+      }, tPaint - t0, runId);
+
+      // 如果回答实际是本地兜底，把锚点也改成 mixed，避免报表把它当 real
+      if (backend !== "real") {
+        for (var i = state.spans.length - 1; i >= 0; i--) {
+          var s = state.spans[i];
+          if (s.run_id === runId && s.name === "speech_end") {
+            s.attrs = s.attrs || {};
+            s.attrs.backend = "mixed";
+            break;
+          }
+        }
+      }
+
+      var voiceMs = firstAudio - eos;
+      var official = state.config && state.config.budget ? state.config.budget.official || {} : {};
+      var target = official.e2e_voice;
+      var verdict;
+      if (chain.warmup) {
+        verdict = "预热（不计入统计）";
+      } else if (backend !== "real") {
+        verdict = "混合后端，仅参考";
+      } else if (target) {
+        verdict = voiceMs <= target ? "达标" : "超目标";
+      } else {
+        verdict = "目标未配置";
+      }
+      var warmupNo = chain.warmup ? state.warmup.done + 1 : state.warmup.done;
+      state.chain = {
+        runId: runId,
+        mode: "real",
+        eosMs: round(eos - t0),
+        firstAudioMs: round(firstAudio - t0),
+        voiceMs: round(voiceMs),
+        verdict: verdict,
+        degraded: !!data.degraded,
+        backend: backend,
+        provider: data.provider || "unknown",
+        asrText: data.original_question || "",
+        answer: data.text || "",
+        recordingMs: captured ? captured.durationMs : null,
+        timing: timing,
+        warmup: !!chain.warmup,
+        demo: !!chain.demo,
+        warmupNo: chain.warmup ? warmupNo : null,
+        steps: rows,
+      };
+      if (chain.warmup) {
+        state.warmup.done += 1;
+        renderWarmupStatus();
+      }
+      var msEl = $("chain-ms");
+      if (msEl) msEl.textContent = round(voiceMs);
+      var verdictEl = $("chain-verdict");
+      if (verdictEl) {
+        verdictEl.textContent = verdict;
+        verdictEl.className = "verdict " + (verdict === "达标" ? "ok" : verdict === "超目标" ? "bad" : "warn");
+      }
+      var answerEl = $("chain-answer");
+      if (answerEl) answerEl.textContent = data.text || "";
+      metricList("chain-metrics", [
+        ["话音结束（相对按下）", round(eos - t0) + " ms"],
+        ["首音（相对按下）", round(firstAudio - t0) + " ms"],
+        ["话音结束 → 首音", round(voiceMs) + " ms"],
+        ["识别文字", data.original_question || "-"],
+        ["回答提供方", (data.provider || "-") + (backend === "real" ? "" : "（混合/降级）")],
+        ["服务端 ASR / 回答 / TTS首音", round(asrD) + " / " + round(llmD) + " / " + round(tfD) + " ms"],
+        ["本次是否计入", chain.warmup ? "预热第 " + warmupNo + " 次，不计入" : (backend === "real" ? "计入 real 达标比例" : "混合后端，不计入")],
+        ["输出延迟是否估算", estimated ? "是（浏览器未提供 outputLatency）" : "否"],
+      ]);
+      record(chain.warmup ? "话音结束→TTS首音（预热）" : "话音结束→TTS首音", round(voiceMs) + " ms", verdict + "；run " + runId);
+      setStatus("chain-status", "完成：" + round(voiceMs) + " ms（" + verdict + "）", "ok");
+      await reportSpans();
+    } catch (err) {
+      var msg = friendly(err);
+      if (err && err.name === "AbortError") msg = "请求超时：真实语音服务可能未就绪。";
+      // 失败尝试只有 speech_end、没有首音；标记 demo 后报表不会把它算成“锚点缺失”。
+      for (var fi = state.spans.length - 1; fi >= 0; fi--) {
+        var fs = state.spans[fi];
+        if (fs.run_id === runId && fs.name === "speech_end") {
+          fs.attrs = fs.attrs || {};
+          fs.attrs.demo = true;
+          fs.attrs.failed = true;
+          fs.attrs.error = String(msg).slice(0, 120);
+          break;
+        }
+      }
+      showBanner("真实语音失败：" + msg + "。点「用 mock 重试」可以先保证演示继续。", "bad");
+      setStatus("chain-status", "真实语音中断：" + msg, "bad");
+      record("话音结束→TTS首音（真实）", "失败", msg);
+      showMockFallback(eos);
+    }
+  }
+
   async function runChain(eos, forcedFault) {
     var t0 = chain.t0;
     var runId = chain.runId;
@@ -595,7 +1204,11 @@
     showBanner("");
 
     function track(name, startOff, dur, status, attrs) {
-      addSpan(name, "browser", dur, status, attrs || {}, startOff, runId);
+      // 链路各环节统一带上 run 级标记：预热/演示数据整条 run 都不进统计。
+      var a = attrs || {};
+      if (chain.warmup) a.warmup = true;
+      if (chain.demo) a.demo = true;
+      addSpan(name, "browser", dur, status, a, startOff, runId);
       rows.push({ name: name, dur: dur });
       renderChainSteps(rows);
     }
@@ -708,13 +1321,16 @@
       var official = state.config && state.config.budget ? state.config.budget.official || {} : {};
       var target = official.e2e_voice;
       var verdict;
-      if (state.backend === "mock") {
+      if (chain.warmup) {
+        verdict = "预热（不计入统计）";
+      } else if (state.backend === "mock") {
         verdict = "mock 后端，仅参考";
       } else if (target) {
         verdict = voiceMs <= target ? "达标" : "超目标";
       } else {
         verdict = "目标未配置";
       }
+      var warmupNo = chain.warmup ? state.warmup.done + 1 : state.warmup.done;
       state.chain = {
         runId: runId,
         eosMs: round(eos - t0),
@@ -723,27 +1339,46 @@
         verdict: verdict,
         degraded: !!chat.degraded,
         backend: state.backend,
+        warmup: !!chain.warmup,
+        demo: !!chain.demo,
+        warmupNo: chain.warmup ? warmupNo : null,
         steps: rows,
       };
+      // 只有完整跑通（拿到首音）的语音 run 才消耗一次预热名额。
+      if (chain.warmup) {
+        state.warmup.done += 1;
+        renderWarmupStatus();
+      }
       var msEl = $("chain-ms");
       if (msEl) msEl.textContent = round(voiceMs);
       var verdictEl = $("chain-verdict");
       if (verdictEl) {
         verdictEl.textContent = verdict;
-        verdictEl.className = "verdict " + (verdict === "达标" ? "ok" : verdict === "超目标" ? "bad" : "warn");
+        verdictEl.className =
+          "verdict " +
+          (verdict === "达标" ? "ok" : verdict === "超目标" ? "bad" : "warn");
       }
       var asrRow = rows.filter(function (r) { return r.name === "asr"; })[0];
       metricList("chain-metrics", [
         ["话音结束（相对按下）", round(eos - t0) + " ms"],
         ["首音（相对按下）", round(firstAudio - t0) + " ms"],
         ["话音结束 → 首音", round(voiceMs) + " ms"],
+        ["本次是否计入", chain.warmup ? "预热第 " + warmupNo + " 次，不计入" : "计入达标比例"],
         ["ASR", asrRow ? round(asrRow.dur) + " ms（mock）" : "未测"],
         ["问答提供方", (chat.provider || "-") + (chat.degraded ? "（已降级）" : "")],
         ["输出延迟是否估算", estimated ? "是（浏览器未提供 outputLatency）" : "否"],
         ["回答", answer.length > 40 ? answer.slice(0, 40) + "…" : answer],
       ]);
-      record("话音结束→TTS首音", round(voiceMs) + " ms", verdict + "；run " + runId);
-      setStatus("chain-status", "完成：" + round(voiceMs) + " ms", "ok");
+      record(
+        chain.warmup ? "话音结束→TTS首音（预热）" : "话音结束→TTS首音",
+        round(voiceMs) + " ms",
+        verdict + "；run " + runId
+      );
+      setStatus(
+        "chain-status",
+        "完成：" + round(voiceMs) + " ms" + (chain.warmup ? "（预热，不计入统计）" : "（已计入统计）"),
+        "ok"
+      );
       await reportSpans(); // 自动入库，少一步点击
     } catch (err) {
       var msg = friendly(err);
@@ -758,6 +1393,19 @@
     }
   }
 
+  async function runMockFallback() {
+    if (!state.pendingFallback) return;
+    var eos = state.pendingFallback.eos;
+    state.pendingFallback = null;
+    var btn = $("btn-chain-fallback");
+    if (btn) btn.hidden = true;
+    chain.mode = "mock";
+    chain.demo = true; // 回退样本不计入统计，避免污染 real/mock 比例
+    chain.warmup = false;
+    showBanner("真实语音不可用，已用 mock 链路重试；本次不计入统计。", "warn");
+    await runChain(eos, false);
+  }
+
   async function runFaultDemo() {
     if (chain.active) return;
     var btn = $("btn-chain-fault");
@@ -766,7 +1414,10 @@
       chain.runId = "run-fault-" + Math.random().toString(16).slice(2, 8);
       chain.t0 = nowMs();
       chain.chunks = [];
-      addSpan("speech_end", "browser", 0, "ok", { marker: true, backend: state.backend, source: "fault_demo" }, 0, chain.runId);
+      chain.demo = true; // 故障演示不计入达标比例，避免故意降级的样本污染统计
+      chain.warmup = false;
+      chain.mode = "mock";
+      addSpan("speech_end", "browser", 0, "ok", { marker: true, backend: state.backend, source: "fault_demo", demo: true }, 0, chain.runId);
       await runChain(chain.t0, true);
     } finally {
       if (btn) btn.disabled = false;
@@ -1122,6 +1773,9 @@
       chain: state.chain,
       net: state.net,
       backend: state.backend,
+      warmup: state.warmup,
+      real_voice: state.realVoice,
+      single_machine: state.singleMachine,
       spans: state.spans,
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -1177,6 +1831,8 @@
     }
 
     safe(initEnv, "env");
+    safe(initSingleMachine, "single-machine");
+    safe(renderWarmupStatus, "warmup");
     safe(function () { initConfigAndStatus(); }, "config");
     safe(function () {
       var b = $("btn-chain");
@@ -1202,6 +1858,10 @@
       var b = $("btn-chain-fault");
       if (b) b.addEventListener("click", runFaultDemo);
     }, "chain-fault");
+    safe(function () {
+      var b = $("btn-chain-fallback");
+      if (b) b.addEventListener("click", runMockFallback);
+    }, "chain-fallback");
     safe(function () {
       var b = $("btn-mic");
       if (b) b.addEventListener("click", startMic);

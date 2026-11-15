@@ -1,6 +1,6 @@
 # 网络主备 / 超时重试 / 熔断降级 演练报告
 
-- 生成时间：2026-11-11T20:44:19.727+08:00
+- 生成时间：2026-11-14T18:51:58.815+08:00
 - 运行环境：Windows 11 / Python 3.14.6
 - 演练方式：本机回环 HTTP 故障注入（真实 socket 超时、连接拒绝、429/401/500、慢响应、抖动）
 - 结论：**故障场景 9/9 通过**；熔断恢复演练 **通过**
@@ -13,14 +13,14 @@
 | 编号 | 场景 | 注入故障（主/备） | 期望 | 实际 | 耗时(ms) | 结果 |
 |---|---|---|---|---|---|---|
 | D1 | 主服务超时 | timeout / ok | degraded=False，走 backup | degraded=False，走 backup | 1772 | PASS |
-| D2 | 主服务 429 限流 | http429 / ok | degraded=False，走 backup | degraded=False，走 backup | 234 | PASS |
-| D3 | 主服务 401 错 Key | http401 / ok | degraded=False，走 backup | degraded=False，走 backup | 3 | PASS |
-| D4 | 完全断网（主备均不可达） | refuse / refuse | degraded=True，兜底 static | degraded=True，兜底 static | 359 | PASS |
-| D5 | 主备都返回 500 | http500 / http500 | degraded=True，兜底 static | degraded=True，兜底 static | 363 | PASS |
-| D6 | 慢但成功（不应误判降级） | slow / ok | degraded=False，走 primary | degraded=False，走 primary | 616 | PASS |
-| D7 | 主服务抖动（先错后好，重试成功） | flaky / ok | degraded=False，走 primary | degraded=False，走 primary | 209 | PASS |
-| D8 | 备用也抖动时仍要最终拿到答案 | http500 / flaky | degraded=False，走 backup | degraded=False，走 backup | 419 | PASS |
-| D9 | 断网降级：2 秒预算内拿到可播文本 | refuse / refuse | degraded=True，兜底 static | degraded=True，兜底 static | 381 | PASS |
+| D2 | 主服务 429 限流 | http429 / ok | degraded=False，走 backup | degraded=False，走 backup | 233 | PASS |
+| D3 | 主服务 401 错 Key | http401 / ok | degraded=False，走 backup | degraded=False，走 backup | 27 | PASS |
+| D4 | 完全断网（主备均不可达） | refuse / refuse | degraded=True，兜底 static | degraded=True，兜底 static | 434 | PASS |
+| D5 | 主备都返回 500 | http500 / http500 | degraded=True，兜底 static | degraded=True，兜底 static | 372 | PASS |
+| D6 | 慢但成功（不应误判降级） | slow / ok | degraded=False，走 primary | degraded=False，走 primary | 619 | PASS |
+| D7 | 主服务抖动（先错后好，重试成功） | flaky / ok | degraded=False，走 primary | degraded=False，走 primary | 185 | PASS |
+| D8 | 备用也抖动时仍要最终拿到答案 | http500 / flaky | degraded=False，走 backup | degraded=False，走 backup | 396 | PASS |
+| D9 | 断网降级：2 秒预算内拿到可播文本 | refuse / refuse | degraded=True，兜底 static | degraded=True，兜底 static | 392 | PASS |
 
 ## 二、逐条断言与证据
 
@@ -46,7 +46,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=False，实际 False）
   - ✅ 实际走通的线路（期望 backup，实际 backup）
-  - ✅ 耗时在演练上限内（234ms ≤ 3000ms）
+  - ✅ 耗时在演练上限内（233ms ≤ 3000ms）
   - ✅ 回答文本非空
   - ✅ 正常返回时不弹错误提示
 
@@ -59,7 +59,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=False，实际 False）
   - ✅ 实际走通的线路（期望 backup，实际 backup）
-  - ✅ 耗时在演练上限内（3ms ≤ 3000ms）
+  - ✅ 耗时在演练上限内（27ms ≤ 3000ms）
   - ✅ 回答文本非空
   - ✅ 正常返回时不弹错误提示
 
@@ -72,7 +72,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=True，实际 True）
   - ✅ 兜底来源（期望 static，实际 static）
-  - ✅ 耗时在演练上限内（359ms ≤ 3000ms）
+  - ✅ 耗时在演练上限内（434ms ≤ 3000ms）
   - ✅ 回答文本非空
   - ✅ 降级时给出友好提示（不白屏）（网络有点慢，我先说一句备用的，稍后再试一次。）
 
@@ -85,7 +85,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=True，实际 True）
   - ✅ 兜底来源（期望 static，实际 static）
-  - ✅ 耗时在演练上限内（363ms ≤ 4000ms）
+  - ✅ 耗时在演练上限内（372ms ≤ 4000ms）
   - ✅ 回答文本非空
   - ✅ 降级时给出友好提示（不白屏）（网络有点慢，我先说一句备用的，稍后再试一次。）
 
@@ -97,7 +97,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=False，实际 False）
   - ✅ 实际走通的线路（期望 primary，实际 primary）
-  - ✅ 耗时在演练上限内（616ms ≤ 5000ms）
+  - ✅ 耗时在演练上限内（619ms ≤ 5000ms）
   - ✅ 回答文本非空
   - ✅ 正常返回时不弹错误提示
 
@@ -109,7 +109,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=False，实际 False）
   - ✅ 实际走通的线路（期望 primary，实际 primary）
-  - ✅ 耗时在演练上限内（209ms ≤ 5000ms）
+  - ✅ 耗时在演练上限内（185ms ≤ 5000ms）
   - ✅ 回答文本非空
   - ✅ 正常返回时不弹错误提示
 
@@ -122,7 +122,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=False，实际 False）
   - ✅ 实际走通的线路（期望 backup，实际 backup）
-  - ✅ 耗时在演练上限内（419ms ≤ 5000ms）
+  - ✅ 耗时在演练上限内（396ms ≤ 5000ms）
   - ✅ 回答文本非空
   - ✅ 正常返回时不弹错误提示
 
@@ -135,7 +135,7 @@
   - ✅ 不抛异常、返回响应信封
   - ✅ 降级状态符合预期（期望 degraded=True，实际 True）
   - ✅ 兜底来源（期望 static，实际 static）
-  - ✅ 耗时在演练上限内（381ms ≤ 2000ms）
+  - ✅ 耗时在演练上限内（392ms ≤ 2000ms）
   - ✅ 回答文本非空
   - ✅ 降级时给出友好提示（不白屏）（网络有点慢，我先说一句备用的，稍后再试一次。）
 
@@ -152,7 +152,7 @@
 
 ## 四、对现场演示的意义
 
-1. 断网/上游挂了时，页面显示的是「兜底话术 + 友好提示」，不是白屏或转圈——符合 M5「断网/超时/错 Key 降级不白屏」的要求。
+1. 断网/上游挂了时，页面显示的是「兜底话术 + 友好提示」，不是白屏或转圈——满足「断网/超时/错 Key 降级不白屏」的要求。
 2. 429/401 这类错误不会被无意义地重试三次，会快速切到备用线路，节省现场宝贵时间。
 3. 每次切换都带 trace_id 与错误原因，答辩被问「你们怎么保证稳定」时可直接展示本报告。
 

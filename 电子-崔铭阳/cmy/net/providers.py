@@ -66,6 +66,7 @@ class HttpProvider:
         timeout_s: float = 8.0,
         chat_path: str = DEFAULT_CHAT_PATH,
         temperature: float = 0.7,
+        max_tokens: int = 0,
     ):
         self.name = name
         self.base_url = (base_url or "").rstrip("/")
@@ -74,6 +75,7 @@ class HttpProvider:
         self.timeout_s = float(timeout_s)
         self.chat_path = "" if not chat_path else (chat_path if chat_path.startswith("/") else "/" + chat_path)
         self.temperature = temperature
+        self.max_tokens = max(0, int(max_tokens or 0))
 
     def endpoint(self) -> str:
         if not self.chat_path:
@@ -92,6 +94,8 @@ class HttpProvider:
             "temperature": self.temperature,
             "stream": False,
         }
+        if self.max_tokens:
+            payload["max_tokens"] = self.max_tokens
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         if self.api_key:
@@ -154,10 +158,15 @@ def providers_from_config(cfg_path: str | None = None) -> list:
     cfg = envfmt.read_json(path, {}) or {}
     out = []
     for item in cfg.get("providers", []):
-        if not item.get("enabled", True):
-            continue
         kind = item.get("kind", "openai")
         name = item.get("name") or kind
+        key_env = item.get("api_key_env") or ""
+        api_key = os.environ.get(key_env, "") if key_env else ""
+        enabled = bool(item.get("enabled", True))
+        # 允许“有 Key 才启用”：没 Key 时不发无效请求、直接走 mock，
+        # 避免每次问答都先 401 再重试，拖慢离线演示。
+        if not enabled and not (item.get("auto_enable_with_key") and api_key):
+            continue
         if kind == "mock":
             out.append(
                 MockProvider(
@@ -170,8 +179,6 @@ def providers_from_config(cfg_path: str | None = None) -> list:
         base_url = item.get("base_url") or ""
         if not base_url:
             continue
-        key_env = item.get("api_key_env") or ""
-        api_key = os.environ.get(key_env, "") if key_env else ""
         out.append(
             HttpProvider(
                 name,
@@ -179,6 +186,7 @@ def providers_from_config(cfg_path: str | None = None) -> list:
                 api_key=api_key,
                 model=item.get("model", ""),
                 timeout_s=float(item.get("timeout_s", 8.0)),
+                max_tokens=int(item.get("max_tokens") or 0),
             )
         )
     return out

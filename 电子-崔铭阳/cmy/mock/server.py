@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import email
 import json
 import os
@@ -28,6 +29,12 @@ from ..latency.recorder import Recorder
 from ..latency.schema import STAGES, new_run_id
 from ..net.fallback import CANNED_TEXT, envelope
 from ..net.router import Router
+from ..voice import asr as voice_asr
+from ..voice import availability as voice_availability
+from ..voice import wav as voice_wav
+from ..voice.asr import ASRUnavailable
+from ..voice.service import RealVoiceService
+from ..voice.tts import TTSUnavailable
 from . import asr, touch, tts
 from .faults import MODES, FaultState, simulate
 
@@ -45,12 +52,35 @@ _STARTED = time.monotonic()
 _ACCESS_LOCK = threading.Lock()
 _ACCESS = None
 _FAULT = FaultState()
+#: 流式 ASR 会话：run_id -> {rec, updated, sample_rate}
+_ASR_SESSIONS: dict[str, dict] = {}
+_ASR_LOCK = threading.Lock()
+
+#: 真实语音模块构建标记；页面会显示，旧服务（重启前）能一眼看出来。
+VOICE_BUILD = "2026-11-15-stream"
 
 #: 全局路由（主 → 备 → 缓存 → 固定话术）。首次用到时才加载配置，
 #: 避免 import 阶段就去读文件；加锁是因为 ThreadingHTTPServer 会并发调用，
 #: Router 内部有熔断计数与缓存写入，不能裸奔。
 _ROUTER: Router | None = None
 _ROUTER_LOCK = threading.Lock()
+_VOICE_ROUTER: Router | None = None
+_VOICE_ROUTER_LOCK = threading.Lock()
+
+
+def _voice_router() -> Router:
+    """真实语音专用的 Router：不写 llm span，避免和页面派生 span 重复。
+
+    `/api/voice-query` 的分环节 span 由浏览器按真实偏移统一写，服务端只返回
+    timing_ms；如果这里再写一份，报表会把 asr/llm/tts 重复计数。
+    """
+    global _VOICE_ROUTER
+    if _VOICE_ROUTER is None:
+        with _VOICE_ROUTER_LOCK:
+            if _VOICE_ROUTER is None:
+                _VOICE_ROUTER = Router.from_config(recorder=None)
+    return _VOICE_ROUTER
+
 
 
 def _router() -> Router:
@@ -60,6 +90,60 @@ def _router() -> Router:
             if _ROUTER is None:
                 _ROUTER = Router.from_config(recorder=Recorder())
     return _ROUTER
+
+
+def _real_voice_config() -> dict:
+    """读可选真实语音配置；文件缺失时按关闭处理。"""
+    return envfmt.read_json(envfmt.path("configs", "real_voice.json"), {}) or {}
+
+
+def _real_voice_state() -> dict:
+    """给 /api/config 和页面用的真实语音状态（不初始化模型）。"""
+    cfg = _real_voice_config()
+    enabled = bool(cfg.get("enabled"))
+    state = voice_availability(cfg)
+    return {
+        "enabled": enabled,
+        "available": bool(state.get("available")),
+        "reasons": state.get("reasons") or [],
+        "asr": state.get("asr") or {},
+        "tts": state.get("tts") or {},
+        "tts_engine": state.get("tts_engine") or "edge-tts",
+    }
+
+
+def _voice_service() -> RealVoiceService:
+    return RealVoiceService(_real_voice_config())
+
+
+def _llm_state() -> dict:
+    """给页面看的真实 LLM 配置状态（不返回 Key 内容）。"""
+    cfg = envfmt.read_json(envfmt.path("configs", "providers.json"), {}) or {}
+    primary = next((p for p in cfg.get("providers", []) if p.get("name") == "primary"), {})
+    key_env = str(primary.get("api_key_env") or "DEEPSEEK_API_KEY")
+    key_present = bool(os.environ.get(key_env))
+    primary_enabled = bool(primary.get("enabled")) or bool(primary.get("auto_enable_with_key") and key_present)
+    return {
+        "key_present": key_present,
+        "key_env": key_env,
+        "primary_enabled": primary_enabled,
+        "model": primary.get("model") or "",
+    }
+
+
+def _warm_real_voice() -> None:
+    """启动后后台预加载 Vosk 模型，避免第一次点击说话等 4~8 秒。"""
+    try:
+        cfg = _real_voice_config()
+        if not cfg.get("enabled"):
+            return
+        from ..voice import asr as voice_asr
+
+        model_path = (cfg.get("asr") or {}).get("model_path")
+        voice_asr.get_model(model_path)
+        print("[voice] Vosk 模型已预加载", flush=True)
+    except Exception as exc:  # noqa: BLE001 - 预加载失败不阻塞 mock 演示
+        print(f"[voice] Vosk 预加载失败（点击时还会重试）：{type(exc).__name__}: {exc}", flush=True)
 
 
 def _access():
@@ -199,6 +283,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._asr()
             if path == "/api/tts":
                 return self._tts()
+            if path == "/api/voice-query":
+                return self._voice_query()
+            if path == "/api/asr-chunk":
+                return self._asr_chunk()
             if path == "/api/touch-detect":
                 return self._touch()
             if path == "/api/spans":
@@ -231,13 +319,20 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def _config(self):
+        budget = envfmt.read_json(envfmt.path("configs", "latency_budget.json"), {})
         self._json(
             200,
             {
                 "ok": True,
                 "version": __version__,
+                # 官方 FAQ 2026-11-12：后端与网页演示在同一台设备，不做跨设备局域网依赖。
+                "mode": "single-machine",
                 "stages": list(STAGES),
-                "budget": envfmt.read_json(envfmt.path("configs", "latency_budget.json"), {}),
+                "budget": budget,
+                "warmup": (budget or {}).get("warmup") or {},
+                "real_voice": _real_voice_state(),
+                "llm": _llm_state(),
+                "voice_build": VOICE_BUILD,
                 "device_targets": envfmt.read_json(envfmt.path("configs", "device_targets.json"), {}),
                 "image_size": touch.DEFAULT_IMAGE,
                 "server_time": envfmt.iso(),
@@ -301,6 +396,134 @@ class Handler(BaseHTTPRequestHandler):
                 "X-TTS-Bytes": len(data),
             },
         )
+
+    def _asr_chunk(self):
+        """流式 ASR：页面边说边送 16k PCM；final=true 时返回整句文字。
+
+        这样识别发生在“话音结束”之前，官方 2 秒计时里只剩最后一段解码。
+        """
+        payload = self._json_body()
+        if payload is None:
+            return self._err(400, "请求体不是合法 JSON")
+        run_id = str(payload.get("run_id") or self.headers.get("X-Run-Id") or "").strip()
+        if not run_id:
+            return self._err(400, "缺少 run_id")
+        final = bool(payload.get("final"))
+        try:
+            pcm = base64.b64decode(str(payload.get("pcm_base64") or ""), validate=True)
+        except Exception:
+            return self._err(400, "pcm_base64 无效")
+        if len(pcm) > 2 * 1024 * 1024:
+            return self._err(413, "单块音频太大")
+
+        cfg = _real_voice_config()
+        if not cfg.get("enabled"):
+            return self._json(503, {"ok": False, "error": "真实语音未启用"})
+        state = voice_availability(cfg)
+        if not state.get("available"):
+            return self._json(503, {"ok": False, "error": "真实语音依赖未就绪", "reasons": state.get("reasons") or []})
+
+        asr_cfg = cfg.get("asr") or {}
+        sample_rate = int(asr_cfg.get("sample_rate") or 16000)
+        now = time.monotonic()
+        try:
+            with _ASR_LOCK:
+                # 超时会话清理，避免浏览器异常关闭后长期占内存。
+                for key in [k for k, v in _ASR_SESSIONS.items() if now - v["updated"] > 120]:
+                    _ASR_SESSIONS.pop(key, None)
+                session = _ASR_SESSIONS.get(run_id)
+                if session is None:
+                    if not pcm:
+                        return self._err(400, "没有可识别的音频")
+                    session = {
+                        "rec": voice_asr.create_recognizer(sample_rate=sample_rate, model_path=asr_cfg.get("model_path")),
+                        "updated": now,
+                        "sample_rate": sample_rate,
+                    }
+                    _ASR_SESSIONS[run_id] = session
+                session["updated"] = now
+                partial = voice_asr.accept_chunk(session["rec"], pcm) if pcm else ""
+                if not final:
+                    return self._json(200, {"ok": True, "partial": partial})
+                _ASR_SESSIONS.pop(run_id, None)
+                result = voice_asr.finalize_recognizer(
+                    session["rec"], sample_rate=session["sample_rate"], model_path=asr_cfg.get("model_path")
+                )
+            return self._json(200, {"ok": True, "text": result["text"], "partial": partial})
+        except ASRUnavailable as exc:
+            with _ASR_LOCK:
+                _ASR_SESSIONS.pop(run_id, None)
+            return self._json(503, {"ok": False, "error": str(exc)})
+        except Exception as exc:  # noqa: BLE001
+            with _ASR_LOCK:
+                _ASR_SESSIONS.pop(run_id, None)
+            return self._json(503, {"ok": False, "error": f"流式识别失败：{type(exc).__name__}: {exc}"})
+
+    def _voice_query(self):
+        """可选真实语音：一次请求完成 ASR → 回答 → TTS，返回 MP3 与分环节耗时。
+
+        关闭或缺少 vosk/edge-tts/模型时返回 503，前端回退 mock；绝不假装 real。
+        """
+        payload = self._json_body()
+        if payload is None:
+            return self._err(400, "请求体不是合法 JSON")
+        question = str(payload.get("question") or "").strip()
+        audio = payload.get("audio_base64")
+        if not question:
+            if not isinstance(audio, str) or not audio.strip():
+                return self._err(400, "audio_base64 或 question 至少填一个")
+            if len(audio) > 16 * 1024 * 1024:
+                return self._err(413, "录音太大（超过 16MB），请缩短说话时间")
+        run_id = (self.headers.get("X-Run-Id") or payload.get("run_id") or new_run_id()).strip()
+
+        state = _real_voice_state()
+        if not state["enabled"]:
+            return self._json(
+                503,
+                {
+                    "ok": False,
+                    "error": "真实语音未启用",
+                    "reasons": ["把 configs/real_voice.json 的 enabled 改成 true 后重启服务"],
+                },
+            )
+        if not state["available"]:
+            return self._json(
+                503,
+                {"ok": False, "error": "真实语音依赖未就绪", "reasons": state.get("reasons") or []},
+            )
+
+        def answer_fn(question: str) -> dict:
+            # 语音场景优先低延迟：限制回答长度，减少生成与播报时间。
+            prompt = f"请用不超过40个字、简单友好地回答：{question}"
+            env = _voice_router().complete(prompt, run_id=run_id)
+            return {
+                "text": env.get("text", ""),
+                "provider": env.get("provider") or "unknown",
+                "degraded": bool(env.get("degraded")),
+            }
+
+        try:
+            if question:
+                result = _voice_service().handle_question(question, answer_fn, run_id=run_id)
+            else:
+                result = _voice_service().handle_voice(audio, answer_fn, run_id=run_id)
+        except voice_wav.AudioFormatError as exc:
+            return self._err(400, str(exc))
+        except (ASRUnavailable, TTSUnavailable) as exc:
+            return self._json(503, {"ok": False, "error": str(exc), "reasons": [str(exc)]})
+        except Exception as exc:  # noqa: BLE001
+            return self._json(
+                503,
+                {
+                    "ok": False,
+                    "error": f"真实语音处理失败：{type(exc).__name__}: {exc}",
+                    "reasons": [str(exc)[:200]],
+                },
+            )
+
+        # 分环节 span 由浏览器按真实偏移写（含 server 耗时、derived=true），
+        # 服务端不再重复写，避免报表把 asr/tts 计两次。
+        self._json(200, {**result, "ok": True})
 
     def _touch(self):
         payload = self._json_body()
@@ -482,8 +705,9 @@ def run(host: str = "127.0.0.1", port: int = 8765, quiet: bool = False, log_dir:
     real_host, real_port = srv.server_address[0], srv.server_address[1]
     base = f"http://{real_host}:{real_port}"
     print("=" * 68)
-    print(f"  纸书智伴 M0 · 本地 mock 服务  v{__version__}")
+    print(f"  纸书智伴 M4 · 本地 mock 服务  v{__version__}")
     print("=" * 68)
+    print(f"  运行形态   : 单机（后端与网页同源，浏览器直接打开下面的地址）")
     print(f"  设备探针页 : {base}/")
     print(f"  健康检查   : {base}/health")
     print(f"  配置/门槛  : {base}/api/config")
@@ -491,8 +715,13 @@ def run(host: str = "127.0.0.1", port: int = 8765, quiet: bool = False, log_dir:
     print(f"  假模型回答 : POST {base}/api/mock-llm?mode={MODES[0]}")
     print(f"  故障开关   : mode = {', '.join(MODES)}")
     print("-" * 68)
-    print("  按 Ctrl+C 停止。要让同网段设备访问时加 --host 0.0.0.0。")
+    if real_host in ("127.0.0.1", "localhost", "::1"):
+        print("  按 Ctrl+C 停止。官方演示形态是单机：浏览器用上面的 127.0.0.1 地址。")
+    else:
+        print("  注意：当前不在回环地址，浏览器会禁用麦克风；官方演示请用 127.0.0.1。")
     print("=" * 68, flush=True)
+    # 真实语音开启时后台预加载模型；失败只打日志，不影响 mock 演示。
+    threading.Thread(target=_warm_real_voice, name="voice-warmup", daemon=True).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

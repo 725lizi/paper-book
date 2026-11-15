@@ -1,4 +1,4 @@
-"""一键自检：把 M0 交付里的每条断言跑一遍，输出 PASS/FAIL 报告。
+"""一键自检：把 M4 交付里的每条断言跑一遍，输出 PASS/FAIL 报告。
 
 跑法（在 `电子-崔铭阳` 目录下）：
     python tools/run_all_checks.py            # 纯命令行检查
@@ -8,11 +8,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 
 from . import __version__, envfmt
 from .mock.server import serve_in_thread
@@ -77,7 +80,7 @@ def static_probe_check() -> dict:
     if os.path.isfile(html_path):
         with open(html_path, "r", encoding="utf-8") as f:
             html = f.read()
-        for marker in ("probe.js", "probe.css", "btn-mic", "btn-tts", "btn-chain", "chain-status", "calib-grid", "gesture-pad", "scene", "results-table"):
+        for marker in ("probe.js", "probe.css", "btn-mic", "btn-tts", "btn-chain", "chain-status", "chain-warmup", "real-status", "btn-chain-fallback", "calib-grid", "gesture-pad", "scene", "results-table"):
             if marker not in html:
                 ok = False
                 details.append(f"index.html 缺少 {marker}")
@@ -196,10 +199,57 @@ def live_contract_check() -> dict:
             pass
 
 
-def voice_metric_check() -> dict:
-    """校验官方 2 秒口径：锚点能算、缺锚点不猜、mock 数据不冒充达标。"""
+def single_machine_check() -> dict:
+    """校验官方演示形态：后端与网页在同一台设备、同一源，不依赖第二台设备。
+
+    只起一个临时 loopback 服务，发两个本机请求，不碰外网：
+        1) 监听地址必须是回环；
+        2) 首页资源必须是相对路径（不能出现 http:// 绝对地址或 file://）；
+        3) /api/config 必须声明 mode=single-machine，并带回预热配置。
+    """
     t0 = time.perf_counter()
-    from .latency.report import voice_runs, voice_summary
+    details: list[str] = []
+    ok = True
+    srv, _, base = serve_in_thread("127.0.0.1", 0, quiet=True)
+    try:
+        host = str(srv.server_address[0])
+        loopback = host in ("127.0.0.1", "localhost", "::1")
+        ok = ok and loopback
+        details.append(f"监听 {host}" + ("（回环）" if loopback else "（非回环，麦克风会被禁用）"))
+
+        html = urllib.request.urlopen(base + "/", timeout=5).read().decode("utf-8", "replace")
+        refs = re.findall(r'(?:src|href)="([^"]+)"', html)
+        bad_refs = [r for r in refs if r.startswith(("http://", "https://", "//", "file://"))]
+        ok = ok and not bad_refs
+        details.append("首页资源均为相对路径" if not bad_refs else f"首页含跨源/绝对资源：{bad_refs[:3]}")
+
+        cfg = json.loads(urllib.request.urlopen(base + "/api/config", timeout=5).read().decode("utf-8"))
+        mode = str(cfg.get("mode") or "")
+        warmup = (cfg.get("warmup") or {}).get("runs")
+        ok = ok and mode == "single-machine" and isinstance(warmup, int)
+        details.append(f"/api/config mode={mode or '-'}，预热 {warmup if warmup is not None else '-'} 次")
+    except Exception as exc:  # noqa: BLE001
+        ok = False
+        details.append(f"自检请求失败：{exc}")
+    finally:
+        try:
+            srv.shutdown()
+            srv.server_close()
+        except Exception:  # noqa: BLE001
+            pass
+    return {
+        "name": "单机部署同源自检",
+        "ok": ok,
+        "skipped": False,
+        "ms": (time.perf_counter() - t0) * 1000.0,
+        "detail": "；".join(details),
+    }
+
+
+def voice_metric_check() -> dict:
+    """校验官方 2 秒口径：锚点能算、缺锚点不猜、mock 数据不冒充达标、预热被剔除。"""
+    t0 = time.perf_counter()
+    from .latency.report import filter_measured, voice_runs, voice_summary
     from .latency.schema import make_span
 
     spans = [
@@ -213,6 +263,16 @@ def voice_metric_check() -> dict:
             dur_ms=50,
             attrs={"backend": "real", "first_audio_at_ms": 750},
         ),
+        # 预热 run：即使有完整锚点，也必须整条剔除，不能进达标比例。
+        make_span("speech_end", "run-warmup", tier="browser", start_ms=100, dur_ms=0, attrs={"marker": True, "backend": "real", "warmup": True}),
+        make_span(
+            "playback",
+            "run-warmup",
+            tier="browser",
+            start_ms=700,
+            dur_ms=50,
+            attrs={"backend": "real", "first_audio_at_ms": 750, "warmup": True},
+        ),
         make_span("speech_end", "run-missing", tier="browser", start_ms=10, dur_ms=0, attrs={"marker": True}),
         make_span("speech_end", "run-back", tier="browser", start_ms=500, dur_ms=0, attrs={"marker": True}),
         make_span(
@@ -224,14 +284,18 @@ def voice_metric_check() -> dict:
             attrs={"backend": "real", "first_audio_at_ms": 400},
         ),
     ]
-    rows, missing, invalid = voice_runs(spans)
+    kept, _kinds = filter_measured(spans)
+    rows, missing, invalid = voice_runs(kept)
     budget = envfmt.read_json(envfmt.path("configs", "latency_budget.json"), {}) or {}
     target = (budget.get("official") or {}).get("e2e_voice")
     summary = voice_summary(spans, budget)
+    group = summary["groups"][0] if summary["groups"] else {}
     details = [
         f"锚点样本 {len(rows)} 条（期望 1）",
         f"缺锚点 {missing}（期望 1）",
         f"时间倒挂 {invalid}（期望 1）",
+        f"预热剔除 {summary.get('warmup_runs')} 次（期望 1）",
+        f"达标比例 {group.get('pass_rate_pct')}%（期望 100.0）",
         f"官方目标 {target}ms",
     ]
     ok = (
@@ -241,6 +305,8 @@ def voice_metric_check() -> dict:
         and invalid == 1
         and float(target or 0) == 2000.0
         and summary["stat"] == "p95"
+        and summary.get("warmup_runs") == 1
+        and group.get("pass_rate_pct") == 100.0
     )
     return {
         "name": "语音链路锚点与 2 秒口径",
@@ -289,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
 
     record("单元测试（unittest）", _run([PY, "-m", "unittest", "discover", "-s", "tests", "-q"], timeout=180))
     record("契约样例校验", _run([PY, "-m", "cmy.cli", "contracts"], timeout=60))
-    record("生成合成埋点（200 次 run）", _run([PY, "-m", "cmy.cli", "simulate", "--runs", "200"], timeout=120))
+    record("生成合成埋点（200 次 run，前 2 次预热）", _run([PY, "-m", "cmy.cli", "simulate", "--runs", "200", "--warmup", "2"], timeout=120))
     record(
         "延迟报表 + 门槛对照",
         _run([PY, "-m", "cmy.cli", "latency-report", "--out", "reports/latency_baseline.md"], timeout=60),
@@ -298,6 +364,7 @@ def main(argv: list[str] | None = None) -> int:
     record("环境指纹", _run([PY, "-m", "cmy.cli", "env"], timeout=60))
     record("素材台账校验", _run([PY, "-m", "cmy.cli", "ledger-check"], timeout=30))
     checks.append(voice_metric_check())
+    checks.append(single_machine_check())
 
     checks.append(live_contract_check())
     checks.append(static_probe_check())
@@ -310,11 +377,12 @@ def main(argv: list[str] | None = None) -> int:
     all_ok = passed == total
 
     lines = [
-        "# M0 交付自检报告（电子-崔铭阳）",
+        "# M4 交付自检报告（电子-崔铭阳）",
         "",
         f"- 生成时间：{envfmt.iso()}",
         f"- 工具包版本：cmy {__version__}",
         f"- Python：{sys.version.split()[0]}   平台：{sys.platform}",
+        f"- 口径：单机部署（后端与页面同源）；2 秒按预热后「达标比例」统计",
         f"- 结果：**{passed}/{total} 通过**" + (f"（跳过 {skipped} 项）" if skipped else ""),
         "",
         "| 检查项 | 结果 | 耗时(ms) | 关键输出 |",
@@ -330,14 +398,15 @@ def main(argv: list[str] | None = None) -> int:
         "",
         "| 文件 | 说明 |",
         "|---|---|",
-        "| `reports/latency_baseline.md` | 分环节延迟统计、官方「话音结束→TTS首音」2 秒判定（当前为合成数据，仅验证流程） |",
+        "| `reports/latency_baseline.md` | 分环节延迟统计、官方「话音结束→TTS首音」达标比例（已剔除预热；当前为合成数据，仅验证流程） |",
         "| `reports/fault_drills.md` | 9 个网络故障场景 + 熔断恢复演练报告 |",
         "| `reports/env_fingerprint.md` | 本机环境指纹（换演示机后再跑一次留档） |",
-        "| `logs/latency.jsonl` | 埋点原始数据（JSONL，一行一条 span） |",
+        "| `logs/latency.jsonl` | 埋点原始数据（JSONL，一行一条 span；`attrs.warmup/demo` 标记的 run 不参与统计） |",
         "| `logs/server_access.jsonl` | mock 服务访问日志 |",
         "| `reports/probe.png` | 无头 Edge 渲染的探针页截图（加 --browser 时生成） |",
         "",
         "> 说明：合成数据（`synthetic: true`）只用于验证埋点与报表流程；对外材料中的延迟数字必须来自真机实测。",
+        "> 单机部署自检会启动一个临时回环服务，只访问本机，不依赖第二台设备或外网。",
         "",
     ]
     out = args.out if os.path.isabs(args.out) else envfmt.path(args.out)

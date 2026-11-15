@@ -12,6 +12,7 @@ from cmy.latency.recorder import Recorder
 from cmy.latency.report import (
     budget_verdict,
     e2e_durations,
+    filter_measured,
     percentile,
     stage_rows,
     stats,
@@ -20,7 +21,7 @@ from cmy.latency.report import (
     voice_summary,
     voice_verdict,
 )
-from cmy.latency.schema import first_audio_at_ms, is_marker, make_span, validate_span
+from cmy.latency.schema import first_audio_at_ms, is_demo, is_marker, is_warmup, make_span, validate_span
 
 
 class SpanSchemaTest(unittest.TestCase):
@@ -122,16 +123,21 @@ class VoiceMetricTest(unittest.TestCase):
     缺锚点、时钟倒挂、合成/mock 数据都不能产生误导性的"达标"。
     """
 
-    def _run(self, backend="real", *, eos=100.0, first=1000.0, estimated=False, run_id="run-1"):
+    def _run(self, backend="real", *, eos=100.0, first=1000.0, estimated=False, run_id="run-1", warmup=False, demo=False):
+        extra = {}
+        if warmup:
+            extra["warmup"] = True
+        if demo:
+            extra["demo"] = True
         return [
-            make_span("speech_end", run_id, tier="browser", start_ms=eos, dur_ms=0, attrs={"marker": True, "backend": backend}),
+            make_span("speech_end", run_id, tier="browser", start_ms=eos, dur_ms=0, attrs={"marker": True, "backend": backend, **extra}),
             make_span(
                 "playback",
                 run_id,
                 tier="browser",
                 start_ms=900.0,
                 dur_ms=100.0,
-                attrs={"backend": backend, "first_audio_at_ms": first, "estimated": estimated},
+                attrs={"backend": backend, "first_audio_at_ms": first, "estimated": estimated, **extra},
             ),
         ]
 
@@ -163,15 +169,32 @@ class VoiceMetricTest(unittest.TestCase):
         self.assertTrue(is_marker(make_span("speech_end", "run-1")))
 
     def test_synthetic_and_mock_never_get_official_verdict(self):
-        self.assertIn("不判定", voice_verdict("synthetic", 300, {"official": {"e2e_voice": 2000}})[0])
-        verdict, basis = voice_verdict("mock", 300, {"official": {"e2e_voice": 2000}})
+        self.assertIn("不判定", voice_verdict("synthetic", 1.0, {"official": {"e2e_voice": 2000}})[0])
+        verdict, basis = voice_verdict("mock", 1.0, {"official": {"e2e_voice": 2000}})
         self.assertIn("仅参考", verdict)
         self.assertIn("真实服务", basis)
 
-    def test_real_verdict_uses_official_target(self):
-        budget = {"official": {"e2e_voice": 2000, "stat": "p95"}}
-        self.assertEqual(voice_verdict("real", 1500, budget)[0], "达标")
-        self.assertEqual(voice_verdict("real", 2500, budget)[0], "超门槛")
+    def test_real_verdict_uses_pass_rate_not_percentile(self):
+        # 官方未公布最低比例：只报数字，不给"达标"结论，避免自造门槛。
+        verdict, basis = voice_verdict("real", 0.92, {"official": {"e2e_voice": 2000, "stat": "p95"}}, n=25, reference=2400)
+        self.assertEqual(verdict, "仅统计")
+        self.assertIn("达标比例 92.0%", basis)
+        self.assertIn("官方未公布", basis)
+
+    def test_real_verdict_with_team_min_rate(self):
+        budget = {"official": {"e2e_voice": 2000, "pass_rate_min": 0.9}}
+        self.assertEqual(voice_verdict("real", 0.95, budget, n=20)[0], "达标")
+        self.assertEqual(voice_verdict("real", 0.80, budget, n=20)[0], "未达设定比例")
+
+    def test_mixed_backend_never_counts_as_real(self):
+        verdict, basis = voice_verdict("mixed", 1.0, {"official": {"e2e_voice": 2000}})
+        self.assertIn("混合后端", verdict)
+        self.assertIn("仅参考", verdict)
+        self.assertIn("不能计入", basis)
+        spans = self._run(backend="mixed", run_id="run-mixed")
+        summary = voice_summary(spans, {"official": {"e2e_voice": 2000}})
+        self.assertEqual(summary["groups"][0]["backend"], "mixed")
+        self.assertIn("仅参考", summary["groups"][0]["verdict"])
 
     def test_voice_summary_groups_by_backend(self):
         spans = self._run(backend="mock") + self._run(backend="real", run_id="run-2")
@@ -184,6 +207,72 @@ class VoiceMetricTest(unittest.TestCase):
         self.assertIn("话音结束 → TTS 首音", md)
         self.assertIn("仅参考", md)
         self.assertIn("分环节统计", md)
+
+
+class WarmupTest(unittest.TestCase):
+    """官方 11-12 新口径：预热后按达标比例统计，预热/演示 run 整条剔除。"""
+
+    def _span(self, run_id, first, *, warmup=False, demo=False):
+        extra = {}
+        if warmup:
+            extra["warmup"] = True
+        if demo:
+            extra["demo"] = True
+        return [
+            make_span("speech_end", run_id, tier="browser", start_ms=100, dur_ms=0, attrs={"marker": True, "backend": "real", **extra}),
+            make_span(
+                "playback",
+                run_id,
+                tier="browser",
+                start_ms=900,
+                dur_ms=first - 900,
+                attrs={"backend": "real", "first_audio_at_ms": first, **extra},
+            ),
+        ]
+
+    def test_warmup_runs_are_excluded_from_voice_summary(self):
+        spans = self._span("run-warm", 5000, warmup=True) + self._span("run-ok", 1500)
+        summary = voice_summary(spans, {"official": {"e2e_voice": 2000, "stat": "p95"}})
+        self.assertEqual(summary["warmup_runs"], 1)
+        self.assertEqual(summary["measured_runs"], 1)
+        self.assertEqual(summary["groups"][0]["count"], 1)
+        self.assertEqual(summary["groups"][0]["pass_rate_pct"], 100.0)
+
+    def test_demo_runs_are_always_excluded(self):
+        spans = self._span("run-demo", 5000, demo=True) + self._span("run-ok", 1500)
+        summary = voice_summary(spans, {"official": {"e2e_voice": 2000}})
+        self.assertEqual(summary["demo_runs"], 1)
+        self.assertEqual(summary["groups"][0]["count"], 1)
+        kept, kinds = filter_measured(spans, include_warmup=True)
+        self.assertEqual(kinds["demo"], ["run-demo"])
+        self.assertNotIn("run-demo", {s["run_id"] for s in kept})
+
+    def test_include_warmup_keeps_them(self):
+        spans = self._span("run-warm", 5000, warmup=True) + self._span("run-ok", 1500)
+        kept, _ = filter_measured(spans, include_warmup=True)
+        self.assertEqual(len(kept), 4)
+        summary = voice_summary(spans, {"official": {"e2e_voice": 2000}}, include_warmup=True)
+        self.assertEqual(summary["groups"][0]["count"], 2)
+        self.assertEqual(summary["groups"][0]["pass_rate_pct"], 50.0)
+
+    def test_pass_rate_counts_only_within_target(self):
+        spans = self._span("r1", 1500) + self._span("r2", 2500) + self._span("r3", 1900)
+        summary = voice_summary(spans, {"official": {"e2e_voice": 2000}})
+        g = summary["groups"][0]
+        self.assertEqual((g["count"], g["pass_count"], g["pass_rate_pct"]), (3, 2, 66.7))
+        self.assertEqual(g["verdict"], "仅统计")
+
+    def test_markdown_reports_warmup_and_pass_rate(self):
+        spans = self._span("run-warm", 5000, warmup=True) + self._span("run-ok", 1500)
+        md = to_markdown(spans, {"official": {"e2e_voice": 2000}, "warmup": {"runs": 2}}, source="t.jsonl")
+        self.assertIn("预热", md)
+        self.assertIn("达标比例", md)
+        self.assertIn("已剔除", md)
+
+    def test_helpers_recognise_flags(self):
+        self.assertTrue(is_warmup(self._span("r", 100, warmup=True)[0]))
+        self.assertTrue(is_demo(self._span("r", 100, demo=True)[0]))
+        self.assertFalse(is_warmup(self._span("r", 100)[0]))
 
 
 class BudgetTest(unittest.TestCase):

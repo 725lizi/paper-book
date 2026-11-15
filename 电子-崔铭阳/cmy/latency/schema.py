@@ -17,6 +17,13 @@
     ts_wall      墙钟时间（带时区），用于和日志/录屏对时
     attrs        附加信息：provider、model、合成标记 synthetic 等
 
+    统计口径（2026-11-12 官方 FAQ 起）：
+    - attrs.warmup=true 表示该 run 属于"预热"（提前加载模型/首次建连），整条 run
+      不计入达标比例；报表按 run 过滤，同一个 run 里只要有一条 span 带标记即整条预热。
+    - attrs.demo=true 表示该 run 是故障演示/自检（例如页面上的“模拟一次网络故障”），
+      同样不计入统计，避免故意降级的样本污染真实比例。
+    - 旧数据没有这两个字段时，全部按有效样本处理，保持向后兼容。
+
 计时口径（2026-11-11 起，官方定义为「话音结束 → TTS 首音」）：
     整条 run 的主时钟是浏览器 performance.now()，因此 **start_ms 必须是从 run 起点
     算起的真实偏移**。早期探针页把所有 start_ms 写成 0，这类数据只能做单环节统计，
@@ -141,6 +148,17 @@ def validate_span(s: dict) -> list[str]:
 
 def is_synthetic(spans: list[dict]) -> bool:
     return any(bool((s.get("attrs") or {}).get("synthetic")) for s in spans)
+
+
+def is_warmup(span: dict) -> bool:
+    """该 span 属于预热 run（提前加载模型/首次建连），整条 run 不计入统计。"""
+    return bool((span.get("attrs") or {}).get("warmup"))
+
+
+def is_demo(span: dict) -> bool:
+    """该 span 属于故障演示/自检 run，不计入统计，避免故意降级的样本污染比例。"""
+    return bool((span.get("attrs") or {}).get("demo"))
+
 
 
 def is_marker(span: dict) -> bool:

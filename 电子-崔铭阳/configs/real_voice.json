@@ -1,0 +1,15 @@
+{
+  "note": "真实语音链路：Vosk 离线中文 ASR（页面边说话边流式送入）+ 真实 LLM 回答 + TTS。tts.engine 可选 browser（本地语音，首音快，默认）或 edge-tts（音色好但等整段合成）。本机已用项目内便携 Python 3.13（.python313）安装依赖。",
+  "enabled": true,
+  "asr": {
+    "engine": "vosk",
+    "model_path": "models/vosk-model-small-cn-0.22",
+    "sample_rate": 16000
+  },
+  "tts": {
+    "engine": "browser",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-5%"
+  },
+  "timeout_ms": 15000
+}

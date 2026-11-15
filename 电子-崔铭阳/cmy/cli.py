@@ -27,6 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("simulate", help="生成合成链路埋点数据（标注 synthetic）")
     s.add_argument("--runs", type=int, default=200)
     s.add_argument("--seed", type=int, default=42)
+    s.add_argument("--warmup", type=int, default=0, help="前 N 条 run 标为预热（报表不计入统计）")
     s.add_argument("--out", default=None)
     s.add_argument("--append", action="store_true")
 
@@ -35,6 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--budget", default="configs/latency_budget.json")
     s.add_argument("--out", default=None)
     s.add_argument("--backend", default=None, help="只看 mock / real / synthetic 中的一类")
+    s.add_argument("--include-warmup", action="store_true", help="把预热 run 也算进来（排障用）")
 
     s = sub.add_parser("drills", help="跑网络主备/超时/熔断/降级故障演练")
     s.add_argument("--out", default="reports/fault_drills.md")
@@ -75,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "simulate":
         from .latency.simulate import main as sim_main
 
-        argv = ["--runs", str(args.runs), "--seed", str(args.seed)]
+        argv = ["--runs", str(args.runs), "--seed", str(args.seed), "--warmup", str(args.warmup)]
         if args.out:
             argv += ["--out", args.out]
         if args.append:
@@ -90,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
             argv += ["--out", args.out]
         if args.backend:
             argv += ["--backend", args.backend]
+        if args.include_warmup:
+            argv += ["--include-warmup"]
         return rep_main(argv)
 
     if args.cmd == "drills":

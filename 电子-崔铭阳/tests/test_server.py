@@ -8,6 +8,7 @@ import unittest
 import urllib.error
 import urllib.request
 import wave
+from unittest.mock import patch
 
 from cmy.mock.server import serve_in_thread
 from cmy.latency.schema import make_span
@@ -139,6 +140,55 @@ class ServerTest(unittest.TestCase):
         self.assertIn("speech_end", data["stages"])
         self.assertIn("official", data["budget"])
         self.assertEqual(data["budget"]["official"]["e2e_voice"], 2000)
+        # 官方 FAQ 2026-11-12：单机部署 + 预热后统计，配置必须从接口可见。
+        self.assertEqual(data["mode"], "single-machine")
+        self.assertGreaterEqual(data["warmup"]["runs"], 1)
+        self.assertIn("real_voice", data)
+        self.assertIn("enabled", data["real_voice"])
+        self.assertIn("available", data["real_voice"])
+
+    def test_voice_query_disabled_returns_503(self):
+        with patch("cmy.mock.server._real_voice_state", return_value={"enabled": False, "available": False, "reasons": []}):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                _post(self.base + "/api/voice-query", {"audio_base64": "AAAA", "run_id": "run-vq"})
+        self.assertEqual(ctx.exception.code, 503)
+        body = json.loads(ctx.exception.read().decode("utf-8"))
+        ctx.exception.close()
+        self.assertFalse(body["ok"])
+        self.assertIn("真实语音", body["error"])
+
+    def test_voice_query_success_when_enabled(self):
+        class FakeVoice:
+            def handle_voice(self, audio, answer_fn, run_id=None):
+                return {
+                    "ok": True,
+                    "run_id": run_id,
+                    "original_question": "小兔子在哪里",
+                    "text": "小兔子在第二页。",
+                    "provider": "deepseek",
+                    "degraded": False,
+                    "audio_base64": "SUQz",
+                    "audio_format": "mp3",
+                    "backend": "real",
+                    "backend_reason": "",
+                    "timing_ms": {"asr": 10, "llm": 20, "tts_first_audio": 30, "tts_full": 40, "e2e_server": 60, "total": 70},
+                }
+
+        state = {"enabled": True, "available": True, "reasons": [], "asr": {}, "tts": {}}
+        with patch("cmy.mock.server._real_voice_state", return_value=state), patch(
+            "cmy.mock.server._voice_service", return_value=FakeVoice()
+        ):
+            status, headers, raw = _post(
+                self.base + "/api/voice-query",
+                {"audio_base64": "AAAA", "run_id": "run-vq-ok"},
+                headers={"X-Run-Id": "run-vq-ok"},
+            )
+        data = json.loads(raw)
+        self.assertEqual(status, 200)
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["backend"], "real")
+        self.assertEqual(data["audio_base64"], "SUQz")
+        self.assertEqual(headers.get("Content-Type", "").startswith("application/json"), True)
 
     def test_chat_returns_envelope_and_echoes_run_id(self):
         status, headers, raw = _post(

@@ -21,11 +21,13 @@
       "name": "primary",
       "kind": "openai",
       "enabled": false,
+      "auto_enable_with_key": true,
       "base_url": "https://api.deepseek.com/v1",
       "api_key_env": "DEEPSEEK_API_KEY",
       "model": "deepseek-chat",
       "timeout_s": 8.0,
-      "note": "主服务：DeepSeek（兼容 OpenAI 协议）。Key 到位后置 enabled=true。"
+      "max_tokens": 80,
+      "note": "主服务：DeepSeek（兼容 OpenAI 协议）。配了 DEEPSEEK_API_KEY 就自动启用；max_tokens=80 限制回答长度，压缩语音链路延迟。"
     },
     {
       "name": "backup",

@@ -9,6 +9,10 @@ __pycache__/
 # 虚拟环境（每台机器本地创建）
 .venv/
 venv/
+.python313/
+
+# 可选真实语音：Vosk 模型本地下载，不进仓库
+models/
 
 # 本地配置与密钥
 deploy/.env
