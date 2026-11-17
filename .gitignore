@@ -36,6 +36,9 @@ yarn-error.log*
 pnpm-debug.log*
 dist-node/
 dist-ui/
+# 前端构建产物：现场由 demo_server 同源托管，构建后随交付包一起走
+!frontend/dist/
+!frontend/dist/**
 .pnpm-store/
 coverage/
 *.local
