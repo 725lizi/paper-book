@@ -34,6 +34,14 @@ _UNNAMED_RE = re.compile(
     r"未命名|小女孩|小男孩|角色\d|成年|女士|先生|男人|女人|男孩|女孩|第一人称|人物|小狗|小矮人|精灵|剪影"
 )
 
+# 动作/证据线索：问题里出现这些词时，情绪词（害怕/braver…）只是背景，真正在问
+# “做了什么/为什么/怎么知道”，不能判成情绪极性题——否则只会回“看起来开心”，
+# 丢掉证据页里的具体内容（如闭眼、埋进爸爸胸口）。
+_EMOTION_EVIDENCE_CUES = (
+    "怎么做", "做什么", "怎么办", "怎么知道", "为什么", "咋办", "什么", "啥",
+    "what", "how", "why",
+)
+
 
 def en_variants(word: str) -> set[str]:
     """英文词的形态变体集合（含原词）。双向：去后缀 + 生成后缀。"""
@@ -213,6 +221,10 @@ class Lexicon:
         q = query.lower()
         for qtype, markers in self.question_types.items():
             if any(m in q for m in markers):
+                # 情绪词只是背景、真正在问动作/原因/证据时，跳过情绪极性判定，
+                # 落到 what/why/other 走具体内容分支
+                if qtype == "emotion" and any(c in q for c in _EMOTION_EVIDENCE_CUES):
+                    continue
                 return qtype
         return "other"
 

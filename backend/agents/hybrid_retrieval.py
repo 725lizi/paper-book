@@ -43,14 +43,17 @@ TYPE_FIELD_MULT = {
     "meaning": {"raw": 1.5},
 }
 
-# 阅读位置先验与窗口（页）
-PRIOR_RECENCY_A = 0.35
+# 阅读位置先验（页）。先验是有界、温和的加分，只在内容相近时让近页优先。
+PRIOR_RECENCY_A = 0.20
 PRIOR_RECENCY_SIGMA = 2.0
-PRIOR_FORWARD_A = 0.20
+PRIOR_FORWARD_A = 0.12
 PRIOR_FORWARD_SIGMA = 3.0
+# 阅读窗口与温和门控：窗口内为 1；窗口外平滑衰减，地板 0.5（弱远页被抑制，
+# 顺读时锚点不乱跳；强内容远页配合词表仍能胜出）
 WINDOW_BACK = 2
 WINDOW_FORWARD = 4
-OUT_WINDOW_GATE = 0.15
+GATE_FLOOR = 0.5
+GATE_SIGMA = 2.0
 EVIDENCE_THRESHOLD = 0.35
 TYPE_BONUS = {"who_named": 0.5, "who_any": 0.1, "where": 0.04, "emotion": 0.05}
 WHAT_OBJ_BONUS = 0.02
@@ -323,8 +326,7 @@ class HybridRetriever:
             gate = 1.0
             prior = 0.0
             if anchors:
-                if doc.page_no < lo_anchor - WINDOW_BACK or doc.page_no > hi_anchor + WINDOW_FORWARD:
-                    gate = OUT_WINDOW_GATE
+                gate = self._position_gate(doc.page_no, lo_anchor, hi_anchor)
                 if qtype == "who":
                     # who 问句常指向“稍后几页”的答案（谁买了零食→下一页面的对话），
                     # 先验峰放在 max 锚点 +3，再叠一个弱近邻项
@@ -361,32 +363,23 @@ class HybridRetriever:
                 "matched_terms": n_sources,
                 "coverage": round(coverage, 4),
             })
-        hits = self._soften_out_window(hits, anchors)
         hits.sort(key=lambda h: (-h["score"], h["page_no"]))
         return hits[:top_k], "keyword", {"qtype": qtype, "e": e, "expanded": len(kept)}
 
-    def _soften_out_window(
-        self, hits: list[dict[str, Any]], anchors: Optional[list[int]]
-    ) -> list[dict[str, Any]]:
-        """门控软化：窗口外的强相关页不应被硬门控（×0.15）压死。
+    def _position_gate(
+        self, page_no: int, lo_anchor: int, hi_anchor: int
+    ) -> float:
+        """阅读位置温和门控：窗口内为 1；窗口外按“超出窗口的距离”平滑衰减到 GATE_FLOOR。
 
-        大白话：门控本来是为了把"离当前阅读位置很远、只是碰巧沾点边的页"
-        压低，防止答案乱跳。但如果某一页不看位置时分数本来就是全场最高、
-        而且明显比窗口里的页都高，说明它是真答案、只是恰好远了一两页，
-        这时就该把它的真实分数还回来；平庸的远页照样压低。
+        大白话：门控只让“离当前阅读位置近的页”略微优先。顺读时弱远页被轻微压一下，
+        锚点不会乱跳；跳着问、正确答案在后面时，远页最多只打七折，强内容仍能赢。
         """
-        if not anchors or not hits:
-            return hits
-        base_top = max(h["base_score"] for h in hits)
-        best_in = max((h["base_score"] for h in hits if h["gate"] >= 1.0), default=0.0)
-        for h in hits:
-            # 阈值 1.4：仅当窗口外某页基础分全场最高、且比窗口内最高页高出 40%
-            # 以上才软化（强信号）；差距小的远页（可能是另一处相似场景）保持门控
-            if h["gate"] < 1.0 and h["base_score"] >= base_top * 0.999 \
-                    and h["base_score"] > best_in * 1.4:
-                h["score"] = h["base_score"]
-                h["gate"] = 1.0
-        return hits
+        lo_edge = lo_anchor - WINDOW_BACK
+        hi_edge = hi_anchor + WINDOW_FORWARD
+        if lo_edge <= page_no <= hi_edge:
+            return 1.0
+        excess = (lo_edge - page_no) if page_no < lo_edge else (page_no - hi_edge)
+        return GATE_FLOOR + (1.0 - GATE_FLOOR) * math.exp(-((excess / GATE_SIGMA) ** 2))
 
     def _pronoun_window(self, qtype: str, e: int, top_k: int) -> list[dict[str, Any]]:
         """纯代词问题：围绕当前阅读位置选页。who 向前看，what 紧邻当前页前后。"""
@@ -451,6 +444,12 @@ class HybridRetriever:
             if fill:
                 kept = sorted(kept + fill, key=lambda h: (-h["score"], h["page_no"]))
         evidence_pages = [h["page_no"] for h in kept]
+        # 转变/结果题（一开始…后来、最后…）答案常落在后面的叙事页，补入后续
+        # 有实质内容的页（跳过水印/空页），让 braver、snack 这类结果词进证据
+        extra = self._transition_extra(query, evidence_pages)
+        for n in extra:
+            if n not in evidence_pages:
+                evidence_pages.append(n)
         pages = [p for p in (self._page_by_no(n) for n in evidence_pages) if p]
 
         characters: list[str] = []
@@ -475,8 +474,12 @@ class HybridRetriever:
             answer_text = sentence or \
                 "相关词句在第" + "、".join(str(n) for n in evidence_pages) + "页。"
         else:
+            # 先给书里的原文（精确词，如 POPCORN/braver），再补画面理解摘要，
+            # 两者都没有时才退回“在第几页”
+            raw_text = self._raw_evidence_text(pages)
             summaries = [p.get("visual_content", {}).get("summary", "") for p in pages if p]
-            answer_text = "；".join(s for s in summaries if s) or \
+            parts = [raw_text] + [s for s in summaries if s]
+            answer_text = "；".join(x for x in parts if x) or \
                 "相关内容在第" + "、".join(str(n) for n in evidence_pages) + "页。"
 
         confidence = round(min(0.9, 0.45 + top_score / 4), 3) if path == "keyword" else 0.45
@@ -512,6 +515,64 @@ class HybridRetriever:
                 else:
                     pos += 1
         return pos >= neg
+
+    # 原文水印/噪声：含这些片段的句子直接丢弃，独立页码数字也去掉
+    _WATERMARK_HINTS = (
+        "参赛", "请勿外传", "仅供", "创新大赛", "纸书智伴", "人工智能",
+        "阅读指导", "汉字源流", "甲骨文", "小篆", "隶书", "楷书", "金文",
+    )
+
+    def _raw_evidence_text(self, pages: list[dict[str, Any]]) -> str:
+        """提取证据页原文 OCR，去掉水印与页码，保留绘本真正的叙事文字。
+
+        大白话：把页面上“书里本来印的话”挑出来，系统自带的水印和页码不算；
+        这样像 POPCORN、braver 这种书里的原词能直接进答案，不会被丢掉。
+        """
+        kept: list[str] = []
+        for p in pages:
+            raw = str(p.get("text", {}).get("raw", ""))
+            for s in re.split(r"[。！？!?]|(?<=[a-z])\s+(?=[A-Z])", raw):
+                s = re.sub(r"\b\d+\b", "", s)
+                s = re.sub(r"\s+", " ", s).strip(" ，,.;；")
+                if not s:
+                    continue
+                if any(h in s for h in self._WATERMARK_HINTS):
+                    continue
+                kept.append(s)
+        # 去重保序
+        seen: set[str] = set()
+        uniq = []
+        for s in kept:
+            if s not in seen:
+                seen.add(s)
+                uniq.append(s)
+        return "；".join(uniq)
+
+    # 转变/结果题标记：问“变化、后来、最后”的问题，答案在后面的叙事页
+    _TRANSITION_MARKERS = (
+        "后来", "一开始", "最后", "然后", "不再", "later", "then", "finally", "now",
+    )
+
+    def _transition_extra(self, query: str, evidence_pages: list[int]) -> list[int]:
+        """转变题：从最靠后的证据页向后找，补入有实质叙事文字的页（跳过空/水印页）。
+
+        大白话：孩子问“他一开始害怕，后来怎么了”，答案不在当前页、而在后面那页。
+        这里就往后翻，把真正有字（不是水印）的页补进来；最多补两页、范围不超过 +4。
+        """
+        q = query.lower()
+        if not any(m in q for m in self._TRANSITION_MARKERS):
+            return []
+        start = max(evidence_pages)
+        out: list[int] = []
+        for n in range(start + 1, start + 5):
+            page = self._page_by_no(n)
+            if not page:
+                continue
+            if self._raw_evidence_text([page]):
+                out.append(n)
+            if len(out) >= 2:
+                break
+        return out
 
     def _find_sentence(self, pages: list[dict[str, Any]], query: str) -> str:
         """找包含查询中英文实词（含词形变体）的原文句子（“单词是什么意思”类问题）。"""
