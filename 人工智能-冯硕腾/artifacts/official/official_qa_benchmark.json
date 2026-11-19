@@ -1,18 +1,98 @@
 {
   "scope": "official competition picture books: Building Blocks (zh) and Going to the Cinema (en)",
-  "cases": 10,
-  "answer_correct": 10,
-  "evidence_correct": 10,
+  "cases_file": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\official_qa_cases.json",
+  "languages": {
+    "official_en": {
+      "cases": 17,
+      "answer_correct": 17,
+      "answer_accuracy": 1.0,
+      "evidence_correct": 17,
+      "evidence_accuracy": 1.0
+    },
+    "official_zh": {
+      "cases": 16,
+      "answer_correct": 16,
+      "answer_accuracy": 1.0,
+      "evidence_correct": 16,
+      "evidence_accuracy": 1.0
+    }
+  },
+  "cases": 33,
+  "answer_correct": 33,
+  "evidence_correct": 33,
   "answer_accuracy": 1.0,
   "evidence_accuracy": 1.0,
   "latency_ms": {
-    "mean": 0.63,
-    "p95": 1.14
+    "mean": 0.33,
+    "p95": 0.36
   },
   "results": [
     {
+      "query_id": "05",
       "book_id": "official_zh",
-      "question": "花花和小满为什么吵架？",
+      "question": "他们在搭什么？",
+      "expected_pages": [
+        2,
+        3
+      ],
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "answer": "他们在搭积木城堡。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 1.04
+    },
+    {
+      "query_id": "10",
+      "book_id": "official_zh",
+      "question": "为什么会晃？",
+      "expected_pages": [
+        4
+      ],
+      "evidence_pages": [
+        4
+      ],
+      "answer": "花花放上小木门、小满放上小木窗后，高高的积木城堡开始晃动。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.32
+    },
+    {
+      "query_id": "13",
+      "book_id": "official_zh",
+      "question": "What happened?",
+      "expected_pages": [
+        5
+      ],
+      "evidence_pages": [
+        5
+      ],
+      "answer": "小满打了个喷嚏，九块积木搭成的城堡倒塌，积木散落一地。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "14",
+      "book_id": "official_zh",
+      "question": "为什么倒了？",
+      "expected_pages": [
+        5
+      ],
+      "evidence_pages": [
+        5
+      ],
+      "answer": "小满打喷嚏震倒了积木城堡，所以九块积木全散了。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.3
+    },
+    {
+      "query_id": "17",
+      "book_id": "official_zh",
+      "question": "Why are they angry?",
       "expected_pages": [
         6
       ],
@@ -22,138 +102,439 @@
       "answer": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.33
+      "latency_ms": 0.29
     },
     {
+      "query_id": "21",
       "book_id": "official_zh",
-      "question": "城堡为什么会倒？",
+      "question": "她想念谁？",
       "expected_pages": [
-        5
+        7
       ],
       "evidence_pages": [
-        5
+        7
       ],
-      "answer": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。",
+      "answer": "花花在家想念小满，小满在草地也想和花花玩。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.19
+      "latency_ms": 0.29
     },
     {
+      "query_id": "24",
       "book_id": "official_zh",
-      "question": "花花生日时为什么难过？",
+      "question": "Where is Xiaoman?",
+      "expected_pages": [
+        7
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "花花在家想念小满，小满在草地也想和花花玩。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.28
+    },
+    {
+      "query_id": "25",
+      "book_id": "official_zh",
+      "question": "她想和谁玩？",
+      "expected_pages": [
+        7
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "花花在家想念小满，小满在草地也想和花花玩。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "28",
+      "book_id": "official_zh",
+      "question": "Why is she sad?",
       "expected_pages": [
         8
       ],
       "evidence_pages": [
         8
       ],
-      "answer": "花花的生日到了，但因为小满不在身边，她看着窗外并不开心。",
+      "answer": "花花生日时小满不在身边，所以她看着窗外一点也不开心。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.22
+      "latency_ms": 0.28
     },
     {
+      "query_id": "31",
       "book_id": "official_zh",
-      "question": "谁把生日卡片送给花花？",
+      "question": "Who made the card?",
       "expected_pages": [
-        9,
-        10
+        9
       ],
       "evidence_pages": [
         9
       ],
-      "answer": "小满亲手画好生日卡片，黄米团叼起卡片准备送给花花。；人物：小满、黄米团",
+      "answer": "生日卡片是小满亲手画好的。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.21
+      "latency_ms": 0.28
     },
     {
+      "query_id": "32",
       "book_id": "official_zh",
-      "question": "两个人最后和好了吗？",
+      "question": "这张卡片送给谁？",
       "expected_pages": [
-        11,
+        10
+      ],
+      "evidence_pages": [
+        10
+      ],
+      "answer": "生日卡片送给花花，由黄米团叼到她家门口。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "35",
+      "book_id": "official_zh",
+      "question": "What is the dog carrying?",
+      "expected_pages": [
+        10
+      ],
+      "evidence_pages": [
+        10
+      ],
+      "answer": "黄米团叼着送给花花的生日卡片。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "36",
+      "book_id": "official_zh",
+      "question": "它叫什么？",
+      "expected_pages": [
+        10
+      ],
+      "evidence_pages": [
+        10
+      ],
+      "answer": "小狗叫黄米团。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query_id": "41",
+      "book_id": "official_zh",
+      "question": "花花开心吗？",
+      "expected_pages": [
+        10,
+        11
+      ],
+      "evidence_pages": [
+        10,
+        11
+      ],
+      "answer": "花花重新见到小满并收到生日卡片后很开心。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "44",
+      "book_id": "official_zh",
+      "question": "Did they make up?",
+      "expected_pages": [
+        11
+      ],
+      "evidence_pages": [
+        11
+      ],
+      "answer": "和好了。花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.28
+    },
+    {
+      "query_id": "46",
+      "book_id": "official_zh",
+      "question": "Is it the same castle?",
+      "expected_pages": [
         12
       ],
       "evidence_pages": [
+        12
+      ],
+      "answer": "不是原来的城堡；结尾两人重新搭起了一座更长、更稳的积木城堡。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query_id": "05",
+      "book_id": "official_en",
+      "question": "Which film?",
+      "expected_pages": [
+        2,
+        3
+      ],
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "answer": "The narrator likes Kung Fu Charlie and action films with talking cars.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.35
+    },
+    {
+      "query_id": "08",
+      "book_id": "official_en",
+      "question": "Why no musicals?",
+      "expected_pages": [
+        4
+      ],
+      "evidence_pages": [
+        4
+      ],
+      "answer": "The narrator avoids musicals because dancing and singing make them cry.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query_id": "11",
+      "book_id": "official_en",
+      "question": "Who is scared?",
+      "expected_pages": [
+        6,
+        7
+      ],
+      "evidence_pages": [
+        6,
+        7
+      ],
+      "answer": "Kuan is scared during the scary parts of the film.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.33
+    },
+    {
+      "query_id": "13",
+      "book_id": "official_en",
+      "question": "What is it?",
+      "expected_pages": [
+        7
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "It is the blue cinema robot sitting beside Kuan.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query_id": "17",
+      "book_id": "official_en",
+      "question": "Is he braver now?",
+      "expected_pages": [
+        8
+      ],
+      "evidence_pages": [
+        8
+      ],
+      "answer": "Kuan is braver now and only covers a little of his eyes.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.36
+    },
+    {
+      "query_id": "20",
+      "book_id": "official_en",
+      "question": "Who is he?",
+      "expected_pages": [
+        9
+      ],
+      "evidence_pages": [
+        9
+      ],
+      "answer": "He is Dad, sitting beside Kuan in the cinema.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.33
+    },
+    {
+      "query_id": "22",
+      "book_id": "official_en",
+      "question": "What's the score?",
+      "expected_pages": [
+        10
+      ],
+      "evidence_pages": [
+        10
+      ],
+      "answer": "The arcade score shown on the screen is 368.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query_id": "25",
+      "book_id": "official_en",
+      "question": "What food is there?",
+      "expected_pages": [
+        13
+      ],
+      "evidence_pages": [
+        13
+      ],
+      "answer": "The cinema snack counter has popcorn, chips and candy.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query_id": "28",
+      "book_id": "official_en",
+      "question": "What is this?",
+      "expected_pages": [
         12,
-        11
-      ],
-      "answer": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。；花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。",
-      "answer_correct": true,
-      "evidence_correct": true,
-      "latency_ms": 0.18
-    },
-    {
-      "book_id": "official_en",
-      "question": "Why is Kuan afraid of films?",
-      "expected_pages": [
-        7
-      ],
-      "evidence_pages": [
-        7
-      ],
-      "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.",
-      "answer_correct": true,
-      "evidence_correct": true,
-      "latency_ms": 0.93
-    },
-    {
-      "book_id": "official_en",
-      "question": "Who goes to the cinema?",
-      "expected_pages": [
-        7,
-        20
-      ],
-      "evidence_pages": [
-        7
-      ],
-      "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.；人物：Kuan、Dad、Narrator",
-      "answer_correct": true,
-      "evidence_correct": true,
-      "latency_ms": 0.79
-    },
-    {
-      "book_id": "official_en",
-      "question": "What snack does the narrator like?",
-      "expected_pages": [
         13
       ],
       "evidence_pages": [
+        12,
         13
       ],
-      "answer": "A fishlike cinema worker stands behind a counter of snacks.",
+      "answer": "This is popcorn from the cinema popcorn machine.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.14
+      "latency_ms": 0.32
     },
     {
+      "query_id": "30",
       "book_id": "official_en",
-      "question": "What happens in the film?",
+      "question": "Who buys snacks?",
       "expected_pages": [
+        16
+      ],
+      "evidence_pages": [
+        16
+      ],
+      "answer": "Kuan offers to buy the popcorn using money the children saved.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.33
+    },
+    {
+      "query_id": "32",
+      "book_id": "official_en",
+      "question": "Who saved it?",
+      "expected_pages": [
+        16,
+        18
+      ],
+      "evidence_pages": [
+        16,
+        18
+      ],
+      "answer": "Kuan and the narrator saved their money for a new toy, then decided to use it for snacks.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.32
+    },
+    {
+      "query_id": "33",
+      "book_id": "official_en",
+      "question": "Why buy snacks?",
+      "expected_pages": [
+        18
+      ],
+      "evidence_pages": [
+        18
+      ],
+      "answer": "They decide to use their saved money to buy snacks before the film begins.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.32
+    },
+    {
+      "query_id": "39",
+      "book_id": "official_en",
+      "question": "Who is eating?",
+      "expected_pages": [
+        22
+      ],
+      "evidence_pages": [
+        22
+      ],
+      "answer": "The narrator is eating popcorn while waiting nervously for the film.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.31
+    },
+    {
+      "query_id": "41",
+      "book_id": "official_en",
+      "question": "What can it do?",
+      "expected_pages": [
+        24
+      ],
+      "evidence_pages": [
         24,
         25
       ],
-      "evidence_pages": [
-        24
-      ],
-      "answer": "A talking car performs a karate move on the cinema screen.",
+      "answer": "The talking car can do karate.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.88
+      "latency_ms": 0.31
     },
     {
+      "query_id": "43",
       "book_id": "official_en",
-      "question": "Why does Dad not talk about the film at dinner?",
+      "question": "What sport is it?",
+      "expected_pages": [
+        24
+      ],
+      "evidence_pages": [
+        24,
+        25
+      ],
+      "answer": "The sport is karate.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.31
+    },
+    {
+      "query_id": "46",
+      "book_id": "official_en",
+      "question": "What do they discuss?",
+      "expected_pages": [
+        27
+      ],
+      "evidence_pages": [
+        27
+      ],
+      "answer": "Kuan and the narrator discuss the film and say they want to see it again.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.31
+    },
+    {
+      "query_id": "49",
+      "book_id": "official_en",
+      "question": "Is Dad awake?",
       "expected_pages": [
         28
       ],
       "evidence_pages": [
         28
       ],
-      "answer": "Dad is asleep at the dinner table after the cinema trip.",
+      "answer": "No. Dad is asleep at the dinner table and is snoring.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.46
+      "latency_ms": 0.32
     }
   ]
 }

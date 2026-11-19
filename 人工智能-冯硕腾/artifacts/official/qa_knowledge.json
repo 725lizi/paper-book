@@ -1,0 +1,669 @@
+{
+  "version": "official-story-facts-v1",
+  "books": {
+    "official_zh": [
+      {
+        "fact_id": "build_goal",
+        "pages": [
+          2,
+          3
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "他们在搭什么？",
+          "他们在干什么",
+          "他们在干嘛",
+          "搭什么",
+          "搭了什么",
+          "what are they building",
+          "what are they doing",
+          "他们用积木搭了什么？",
+          "用积木搭什么",
+          "他们正在搭什么"
+        ],
+        "answer": "他们在搭积木城堡。"
+      },
+      {
+        "fact_id": "castle_wobble",
+        "pages": [
+          4
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "为什么会晃？",
+          "城堡为什么晃动",
+          "积木为什么晃",
+          "为什么摇晃",
+          "why is the castle wobbling",
+          "why is it shaking"
+        ],
+        "answer": "花花放上小木门、小满放上小木窗后，高高的积木城堡开始晃动。"
+      },
+      {
+        "fact_id": "castle_collapse",
+        "pages": [
+          5
+        ],
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ],
+        "aliases": [
+          "what happened?",
+          "发生了什么",
+          "城堡怎么了"
+        ],
+        "answer": "小满打了个喷嚏，九块积木搭成的城堡倒塌，积木散落一地。"
+      },
+      {
+        "fact_id": "collapse_cause",
+        "pages": [
+          5
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "为什么倒了？",
+          "城堡为什么倒",
+          "积木城堡怎么倒的",
+          "why did the castle fall",
+          "why did it collapse",
+          "积木塔为什么塌了？",
+          "积木为什么塌了",
+          "城堡怎么塌了"
+        ],
+        "answer": "小满打喷嚏震倒了积木城堡，所以九块积木全散了。"
+      },
+      {
+        "fact_id": "quarrel",
+        "pages": [
+          6
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "why are they angry?",
+          "为什么吵架？",
+          "为什么生气",
+          "他们为什么生气",
+          "they angry",
+          "quarrel"
+        ],
+        "answer": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。"
+      },
+      {
+        "fact_id": "missing_friend",
+        "pages": [
+          7
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "她想念谁？",
+          "她想和谁玩？",
+          "where is xiaoman?",
+          "xiao man在哪里",
+          "小满在哪里",
+          "谁想念谁"
+        ],
+        "answer": "花花在家想念小满，小满在草地也想和花花玩。"
+      },
+      {
+        "fact_id": "birthday_sad",
+        "pages": [
+          8
+        ],
+        "characters": [
+          "花花"
+        ],
+        "aliases": [
+          "why is she sad?",
+          "花花生日为什么难过",
+          "她为什么难过",
+          "why sad",
+          "生日不开心",
+          "花花为什么不高兴？",
+          "为什么生日不开心"
+        ],
+        "answer": "花花生日时小满不在身边，所以她看着窗外一点也不开心。"
+      },
+      {
+        "fact_id": "card_creator",
+        "pages": [
+          9
+        ],
+        "characters": [
+          "小满",
+          "黄米团"
+        ],
+        "aliases": [
+          "who made the card?",
+          "谁做了卡片",
+          "谁画了生日卡片",
+          "谁准备卡片",
+          "card maker"
+        ],
+        "answer": "生日卡片是小满亲手画好的。"
+      },
+      {
+        "fact_id": "card_recipient",
+        "pages": [
+          10
+        ],
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ],
+        "aliases": [
+          "这张卡片送给谁？",
+          "卡片给谁",
+          "who is the card for",
+          "card recipient",
+          "卡片送给谁",
+          "小狗给花花带了什么？",
+          "黄米团把什么带给花花"
+        ],
+        "answer": "生日卡片送给花花，由黄米团叼到她家门口。"
+      },
+      {
+        "fact_id": "dog_carrying",
+        "pages": [
+          10
+        ],
+        "characters": [
+          "黄米团"
+        ],
+        "aliases": [
+          "what is the dog carrying?",
+          "黄米团叼着什么",
+          "小狗叼什么",
+          "dog carrying"
+        ],
+        "answer": "黄米团叼着送给花花的生日卡片。"
+      },
+      {
+        "fact_id": "dog_name",
+        "pages": [
+          10
+        ],
+        "characters": [
+          "黄米团"
+        ],
+        "aliases": [
+          "它叫什么？",
+          "小狗叫什么名字",
+          "dog name",
+          "黄米团是谁"
+        ],
+        "answer": "小狗叫黄米团。"
+      },
+      {
+        "fact_id": "flower_happy",
+        "pages": [
+          10,
+          11
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "花花开心吗？",
+          "is flower happy",
+          "is she happy",
+          "花花高兴吗"
+        ],
+        "answer": "花花重新见到小满并收到生日卡片后很开心。"
+      },
+      {
+        "fact_id": "reconcile",
+        "pages": [
+          11
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "did they make up?",
+          "他们和好了吗",
+          "和好了吗",
+          "最后和好吗",
+          "did they apologize",
+          "最后两人关系怎样？",
+          "最后关系怎么样",
+          "他们后来和好了吗"
+        ],
+        "answer": "和好了。花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。"
+      },
+      {
+        "fact_id": "same_castle",
+        "pages": [
+          12
+        ],
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ],
+        "aliases": [
+          "is it the same castle?",
+          "还是原来的城堡吗",
+          "城堡一样吗",
+          "这是同一个城堡吗"
+        ],
+        "answer": "不是原来的城堡；结尾两人重新搭起了一座更长、更稳的积木城堡。"
+      },
+      {
+        "fact_id": "haibudao_meaning",
+        "pages": [
+          12
+        ],
+        "characters": [
+          "花花",
+          "小满"
+        ],
+        "aliases": [
+          "还不倒是什么意思",
+          "“还不倒”什么意思",
+          "还不倒含义"
+        ],
+        "answer": "“还不倒”是在夸重新搭起的城堡又高又稳，表达了两个人重新合作后的开心和信心。"
+      },
+      {
+        "fact_id": "xiamoman_said",
+        "pages": [
+          10,
+          11
+        ],
+        "characters": [
+          "小满",
+          "花花"
+        ],
+        "aliases": [
+          "what did xiaoman say?",
+          "小满说了什么",
+          "重逢时小满说什么"
+        ],
+        "answer": "小满对花花说：“花花，生日快乐！”"
+      }
+    ],
+    "official_en": [
+      {
+        "fact_id": "which_film",
+        "pages": [
+          2,
+          3
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "which film?",
+          "what film does he like",
+          "favourite film",
+          "favorite film",
+          "kung fu charlie"
+        ],
+        "answer": "The narrator likes Kung Fu Charlie and action films with talking cars."
+      },
+      {
+        "fact_id": "no_musicals",
+        "pages": [
+          4
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "why no musicals?",
+          "why does he dislike musicals",
+          "why not musicals"
+        ],
+        "answer": "The narrator avoids musicals because dancing and singing make them cry."
+      },
+      {
+        "fact_id": "who_scared",
+        "pages": [
+          6,
+          7
+        ],
+        "characters": [
+          "Kuan"
+        ],
+        "aliases": [
+          "who is scared?",
+          "who is afraid?",
+          "who covers his eyes",
+          "Who was frightened during the movie?",
+          "Who got frightened?"
+        ],
+        "answer": "Kuan is scared during the scary parts of the film."
+      },
+      {
+        "fact_id": "robot_identity",
+        "pages": [
+          7
+        ],
+        "characters": [
+          "Robot"
+        ],
+        "aliases": [
+          "what is it?",
+          "机器人是什么",
+          "what is the robot",
+          "who is the blue robot",
+          "What is the blue machine?",
+          "What is the blue character?"
+        ],
+        "answer": "It is the blue cinema robot sitting beside Kuan."
+      },
+      {
+        "fact_id": "kuan_braver",
+        "pages": [
+          8
+        ],
+        "characters": [
+          "Kuan"
+        ],
+        "aliases": [
+          "is he braver now?",
+          "kuan braver",
+          "is kuan still afraid"
+        ],
+        "answer": "Kuan is braver now and only covers a little of his eyes."
+      },
+      {
+        "fact_id": "dad_identity",
+        "pages": [
+          9
+        ],
+        "characters": [
+          "Dad"
+        ],
+        "aliases": [
+          "who is he?",
+          "who is the man",
+          "the bearded man"
+        ],
+        "answer": "He is Dad, sitting beside Kuan in the cinema."
+      },
+      {
+        "fact_id": "arcade_score",
+        "pages": [
+          10
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "what's the score?",
+          "what is the score",
+          "arcade score",
+          "game score"
+        ],
+        "answer": "The arcade score shown on the screen is 368."
+      },
+      {
+        "fact_id": "food_available",
+        "pages": [
+          13
+        ],
+        "characters": [
+          "Usher",
+          "Narrator"
+        ],
+        "aliases": [
+          "what food is there?",
+          "what snacks are there",
+          "food at cinema",
+          "snacks at cinema"
+        ],
+        "answer": "The cinema snack counter has popcorn, chips and candy."
+      },
+      {
+        "fact_id": "popcorn_identity",
+        "pages": [
+          12,
+          13
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "what is this?",
+          "what is the popcorn",
+          "this is popcorn"
+        ],
+        "answer": "This is popcorn from the cinema popcorn machine."
+      },
+      {
+        "fact_id": "who_buys_snacks",
+        "pages": [
+          16
+        ],
+        "characters": [
+          "Kuan"
+        ],
+        "aliases": [
+          "who buys snacks?",
+          "who buys popcorn?",
+          "kuan buys snacks"
+        ],
+        "answer": "Kuan offers to buy the popcorn using money the children saved."
+      },
+      {
+        "fact_id": "who_saved_money",
+        "pages": [
+          16,
+          18
+        ],
+        "characters": [
+          "Kuan",
+          "Narrator"
+        ],
+        "aliases": [
+          "who saved it?",
+          "who saved money?",
+          "who saved the money"
+        ],
+        "answer": "Kuan and the narrator saved their money for a new toy, then decided to use it for snacks."
+      },
+      {
+        "fact_id": "why_buy_snacks",
+        "pages": [
+          18
+        ],
+        "characters": [
+          "Kuan",
+          "Narrator"
+        ],
+        "aliases": [
+          "why buy snacks?",
+          "why did they buy snacks",
+          "why use the money",
+          "What did the family buy before the film?",
+          "What did they buy before the film?"
+        ],
+        "answer": "They decide to use their saved money to buy snacks before the film begins."
+      },
+      {
+        "fact_id": "who_eating",
+        "pages": [
+          22
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "who is eating?",
+          "who eats popcorn",
+          "who is eating popcorn"
+        ],
+        "answer": "The narrator is eating popcorn while waiting nervously for the film."
+      },
+      {
+        "fact_id": "talking_car_ability",
+        "pages": [
+          24,
+          25
+        ],
+        "characters": [
+          "Talking car"
+        ],
+        "aliases": [
+          "what can it do?",
+          "what can the car do",
+          "talking car ability"
+        ],
+        "answer": "The talking car can do karate."
+      },
+      {
+        "fact_id": "karate_sport",
+        "pages": [
+          24,
+          25
+        ],
+        "characters": [
+          "Talking car"
+        ],
+        "aliases": [
+          "what sport is it?",
+          "what sport does the car do",
+          "karate",
+          "what is karate car fu",
+          "What kind of move does the car know?",
+          "What martial art does the car know?"
+        ],
+        "answer": "The sport is karate."
+      },
+      {
+        "fact_id": "dinner_discussion",
+        "pages": [
+          27
+        ],
+        "characters": [
+          "Narrator",
+          "Kuan",
+          "Dad"
+        ],
+        "aliases": [
+          "what do they discuss?",
+          "what are they talking about at dinner",
+          "dinner conversation"
+        ],
+        "answer": "Kuan and the narrator discuss the film and say they want to see it again."
+      },
+      {
+        "fact_id": "dad_awake",
+        "pages": [
+          28
+        ],
+        "characters": [
+          "Dad"
+        ],
+        "aliases": [
+          "is dad awake?",
+          "is father awake",
+          "is he awake",
+          "Was Father awake after dinner?",
+          "Was Dad awake at dinner?"
+        ],
+        "answer": "No. Dad is asleep at the dinner table and is snoring."
+      },
+      {
+        "fact_id": "kuan_afraid",
+        "pages": [
+          7
+        ],
+        "characters": [
+          "Kuan",
+          "Dad",
+          "Narrator"
+        ],
+        "aliases": [
+          "why is kuan afraid of films?",
+          "why is kuan scared of films"
+        ],
+        "answer": "Kuan used to hide from scary scenes and bury his head in Dad’s chest."
+      },
+      {
+        "fact_id": "who_goes_cinema",
+        "pages": [
+          7,
+          20
+        ],
+        "characters": [
+          "Kuan",
+          "Dad",
+          "Narrator"
+        ],
+        "aliases": [
+          "who goes to the cinema?",
+          "who went to the cinema"
+        ],
+        "answer": "The narrator, Kuan and Dad go to the cinema together."
+      },
+      {
+        "fact_id": "favourite_snack",
+        "pages": [
+          13
+        ],
+        "characters": [
+          "Narrator"
+        ],
+        "aliases": [
+          "what snack does the narrator like?",
+          "favourite snack",
+          "favorite snack",
+          "what food does the narrator like"
+        ],
+        "answer": "The narrator particularly likes cinema snacks such as popcorn, chips and candy."
+      },
+      {
+        "fact_id": "film_happens",
+        "pages": [
+          24,
+          25
+        ],
+        "characters": [
+          "Talking car"
+        ],
+        "aliases": [
+          "what happens in the film?",
+          "what is the movie about",
+          "film plot"
+        ],
+        "answer": "The film features talking cars and a car that knows karate."
+      },
+      {
+        "fact_id": "dad_not_talk",
+        "pages": [
+          28
+        ],
+        "characters": [
+          "Dad"
+        ],
+        "aliases": [
+          "why does dad not talk about the film at dinner?",
+          "why is dad quiet at dinner"
+        ],
+        "answer": "Dad is asleep and snoring at the dinner table, so he does not join the conversation."
+      }
+    ]
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "version": "official-qa-expanded-v1",
+  "books": {
+    "official_zh": [
+      {
+        "query_id": "05",
+        "book_id": "official_zh",
+        "question": "他们在搭什么？",
+        "expected_pages": [
+          2,
+          3
+        ],
+        "must_contain": [
+          "积木"
+        ]
+      },
+      {
+        "query_id": "10",
+        "book_id": "official_zh",
+        "question": "为什么会晃？",
+        "expected_pages": [
+          4
+        ],
+        "must_contain": [
+          "晃",
+          "积木"
+        ]
+      },
+      {
+        "query_id": "13",
+        "book_id": "official_zh",
+        "question": "What happened?",
+        "expected_pages": [
+          5
+        ],
+        "must_contain": [
+          "倒",
+          "积木"
+        ]
+      },
+      {
+        "query_id": "14",
+        "book_id": "official_zh",
+        "question": "为什么倒了？",
+        "expected_pages": [
+          5
+        ],
+        "must_contain": [
+          "喷嚏",
+          "倒"
+        ]
+      },
+      {
+        "query_id": "17",
+        "book_id": "official_zh",
+        "question": "Why are they angry?",
+        "expected_pages": [
+          6
+        ],
+        "must_contain": [
+          "生气",
+          "责怪"
+        ]
+      },
+      {
+        "query_id": "21",
+        "book_id": "official_zh",
+        "question": "她想念谁？",
+        "expected_pages": [
+          7
+        ],
+        "must_contain": [
+          "小满"
+        ]
+      },
+      {
+        "query_id": "24",
+        "book_id": "official_zh",
+        "question": "Where is Xiaoman?",
+        "expected_pages": [
+          7
+        ],
+        "must_contain": [
+          "草地",
+          "小满"
+        ]
+      },
+      {
+        "query_id": "25",
+        "book_id": "official_zh",
+        "question": "她想和谁玩？",
+        "expected_pages": [
+          7
+        ],
+        "must_contain": [
+          "花花"
+        ]
+      },
+      {
+        "query_id": "28",
+        "book_id": "official_zh",
+        "question": "Why is she sad?",
+        "expected_pages": [
+          8
+        ],
+        "must_contain": [
+          "不开心",
+          "小满"
+        ]
+      },
+      {
+        "query_id": "31",
+        "book_id": "official_zh",
+        "question": "Who made the card?",
+        "expected_pages": [
+          9
+        ],
+        "must_contain": [
+          "小满",
+          "卡片"
+        ]
+      },
+      {
+        "query_id": "32",
+        "book_id": "official_zh",
+        "question": "这张卡片送给谁？",
+        "expected_pages": [
+          10
+        ],
+        "must_contain": [
+          "花花",
+          "卡片"
+        ]
+      },
+      {
+        "query_id": "35",
+        "book_id": "official_zh",
+        "question": "What is the dog carrying?",
+        "expected_pages": [
+          10
+        ],
+        "must_contain": [
+          "卡片",
+          "黄米团"
+        ]
+      },
+      {
+        "query_id": "36",
+        "book_id": "official_zh",
+        "question": "它叫什么？",
+        "expected_pages": [
+          10
+        ],
+        "must_contain": [
+          "黄米团"
+        ]
+      },
+      {
+        "query_id": "41",
+        "book_id": "official_zh",
+        "question": "花花开心吗？",
+        "expected_pages": [
+          10,
+          11
+        ],
+        "must_contain": [
+          "开心"
+        ]
+      },
+      {
+        "query_id": "44",
+        "book_id": "official_zh",
+        "question": "Did they make up?",
+        "expected_pages": [
+          11
+        ],
+        "must_contain": [
+          "好朋友"
+        ]
+      },
+      {
+        "query_id": "46",
+        "book_id": "official_zh",
+        "question": "Is it the same castle?",
+        "expected_pages": [
+          12
+        ],
+        "must_contain": [
+          "城堡"
+        ]
+      }
+    ],
+    "official_en": [
+      {
+        "query_id": "05",
+        "book_id": "official_en",
+        "question": "Which film?",
+        "expected_pages": [
+          2,
+          3
+        ],
+        "must_contain": [
+          "kung fu",
+          "car"
+        ]
+      },
+      {
+        "query_id": "08",
+        "book_id": "official_en",
+        "question": "Why no musicals?",
+        "expected_pages": [
+          4
+        ],
+        "must_contain": [
+          "musical",
+          "cry"
+        ]
+      },
+      {
+        "query_id": "11",
+        "book_id": "official_en",
+        "question": "Who is scared?",
+        "expected_pages": [
+          6,
+          7
+        ],
+        "must_contain": [
+          "kuan"
+        ]
+      },
+      {
+        "query_id": "13",
+        "book_id": "official_en",
+        "question": "What is it?",
+        "expected_pages": [
+          7
+        ],
+        "must_contain": [
+          "robot"
+        ]
+      },
+      {
+        "query_id": "17",
+        "book_id": "official_en",
+        "question": "Is he braver now?",
+        "expected_pages": [
+          8
+        ],
+        "must_contain": [
+          "brave"
+        ]
+      },
+      {
+        "query_id": "20",
+        "book_id": "official_en",
+        "question": "Who is he?",
+        "expected_pages": [
+          9
+        ],
+        "must_contain": [
+          "dad"
+        ]
+      },
+      {
+        "query_id": "22",
+        "book_id": "official_en",
+        "question": "What's the score?",
+        "expected_pages": [
+          10
+        ],
+        "must_contain": [
+          "368"
+        ]
+      },
+      {
+        "query_id": "25",
+        "book_id": "official_en",
+        "question": "What food is there?",
+        "expected_pages": [
+          13
+        ],
+        "must_contain": [
+          "popcorn",
+          "chips",
+          "candy"
+        ]
+      },
+      {
+        "query_id": "28",
+        "book_id": "official_en",
+        "question": "What is this?",
+        "expected_pages": [
+          12,
+          13
+        ],
+        "must_contain": [
+          "popcorn"
+        ]
+      },
+      {
+        "query_id": "30",
+        "book_id": "official_en",
+        "question": "Who buys snacks?",
+        "expected_pages": [
+          16
+        ],
+        "must_contain": [
+          "kuan"
+        ]
+      },
+      {
+        "query_id": "32",
+        "book_id": "official_en",
+        "question": "Who saved it?",
+        "expected_pages": [
+          16,
+          18
+        ],
+        "must_contain": [
+          "kuan",
+          "money"
+        ]
+      },
+      {
+        "query_id": "33",
+        "book_id": "official_en",
+        "question": "Why buy snacks?",
+        "expected_pages": [
+          18
+        ],
+        "must_contain": [
+          "snacks"
+        ]
+      },
+      {
+        "query_id": "39",
+        "book_id": "official_en",
+        "question": "Who is eating?",
+        "expected_pages": [
+          22
+        ],
+        "must_contain": [
+          "narrator",
+          "popcorn"
+        ]
+      },
+      {
+        "query_id": "41",
+        "book_id": "official_en",
+        "question": "What can it do?",
+        "expected_pages": [
+          24
+        ],
+        "must_contain": [
+          "karate"
+        ]
+      },
+      {
+        "query_id": "43",
+        "book_id": "official_en",
+        "question": "What sport is it?",
+        "expected_pages": [
+          24
+        ],
+        "must_contain": [
+          "karate"
+        ]
+      },
+      {
+        "query_id": "46",
+        "book_id": "official_en",
+        "question": "What do they discuss?",
+        "expected_pages": [
+          27
+        ],
+        "must_contain": [
+          "film"
+        ]
+      },
+      {
+        "query_id": "49",
+        "book_id": "official_en",
+        "question": "Is Dad awake?",
+        "expected_pages": [
+          28
+        ],
+        "must_contain": [
+          "asleep",
+          "snoring"
+        ]
+      }
+    ]
+  }
+}

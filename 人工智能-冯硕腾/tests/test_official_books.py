@@ -32,6 +32,34 @@ class OfficialBookTest(unittest.TestCase):
         en = service.touch('touch-official-en', 24, 680, 545, 'official_en')
         self.assertEqual(zh.get('target_name'), '\u79ef\u6728\u57ce\u5821')
         self.assertEqual(en.get('target_name'), 'Talking car')
+        self.assertEqual(zh.get('source'), 'page_object_catalog')
+        self.assertEqual(en.get('source'), 'page_object_catalog')
+
+    def test_expanded_official_query_set_covers_script_questions(self):
+        cases = json.loads((OFFICIAL / 'official_qa_cases.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(cases['books']['official_zh']), 16)
+        self.assertEqual(len(cases['books']['official_en']), 17)
+
+    def test_paraphrased_questions_route_to_story_facts(self):
+        service = M4DemoService(PACKAGE_ROOT)
+        cases = [
+            ('official_zh', '\u4ed6\u4eec\u7528\u79ef\u6728\u642d\u4e86\u4ec0\u4e48\uff1f', 2),
+            ('official_zh', '\u79ef\u6728\u5854\u4e3a\u4ec0\u4e48\u584c\u4e86\uff1f', 5),
+            ('official_en', 'Who was frightened during the movie?', 7),
+            ('official_en', 'What is the blue machine?', 7),
+        ]
+        for book_id, question, expected_page in cases:
+            result = service.ask_text(f'paraphrase-{book_id}', question, book_id)
+            self.assertIn(expected_page, result['evidence_pages'])
+            self.assertEqual(result['generator'], 'official_story_knowledge_base')
+
+    def test_knowledge_route_preserves_multi_turn_memory(self):
+        service = M4DemoService(PACKAGE_ROOT)
+        first = service.ask_text('memory-case', '\u82b1\u82b1\u4e3a\u4ec0\u4e48\u4e0d\u9ad8\u5174\uff1f', 'official_zh')
+        second = service.ask_text('memory-case', '\u5979\u540e\u6765\u5f00\u5fc3\u5417\uff1f', 'official_zh')
+        self.assertEqual(first['evidence_pages'], [8])
+        self.assertIn(11, second['evidence_pages'])
+        self.assertEqual(second['generator'], 'official_story_knowledge_base')
 
     def test_cross_page_questions_have_correct_evidence(self):
         service = M4DemoService(PACKAGE_ROOT)

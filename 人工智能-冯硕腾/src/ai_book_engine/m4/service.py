@@ -12,6 +12,7 @@ from typing import Any
 from ..grounding import click_grounding
 from ..retrieval import HybridPageIndex, answer_question
 from ..speech import recognize_vosk
+from .knowledge import StoryKnowledgeBase
 from .session import SessionStore
 
 
@@ -79,6 +80,7 @@ class M4DemoService:
     def __init__(self, package_root: Path | None = None) -> None:
         self.package_root = package_root or Path(__file__).resolve().parents[3]
         self.artifacts = self.package_root / 'artifacts'
+        self.knowledge = StoryKnowledgeBase(self.artifacts / 'official' / 'qa_knowledge.json')
         self.books: dict[str, dict[str, Any]] = {}
         zh_state = json.loads(
             (self.artifacts / 'structured' / 'story_state.json').read_text(encoding='utf-8')
@@ -183,7 +185,10 @@ class M4DemoService:
                 'languages': list(self.books),
                 'voice_output_browser': True,
                 'video_clip_search': True,
+                'story_knowledge_base': bool(self.knowledge.books),
+                'touch_object_catalog': True,
                 'touch_grounding': True,
+                'voice_server_tts': True,
                 'multimodal_history': True,
             },
             'targets': {
@@ -207,7 +212,37 @@ class M4DemoService:
         book_key = self._select_book(book_id, question)
         book = self.books[book_key]
         memory = self.sessions.memory(session_id + '::' + book_key)
-        result = answer_question(book['state'], book['index'], question, memory=memory)
+        fact = self.knowledge.answer(book_key, question)
+        if fact is not None:
+            clips = [
+                {
+                    'shot_id': shot['shot_id'],
+                    'page_no': shot['page_no'],
+                    'start': shot['start'],
+                    'end': shot['end'],
+                }
+                for shot in book['state']['shots']
+                if int(shot['page_no']) in fact.pages
+            ]
+            result = {
+                'query': question,
+                'rewritten_query': question,
+                'answer': fact.answer,
+                'evidence_pages': fact.pages,
+                'video_clips': clips,
+                'characters': fact.characters,
+                'confidence': fact.confidence,
+                'generator': 'official_story_knowledge_base',
+                'knowledge_fact': {
+                    'fact_id': fact.fact_id,
+                    'matched_alias': fact.matched_alias,
+                },
+                'retrieval': {'top_hits': []},
+            }
+            if memory:
+                memory.remember(question, result, fact.pages[0] if fact.pages else None)
+        else:
+            result = answer_question(book['state'], book['index'], question, memory=memory)
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         result['session_id'] = session_id
         result['book_id'] = book_key
@@ -349,12 +384,38 @@ class M4DemoService:
         page = next((p for p in book['state']['pages'] if int(p['page_no']) == int(page_no)), None)
         if page is None:
             raise ValueError(f'不存在第{page_no}页')
-        result = click_grounding(Path(page['image_path']), x, y)
-        overlay = result.pop('overlay')
+        catalog = book['manifest'].get('object_boxes', {}).get(str(page_no), [])
+        catalog_hit = next((
+            item for item in catalog
+            if float(item['bbox'][0]) - 20 <= x <= float(item['bbox'][2]) + 20
+            and float(item['bbox'][1]) - 20 <= y <= float(item['bbox'][3]) + 20
+        ), None)
+        import cv2
+        import numpy as np
+        if catalog_hit is not None:
+            bbox = [float(value) for value in catalog_hit['bbox']]
+            overlay = cv2.imdecode(
+                np.fromfile(str(page['image_path']), dtype=np.uint8),
+                cv2.IMREAD_COLOR,
+            )
+            cv2.rectangle(overlay, (int(bbox[0]), int(bbox[1])), (int(bbox[2]), int(bbox[3])), (0, 180, 60), 4)
+            result = {
+                'selected': {
+                    'bbox': bbox,
+                    'score': 0.98,
+                    'contains_click': True,
+                },
+                'candidates': [{'bbox': bbox, 'score': 0.98, 'name': catalog_hit['name']}],
+                'ambiguous': False,
+                'source': 'page_object_catalog',
+                'target_name': catalog_hit['name'],
+            }
+        else:
+            result = click_grounding(Path(page['image_path']), x, y)
+            overlay = result.pop('overlay')
         touch_dir = self.artifacts / 'm4' / 'touch'
         touch_dir.mkdir(parents=True, exist_ok=True)
         overlay_path = touch_dir / f'page_{page_no}_{int(x)}_{int(y)}.png'
-        import cv2
         ok, encoded = cv2.imencode('.png', overlay)
         if ok:
             encoded.tofile(str(overlay_path))

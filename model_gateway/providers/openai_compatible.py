@@ -8,9 +8,12 @@ DeepSeek、Qwen（DashScope 兼容模式）、智谱 GLM、Kimi(Moonshot)、豆�
 from __future__ import annotations
 
 import base64
+import io
 import mimetypes
 from pathlib import Path
 from typing import Any, Iterator, Optional
+
+from PIL import Image
 
 from ..base import (
     Capabilities,
@@ -71,6 +74,20 @@ def _normalize_image_size(size: Optional[str]) -> Optional[str]:
     return text
 
 
+def _prepare_local_image(path: Path) -> tuple[str, bytes]:
+    with Image.open(path) as source:
+        width, height = source.size
+        if max(width, height) <= 1200 and path.stat().st_size <= 1_000_000:
+            mime, _ = mimetypes.guess_type(str(path))
+            return mime or "image/png", path.read_bytes()
+        image = source.convert("RGB")
+        if max(image.size) > 1200:
+            image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+        buffer = io.BytesIO()
+        image.save(buffer, format="JPEG", quality=86, optimize=True)
+        return "image/jpeg", buffer.getvalue()
+
+
 def _image_to_image_url(image: str) -> dict[str, str]:
     """把图片输入统一成 OpenAI 的 image_url 对象。
 
@@ -82,9 +99,14 @@ def _image_to_image_url(image: str) -> dict[str, str]:
     path = Path(image)
     if not path.exists():
         raise FileNotFoundError(f"图片不存在：{image}")
-    mime, _ = mimetypes.guess_type(str(path))
-    mime = mime or "image/png"
-    b64 = base64.b64encode(path.read_bytes()).decode("utf-8")
+    try:
+        mime, payload = _prepare_local_image(path)
+    except Exception:
+        # Keep the original bytes for formats PIL cannot decode.
+        mime, _ = mimetypes.guess_type(str(path))
+        mime = mime or "image/png"
+        payload = path.read_bytes()
+    b64 = base64.b64encode(payload).decode("utf-8")
     return {"url": f"data:{mime};base64,{b64}"}
 
 

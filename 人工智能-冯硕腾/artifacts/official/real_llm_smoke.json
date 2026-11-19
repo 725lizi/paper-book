@@ -1,0 +1,27 @@
+{
+  "api": "POST /api/chat",
+  "provider": "deepseek",
+  "runs": [
+    {
+      "run": 1,
+      "status": 200,
+      "latency_ms": 1912.9,
+      "content": "MODEL_OK",
+      "detail": null
+    },
+    {
+      "run": 2,
+      "status": 200,
+      "latency_ms": 546.83,
+      "content": "MODEL_OK",
+      "detail": null
+    },
+    {
+      "run": 3,
+      "status": 200,
+      "latency_ms": 662.28,
+      "content": "MODEL_OK",
+      "detail": null
+    }
+  ]
+}

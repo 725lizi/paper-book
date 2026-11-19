@@ -1,0 +1,204 @@
+{
+  "scope": "official competition picture books: Building Blocks (zh) and Going to the Cinema (en)",
+  "cases_file": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\official_qa_holdout_cases.json",
+  "languages": {
+    "official_en": {
+      "cases": 6,
+      "answer_correct": 6,
+      "answer_accuracy": 1.0,
+      "evidence_correct": 6,
+      "evidence_accuracy": 1.0
+    },
+    "official_zh": {
+      "cases": 5,
+      "answer_correct": 5,
+      "answer_accuracy": 1.0,
+      "evidence_correct": 5,
+      "evidence_accuracy": 1.0
+    }
+  },
+  "cases": 11,
+  "answer_correct": 11,
+  "evidence_correct": 11,
+  "answer_accuracy": 1.0,
+  "evidence_accuracy": 1.0,
+  "latency_ms": {
+    "mean": 0.42,
+    "p95": 1.07
+  },
+  "results": [
+    {
+      "query_id": "Hofficial_zh-01",
+      "book_id": "official_zh",
+      "question": "他们用积木搭了什么？",
+      "expected_pages": [
+        2,
+        3
+      ],
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "answer": "他们在搭积木城堡。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 1.07
+    },
+    {
+      "query_id": "Hofficial_zh-02",
+      "book_id": "official_zh",
+      "question": "积木塔为什么塌了？",
+      "expected_pages": [
+        5
+      ],
+      "evidence_pages": [
+        5
+      ],
+      "answer": "小满打喷嚏震倒了积木城堡，所以九块积木全散了。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.36
+    },
+    {
+      "query_id": "Hofficial_zh-03",
+      "book_id": "official_zh",
+      "question": "花花为什么不高兴？",
+      "expected_pages": [
+        8
+      ],
+      "evidence_pages": [
+        8
+      ],
+      "answer": "花花生日时小满不在身边，所以她看着窗外一点也不开心。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.33
+    },
+    {
+      "query_id": "Hofficial_zh-04",
+      "book_id": "official_zh",
+      "question": "最后两人关系怎样？",
+      "expected_pages": [
+        11
+      ],
+      "evidence_pages": [
+        11
+      ],
+      "answer": "和好了。花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.3
+    },
+    {
+      "query_id": "Hofficial_zh-05",
+      "book_id": "official_zh",
+      "question": "小狗给花花带了什么？",
+      "expected_pages": [
+        10
+      ],
+      "evidence_pages": [
+        10
+      ],
+      "answer": "生日卡片送给花花，由黄米团叼到她家门口。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.32
+    },
+    {
+      "query_id": "Hofficial_en-01",
+      "book_id": "official_en",
+      "question": "Who was frightened during the movie?",
+      "expected_pages": [
+        6,
+        7
+      ],
+      "evidence_pages": [
+        6,
+        7
+      ],
+      "answer": "Kuan is scared during the scary parts of the film.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.38
+    },
+    {
+      "query_id": "Hofficial_en-02",
+      "book_id": "official_en",
+      "question": "What did the family buy before the film?",
+      "expected_pages": [
+        18
+      ],
+      "evidence_pages": [
+        18
+      ],
+      "answer": "They decide to use their saved money to buy snacks before the film begins.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.37
+    },
+    {
+      "query_id": "Hofficial_en-03",
+      "book_id": "official_en",
+      "question": "Why does the family spend the toy money?",
+      "expected_pages": [
+        16,
+        18
+      ],
+      "evidence_pages": [
+        16,
+        18
+      ],
+      "answer": "Kuan and the narrator saved their money for a new toy, then decided to use it for snacks.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.38
+    },
+    {
+      "query_id": "Hofficial_en-04",
+      "book_id": "official_en",
+      "question": "What kind of move does the car know?",
+      "expected_pages": [
+        24,
+        25
+      ],
+      "evidence_pages": [
+        24,
+        25
+      ],
+      "answer": "The sport is karate.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.37
+    },
+    {
+      "query_id": "Hofficial_en-05",
+      "book_id": "official_en",
+      "question": "Was Father awake after dinner?",
+      "expected_pages": [
+        28
+      ],
+      "evidence_pages": [
+        28
+      ],
+      "answer": "No. Dad is asleep at the dinner table and is snoring.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.37
+    },
+    {
+      "query_id": "Hofficial_en-06",
+      "book_id": "official_en",
+      "question": "What is the blue machine?",
+      "expected_pages": [
+        7
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "It is the blue cinema robot sitting beside Kuan.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.36
+    }
+  ]
+}

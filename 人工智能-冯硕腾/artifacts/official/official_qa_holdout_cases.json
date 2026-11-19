@@ -1,0 +1,138 @@
+{
+  "version": "official-qa-holdout-v1",
+  "books": {
+    "official_zh": [
+      {
+        "query_id": "Hofficial_zh-01",
+        "book_id": "official_zh",
+        "question": "他们用积木搭了什么？",
+        "expected_pages": [
+          2,
+          3
+        ],
+        "must_contain": [
+          "积木"
+        ]
+      },
+      {
+        "query_id": "Hofficial_zh-02",
+        "book_id": "official_zh",
+        "question": "积木塔为什么塌了？",
+        "expected_pages": [
+          5
+        ],
+        "must_contain": [
+          "喷嚏",
+          "倒"
+        ]
+      },
+      {
+        "query_id": "Hofficial_zh-03",
+        "book_id": "official_zh",
+        "question": "花花为什么不高兴？",
+        "expected_pages": [
+          8
+        ],
+        "must_contain": [
+          "小满",
+          "开心"
+        ]
+      },
+      {
+        "query_id": "Hofficial_zh-04",
+        "book_id": "official_zh",
+        "question": "最后两人关系怎样？",
+        "expected_pages": [
+          11
+        ],
+        "must_contain": [
+          "好朋友"
+        ]
+      },
+      {
+        "query_id": "Hofficial_zh-05",
+        "book_id": "official_zh",
+        "question": "小狗给花花带了什么？",
+        "expected_pages": [
+          10
+        ],
+        "must_contain": [
+          "卡片"
+        ]
+      }
+    ],
+    "official_en": [
+      {
+        "query_id": "Hofficial_en-01",
+        "book_id": "official_en",
+        "question": "Who was frightened during the movie?",
+        "expected_pages": [
+          6,
+          7
+        ],
+        "must_contain": [
+          "kuan"
+        ]
+      },
+      {
+        "query_id": "Hofficial_en-02",
+        "book_id": "official_en",
+        "question": "What did the family buy before the film?",
+        "expected_pages": [
+          18
+        ],
+        "must_contain": [
+          "snack"
+        ]
+      },
+      {
+        "query_id": "Hofficial_en-03",
+        "book_id": "official_en",
+        "question": "Why does the family spend the toy money?",
+        "expected_pages": [
+          16,
+          18
+        ],
+        "must_contain": [
+          "money",
+          "snack"
+        ]
+      },
+      {
+        "query_id": "Hofficial_en-04",
+        "book_id": "official_en",
+        "question": "What kind of move does the car know?",
+        "expected_pages": [
+          24,
+          25
+        ],
+        "must_contain": [
+          "karate"
+        ]
+      },
+      {
+        "query_id": "Hofficial_en-05",
+        "book_id": "official_en",
+        "question": "Was Father awake after dinner?",
+        "expected_pages": [
+          28
+        ],
+        "must_contain": [
+          "asleep",
+          "snoring"
+        ]
+      },
+      {
+        "query_id": "Hofficial_en-06",
+        "book_id": "official_en",
+        "question": "What is the blue machine?",
+        "expected_pages": [
+          7
+        ],
+        "must_contain": [
+          "robot"
+        ]
+      }
+    ]
+  }
+}

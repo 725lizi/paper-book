@@ -65,14 +65,24 @@ OCR文字：{ocr_text or '(空)'}
 action、emotion、bbox、confidence）、objects、relations、events、confidence。
 visible_text只写画面中确实可见的文字，不要改写OCR。
 '''.strip()
-        request = ChatRequest(
-            messages=[Message.system(PAGE_SYSTEM_PROMPT), Message.user(prompt, [str(image_path)])],
-            temperature=0.1,
-            json_mode=True,
-            max_tokens=2200,
-        )
-        response = self.provider.chat(request)
-        return parse_json_object(response.content)
+        last_error: Exception | None = None
+        for json_mode in (True, False):
+            request = ChatRequest(
+                messages=[Message.system(PAGE_SYSTEM_PROMPT), Message.user(prompt, [str(image_path)])],
+                temperature=0.1,
+                json_mode=json_mode,
+                max_tokens=8192,
+                extra={'extra_body': {'thinking': {'type': 'disabled'}}},
+            )
+            response = self.provider.chat(request)
+            if not response.content or not response.content.strip():
+                last_error = ValueError('vision model returned empty content')
+                continue
+            try:
+                return parse_json_object(response.content)
+            except Exception as exc:
+                last_error = exc
+        raise ValueError(f'vision model returned no parsable JSON: {last_error}')
 
     def close(self) -> None:
         self.provider.close()
@@ -102,7 +112,8 @@ class DeepSeekFlashModel:
             ],
             temperature=0,
             json_mode=True,
-            max_tokens=3000,
+            max_tokens=8192,
+            extra={'extra_body': {'thinking': {'type': 'disabled'}}},
         )
         response = self.provider.chat(request)
         return parse_json_object(response.content)

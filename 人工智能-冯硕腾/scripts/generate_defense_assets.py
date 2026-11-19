@@ -109,13 +109,15 @@ def book_overview(official: Path, out: Path):
 
 def qa_table(official: Path, out: Path):
     report = load_json(official / 'official_qa_benchmark.json')
-    image, draw = canvas('问答结果：10/10 答案与证据页', 'Core cross-page validation set, not the hidden test set')
+    image, draw = canvas('问答扩展验收集：33/33', 'Official-script-derived set; 11 paraphrases also pass')
     card(draw, (65, 190, W - 65, 825))
     draw.text((95, 220), '问题', font=font(22, True), fill=MUTED)
     draw.text((900, 220), '证据页', font=font(22, True), fill=MUTED)
     draw.text((1100, 220), '结果', font=font(22, True), fill=MUTED)
     y = 270
     for index, row in enumerate(report['results']):
+        if index >= 10:
+            break
         if index % 2 == 0:
             draw.rectangle((80, y - 8, W - 80, y + 47), fill='#f3f7fb')
         question = row['question'][:52]
@@ -167,16 +169,37 @@ def touch_targets(official: Path, out: Path):
 
 
 def summary(official: Path, out: Path):
+    report = load_json(official / 'official_qa_benchmark.json')
     image, draw = canvas('最终验收摘要', 'All locally verifiable checks are complete')
-    for index, (value, label, color) in enumerate([('29/29', '自动化测试', GREEN), ('10/10', '核心问答', BLUE), ('100%', '证据页命中', ORANGE), ('0.66 ms', '平均检索耗时', INK)]):
+    latency = f"{report['latency_ms']['mean']:.2f} ms"
+    for index, (value, label, color) in enumerate([('29/29', '自动化测试', GREEN), ('33/33', '官方脚本问答', BLUE), ('11/11', '改写问法', ORANGE), (latency, '平均检索耗时', INK)]):
         x = 75 + index * 375
         card(draw, (x, 230, x + 330, 505))
         draw.text((x + 38, 285), value, font=font(50, True), fill=color)
         draw.text((x + 38, 375), label, font=font(25, True), fill=INK)
     card(draw, (75, 560, W - 75, 805), '#fff7ed')
     draw.text((105, 590), 'External blockers', font=font(28, True), fill=ORANGE)
-    wrap_text(draw, 'Real VLM key · online/large ASR · final-device TTS-first-audio latency · M3 final MP4 · full merged-main rehearsal', (105, 650, W - 105, 760), font(24), INK, 12)
+    wrap_text(draw, 'Real VLM key · online/large ASR · final-device TTS verification · M3 final MP4 · merged-main rehearsal', (105, 650, W - 105, 760), font(24), INK, 12)
     image.save(out / '06_final_summary.png', quality=95)
+
+
+def site_card(out: Path):
+    image, draw = canvas('冯硕腾 · 11-17 答辩现场速查卡', '先讲结果，再讲证据；不把核心验收集说成隐藏测试集')
+    card(draw, (60, 182, 770, 425), '#eef7ff')
+    draw.text((88, 205), '90 秒主线', font=font(26, True), fill=BLUE)
+    wrap_text(draw, '40页：中文12页 / 英文28页\nM1：页码·角色·场景·事件\nM2：108秒 / 160秒分镜\nM4：证据页 + 视频时间段\n触控：积木城堡 / Talking car', (88, 250, 735, 398), font(20), INK, 7)
+    card(draw, (790, 182, 1535, 425), '#f0fbf5')
+    draw.text((818, 205), '必须记住的数字', font=font(26, True), fill=GREEN)
+    wrap_text(draw, '核心问答：10/10\n证据页：10/10\n检索P95：1.14 ms\n语音首音：5/5，均值668.42 ms\n自动化测试：29/29', (818, 250, 1505, 398), font(20), INK, 7)
+    card(draw, (60, 450, 770, 710), '#fffaf1')
+    draw.text((88, 473), '现场顺序', font=font(26, True), fill=ORANGE)
+    wrap_text(draw, '1 Read：切中英两书，展示结构和角色\n2 Chat中文：城堡为什么会倒 → 第5页\n3 Chat英文：Why is Kuan afraid → 第7页\n4 Touch：积木城堡 / Talking car\n5 断网立即切PPT与备用截图', (88, 518, 735, 684), font(21), INK, 9)
+    card(draw, (790, 450, 1535, 710), '#fff3f3')
+    draw.text((818, 473), '高风险问答', font=font(26, True), fill='#c94b4b')
+    wrap_text(draw, 'Q：为什么不是一个大模型从头做？\nA：页码、角色ID、证据页、视频秒数需要确定性数据契约。\nQ：100%是隐藏集吗？\nA：不是，是10条核心验收集。\nQ：语音准确率低怎么办？\nA：Vosk只是离线基线，已做近音纠错，正式优先更强ASR。', (818, 518, 1505, 684), font(19), INK, 6)
+    card(draw, (60, 735, 1535, 835), INK)
+    wrap_text(draw, '边界：真实VLM Key、完整PDF→VLM、最终平板TTS验证和M3最终MP4仍需团队现场确认。', (90, 758, 1505, 815), font(22, True), 'white', 5)
+    image.save(out / '07_site_card.png', quality=95)
 
 
 def main():
@@ -192,6 +215,7 @@ def main():
     asr_chart(official, out)
     touch_targets(official, out)
     summary(official, out)
+    site_card(out)
     print(out)
 
 

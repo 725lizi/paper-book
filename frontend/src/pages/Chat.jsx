@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { getM4Demo, getM4History, postM4Ask, postM4Audio } from '../api/client.js'
+import { getM4Demo, getM4History, postM4Ask, postM4Audio, postM4VoiceFull } from '../api/client.js'
 import { startWavRecording } from '../utils/audio.js'
 import { getM4SessionId } from '../utils/session.js'
+
+
+function playServerAudio(base64, mimeType = 'audio/mpeg') {
+  if (!base64) return
+  const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))
+  const url = URL.createObjectURL(new Blob([bytes], { type: mimeType }))
+  const audio = new Audio(url)
+  audio.onended = () => URL.revokeObjectURL(url)
+  audio.onerror = () => URL.revokeObjectURL(url)
+  audio.play().catch(() => URL.revokeObjectURL(url))
+}
 
 
 function speak(text, language = 'zh') {
@@ -81,7 +92,19 @@ export default function Chat() {
     try {
       const audioBase64 = await recorderRef.current.stop()
       recorderRef.current = null
-      await postM4Audio(audioBase64, sessionId, bookId)
+      let result
+      try {
+        result = await postM4VoiceFull(audioBase64, sessionId, bookId)
+      } catch (reason) {
+        if (reason?.status === 404 || reason?.status === 503) {
+          result = await postM4Audio(audioBase64, sessionId, bookId)
+        } else {
+          throw reason
+        }
+      }
+      if (result?.answer_audio_base64) {
+        playServerAudio(result.answer_audio_base64, result.answer_audio_format === 'mp3' ? 'audio/mpeg' : undefined)
+      }
       await refreshHistory()
     } catch (reason) {
       setError(reason?.message || '语音问答失败')

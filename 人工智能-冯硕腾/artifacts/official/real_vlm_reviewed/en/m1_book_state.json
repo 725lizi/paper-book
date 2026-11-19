@@ -1,0 +1,6225 @@
+{
+  "schema_version": "m1.0",
+  "book": {
+    "book_id": "official_en_going_to_the_cinema",
+    "title": "Going to the Cinema",
+    "aliases": [
+      "看电影"
+    ],
+    "language": "en",
+    "source_file": "英文绘本01",
+    "style": "Dark cinema atmosphere with warm character illustrations",
+    "license": "Official competition picture book, demo use only",
+    "page_count": 28,
+    "source": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\official_books\\英文绘本01.pdf",
+    "sample_mode": false
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0001.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Going to the CinemaStory by Ted Kluck and Alli HorstPictures by Xiumin Zhang上东电子音像出版社",
+        "normalized": "Going to the CinemaStory by Ted Kluck and Alli HorstPictures by Xiumin Zhang上东电子音像出版社",
+        "confidence_avg": 0.9472,
+        "confidence_min": 0.8322,
+        "character_count": 73,
+        "blocks": [
+          {
+            "text": "Going to the Cinema",
+            "score": 0.9836,
+            "box": [
+              236.0,
+              261.0,
+              951.0,
+              357.0
+            ]
+          },
+          {
+            "text": "Story by Ted Kluck and Alli Horst",
+            "score": 0.9789,
+            "box": [
+              287.0,
+              371.0,
+              899.0,
+              422.0
+            ]
+          },
+          {
+            "text": "Pictures by Xiumin Zhang",
+            "score": 0.9942,
+            "box": [
+              358.0,
+              439.0,
+              826.0,
+              493.0
+            ]
+          },
+          {
+            "text": "上东电子音像出版社",
+            "score": 0.8322,
+            "box": [
+              482.0,
+              1551.0,
+              723.0,
+              1581.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9595,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "绘本封面，深色纹理背景中有一盏发光的灯，下方是浅色地面与深色阴影/人物轮廓，上方为标题与作者信息。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "发光的灯",
+            "bbox": [
+              380,
+              300,
+              470,
+              390
+            ],
+            "confidence": 0.8
+          },
+          {
+            "name": "浅色地面",
+            "bbox": [
+              0,
+              560,
+              800,
+              1000
+            ],
+            "confidence": 0.7
+          },
+          {
+            "name": "深色纹理背景",
+            "bbox": [
+              0,
+              0,
+              800,
+              1000
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "relations": [
+          {
+            "subject": "发光的灯",
+            "predicate": "位于",
+            "object": "深色纹理背景",
+            "bbox": [
+              380,
+              300,
+              470,
+              390
+            ],
+            "confidence": 0.7
+          },
+          {
+            "subject": "深色竖直轮廓",
+            "predicate": "位于",
+            "object": "浅色地面",
+            "bbox": [
+              390,
+              560,
+              560,
+              900
+            ],
+            "confidence": 0.5
+          }
+        ],
+        "events": [],
+        "confidence": 0.6
+      },
+      "characters": [
+        {
+          "character_id": "char_001",
+          "name": "未命名角色1",
+          "aliases": [],
+          "visual_instance_id": "P001_C01",
+          "appearance": "画面下方中央有深色竖直轮廓，似人物剪影或阴影，细节不可辨。",
+          "action": "",
+          "emotion": "",
+          "bbox": [
+            390,
+            560,
+            560,
+            900
+          ],
+          "confidence": 0.3
+        }
+      ],
+      "scene": {
+        "name": "夜晚或昏暗环境中的街景/地面，画面以密集交叉线条纹理构成，中央上方有一盏发光的灯，下方浅色地面延伸出深色阴影或人物剪影。"
+      },
+      "narrative_order": "P001",
+      "character_image_links": [
+        {
+          "character_id": "char_001",
+          "name": "未命名角色1",
+          "visual_instance_id": "P001_C01",
+          "bbox": [
+            390,
+            560,
+            560,
+            900
+          ],
+          "confidence": 0.3
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Kung FuCharlie2",
+        "normalized": "Kung FuCharlie2",
+        "confidence_avg": 0.9815,
+        "confidence_min": 0.971,
+        "character_count": 14,
+        "blocks": [
+          {
+            "text": "Kung Fu",
+            "score": 0.971,
+            "box": [
+              293.0,
+              785.0,
+              792.0,
+              1256.0
+            ]
+          },
+          {
+            "text": "Charlie",
+            "score": 0.9742,
+            "box": [
+              894.0,
+              1132.0,
+              1149.0,
+              1291.0
+            ]
+          },
+          {
+            "text": "2",
+            "score": 0.9992,
+            "box": [
+              115.0,
+              1587.0,
+              143.0,
+              1623.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9375,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "页面上贴着两张用胶带固定的海报/照片：左侧蓝色背景海报上画着穿黄色上衣、手持双节棍的年轻男子，并写有“Kung Fu”；右侧灰色相框内是穿西装戴礼帽、拄手杖的卓别林形象，下方写有“Charlie”。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "蓝色海报",
+            "bbox": [
+              40,
+              150,
+              600,
+              770
+            ]
+          },
+          {
+            "name": "灰色相框",
+            "bbox": [
+              630,
+              180,
+              810,
+              760
+            ]
+          },
+          {
+            "name": "双节棍",
+            "bbox": [
+              140,
+              380,
+              500,
+              560
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              30,
+              260,
+              100,
+              330
+            ]
+          },
+          {
+            "name": "手杖",
+            "bbox": [
+              690,
+              430,
+              720,
+              650
+            ]
+          },
+          {
+            "name": "页码",
+            "bbox": [
+              80,
+              850,
+              120,
+              890
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "年轻男子",
+            "relation": "位于",
+            "object": "蓝色海报"
+          },
+          {
+            "subject": "Charlie",
+            "relation": "位于",
+            "object": "灰色相框"
+          },
+          {
+            "subject": "年轻男子",
+            "relation": "手持",
+            "object": "双节棍"
+          },
+          {
+            "subject": "Charlie",
+            "relation": "手持",
+            "object": "手杖"
+          }
+        ],
+        "events": [],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_002",
+          "name": "年轻男子",
+          "aliases": [],
+          "visual_instance_id": "P002_C01",
+          "appearance": "黑色短发，穿黄色长袖上衣，手持两根木棍（双节棍）",
+          "action": "双手握着双节棍，身体倾斜",
+          "emotion": "",
+          "bbox": [
+            90,
+            250,
+            590,
+            760
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_003",
+          "name": "Charlie",
+          "aliases": [
+            "卓别林"
+          ],
+          "visual_instance_id": "P002_C02",
+          "appearance": "戴黑色圆顶礼帽，留小胡子，穿深色西装外套、条纹裤，手持手杖",
+          "action": "站立，手持手杖",
+          "emotion": "",
+          "bbox": [
+            680,
+            270,
+            810,
+            660
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点纹理的纸面背景，两张图片以胶带贴在页面上，左下角有页码“2”。"
+      },
+      "narrative_order": "P002",
+      "character_image_links": [
+        {
+          "character_id": "char_002",
+          "name": "年轻男子",
+          "visual_instance_id": "P002_C01",
+          "bbox": [
+            90,
+            250,
+            590,
+            760
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_003",
+          "name": "Charlie",
+          "visual_instance_id": "P002_C02",
+          "bbox": [
+            680,
+            270,
+            810,
+            660
+          ],
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "a人ve Chapin供第I like to go to the cinema to see' films.My favourite films have action, comedy,and cars that can talk.3",
+        "normalized": "a人ve Chapin供第I like to go to the cinema to see' films.My favourite films have action, comedy,and cars that can talk.3",
+        "confidence_avg": 0.9064,
+        "confidence_min": 0.7526,
+        "character_count": 98,
+        "blocks": [
+          {
+            "text": "a人",
+            "score": 0.8309,
+            "box": [
+              709.0,
+              400.0,
+              946.0,
+              513.0
+            ]
+          },
+          {
+            "text": "ve Chapin",
+            "score": 0.7526,
+            "box": [
+              0.0,
+              1108.0,
+              340.0,
+              1257.0
+            ]
+          },
+          {
+            "text": "供第",
+            "score": 0.8435,
+            "box": [
+              51.0,
+              1301.0,
+              135.0,
+              1379.0
+            ]
+          },
+          {
+            "text": "I like to go to the cinema to see' films.",
+            "score": 0.9546,
+            "box": [
+              189.0,
+              1380.0,
+              830.0,
+              1425.0
+            ]
+          },
+          {
+            "text": "My favourite films have action, comedy,",
+            "score": 0.9812,
+            "box": [
+              188.0,
+              1449.0,
+              868.0,
+              1495.0
+            ]
+          },
+          {
+            "text": "and cars that can talk.",
+            "score": 0.9859,
+            "box": [
+              191.0,
+              1523.0,
+              569.0,
+              1560.0
+            ]
+          },
+          {
+            "text": "3",
+            "score": 0.9958,
+            "box": [
+              1013.0,
+              1590.0,
+              1032.0,
+              1618.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9372,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "书页上贴着两张电影海报：左侧是卓别林海报，右侧是《Cars》海报，下方有关于喜欢去电影院看电影的英文文字。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "卓别林海报",
+            "bbox": [
+              0,
+              140,
+              240,
+              760
+            ]
+          },
+          {
+            "name": "Cars海报",
+            "bbox": [
+              240,
+              130,
+              790,
+              720
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              120,
+              140,
+              170,
+              190
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              330,
+              130,
+              390,
+              180
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              740,
+              180,
+              790,
+              240
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              240,
+              540,
+              290,
+              590
+            ]
+          },
+          {
+            "name": "胶带",
+            "bbox": [
+              330,
+              690,
+              380,
+              740
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "卓别林海报",
+            "relation": "贴在",
+            "object": "书页"
+          },
+          {
+            "subject": "Cars海报",
+            "relation": "贴在",
+            "object": "书页"
+          },
+          {
+            "subject": "Cars海报",
+            "relation": "包含",
+            "object": "Cars角色（红色赛车）"
+          }
+        ],
+        "events": [],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_004",
+          "name": "Chaplin",
+          "aliases": [
+            "ie Chaplin"
+          ],
+          "visual_instance_id": "P003_C01",
+          "appearance": "黑白人物，戴礼帽，穿西装外套、条纹裤，手持手杖",
+          "action": "站立",
+          "emotion": "",
+          "bbox": [
+            0,
+            330,
+            190,
+            700
+          ],
+          "confidence": 0.8
+        },
+        {
+          "character_id": "char_005",
+          "name": "Cars角色（红色赛车）",
+          "aliases": [],
+          "visual_instance_id": "P003_C02",
+          "appearance": "红色赛车，挡风玻璃上有眼睛，车身有黄色贴纸",
+          "action": "倾斜展示",
+          "emotion": "",
+          "bbox": [
+            300,
+            330,
+            640,
+            660
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "scene": {
+        "name": "书页/剪贴簿页面，两张海报用胶带贴在浅色纹理背景上"
+      },
+      "narrative_order": "P003",
+      "character_image_links": [
+        {
+          "character_id": "char_004",
+          "name": "Chaplin",
+          "visual_instance_id": "P003_C01",
+          "bbox": [
+            0,
+            330,
+            190,
+            700
+          ],
+          "confidence": 0.8
+        },
+        {
+          "character_id": "char_005",
+          "name": "Cars角色（红色赛车）",
+          "visual_instance_id": "P003_C02",
+          "bbox": [
+            300,
+            330,
+            640,
+            660
+          ],
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "I will never, ever watch a musical.If it has dancing and singing, I know I will cry.纸书智伴“赛题参赛使用，请勿外传仅供第",
+        "normalized": "I will never, ever watch a musical.If it has dancing and singing, I know I will cry.纸书智伴“赛题参赛使用，请勿外传仅供第",
+        "confidence_avg": 0.9689,
+        "confidence_min": 0.9228,
+        "character_count": 87,
+        "blocks": [
+          {
+            "text": "I will never, ever watch a musical.",
+            "score": 0.9228,
+            "box": [
+              194.0,
+              212.0,
+              774.0,
+              254.0
+            ]
+          },
+          {
+            "text": "If it has dancing and singing, I know I will cry.",
+            "score": 0.9758,
+            "box": [
+              194.0,
+              277.0,
+              971.0,
+              329.0
+            ]
+          },
+          {
+            "text": "纸书智伴“赛题参赛使用，请勿外传",
+            "score": 0.984,
+            "box": [
+              643.0,
+              295.0,
+              1137.0,
+              785.0
+            ]
+          },
+          {
+            "text": "仅供第",
+            "score": 0.9932,
+            "box": [
+              30.0,
+              1283.0,
+              148.0,
+              1398.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.981,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个红发男孩闭眼皱眉、双手放在身前，旁边一位穿浅蓝色长裙的红发女子弯腰递给他一块手帕；画面右侧有一位穿棕色背心、蓝绿条纹裤、戴帽子的男子。画面文字表达男孩拒绝看音乐剧并说自己会哭。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "手帕",
+            "bbox": [
+              245,
+              565,
+              285,
+              650
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "绿色发带",
+            "bbox": [
+              430,
+              455,
+              475,
+              500
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "蓝色帽子",
+            "bbox": [
+              760,
+              450,
+              810,
+              490
+            ],
+            "confidence": 0.85
+          }
+        ],
+        "relations": [
+          {
+            "subject": "红发女子",
+            "predicate": "递给",
+            "object": "红发男孩",
+            "detail": "女子弯腰将手帕递向男孩。"
+          },
+          {
+            "subject": "红发男孩",
+            "predicate": "位于",
+            "object": "红发女子",
+            "detail": "男孩站在女子左侧前方。"
+          },
+          {
+            "subject": "右侧男子",
+            "predicate": "位于",
+            "object": "红发女子",
+            "detail": "男子站在女子右侧，部分被裁切。"
+          }
+        ],
+        "events": [
+          "男孩表达拒绝看音乐剧并说自己会哭。",
+          "女子弯腰向男孩递手帕。"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_006",
+          "name": "未命名角色6",
+          "aliases": [],
+          "visual_instance_id": "P004_C01",
+          "appearance": "红发男孩，穿紫色短袖上衣、绿色短裤、黄色鞋子，领口有黄色蝴蝶结。",
+          "action": "闭眼皱眉，双手放在身前，身体略微后仰。",
+          "emotion": "抗拒、难过、想哭",
+          "bbox": [
+            105,
+            500,
+            260,
+            830
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_007",
+          "name": "未命名角色7",
+          "aliases": [],
+          "visual_instance_id": "P004_C02",
+          "appearance": "红发女子，戴绿色发带，穿浅蓝色长裙，裙摆有绿色锯齿纹饰，袖子为白色。",
+          "action": "弯腰，右手拿着一块浅色手帕递给男孩。",
+          "emotion": "关切、温和",
+          "bbox": [
+            250,
+            440,
+            760,
+            830
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_008",
+          "name": "未命名角色8",
+          "aliases": [],
+          "visual_instance_id": "P004_C03",
+          "appearance": "右侧男子，戴蓝色帽子，有棕色胡子，穿棕色背心、白色衬衫、蓝绿条纹裤和棕色鞋子。",
+          "action": "站立，身体部分被画面右边缘裁切。",
+          "emotion": "",
+          "bbox": [
+            700,
+            450,
+            810,
+            830
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点纹理的背景，人物位于画面下方，像是舞台或故事场景。"
+      },
+      "narrative_order": "P004",
+      "character_image_links": [
+        {
+          "character_id": "char_006",
+          "name": "未命名角色6",
+          "visual_instance_id": "P004_C01",
+          "bbox": [
+            105,
+            500,
+            260,
+            830
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_007",
+          "name": "未命名角色7",
+          "visual_instance_id": "P004_C02",
+          "bbox": [
+            250,
+            440,
+            760,
+            830
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_008",
+          "name": "未命名角色8",
+          "visual_instance_id": "P004_C03",
+          "bbox": [
+            700,
+            450,
+            810,
+            830
+          ],
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "智伴“赛题参赛使用，请勿外传",
+        "normalized": "智伴“赛题参赛使用，请勿外传",
+        "confidence_avg": 0.9797,
+        "confidence_min": 0.9797,
+        "character_count": 14,
+        "blocks": [
+          {
+            "text": "智伴“赛题参赛使用，请勿外传",
+            "score": 0.9797,
+            "box": [
+              710.0,
+              295.0,
+              1134.0,
+              724.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9333,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面中有三个角色：戴尖帽的矮人、戴王冠的公主和穿绿色精灵装的舞者，舞者单腿站立在公主裙摆前。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "王冠",
+            "bbox": [
+              200,
+              340,
+              330,
+              400
+            ]
+          },
+          {
+            "name": "尖顶帽",
+            "bbox": [
+              0,
+              350,
+              160,
+              520
+            ]
+          },
+          {
+            "name": "蓝色蝴蝶状物体",
+            "bbox": [
+              250,
+              520,
+              390,
+              630
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "舞者",
+            "predicate": "站在",
+            "object": "公主裙摆前"
+          }
+        ],
+        "events": [],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_009",
+          "name": "矮人",
+          "aliases": [],
+          "visual_instance_id": "P005_C01",
+          "appearance": "棕色胡须，戴蓝色尖顶带星图案帽子，穿棕色上衣、蓝色条纹裤和棕色靴子",
+          "action": "站立，面向公主",
+          "emotion": "",
+          "bbox": [
+            0,
+            350,
+            190,
+            840
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_010",
+          "name": "公主",
+          "aliases": [],
+          "visual_instance_id": "P005_C02",
+          "appearance": "红发，戴金色王冠，穿粉色层叠长裙，戴珍珠项链",
+          "action": "坐着，手靠近嘴边",
+          "emotion": "",
+          "bbox": [
+            130,
+            330,
+            630,
+            840
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_011",
+          "name": "舞者",
+          "aliases": [],
+          "visual_instance_id": "P005_C03",
+          "appearance": "穿绿色带月牙图案的连帽衣，有蓝色小翅膀，穿红色短裙和绿色鞋子",
+          "action": "单腿站立，另一条腿向后抬起",
+          "emotion": "",
+          "bbox": [
+            340,
+            290,
+            750,
+            850
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点纹理的背景，无明确环境细节"
+      },
+      "narrative_order": "P005",
+      "character_image_links": [
+        {
+          "character_id": "char_009",
+          "name": "矮人",
+          "visual_instance_id": "P005_C01",
+          "bbox": [
+            0,
+            350,
+            190,
+            840
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_010",
+          "name": "公主",
+          "visual_instance_id": "P005_C02",
+          "bbox": [
+            130,
+            330,
+            630,
+            840
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_011",
+          "name": "舞者",
+          "visual_instance_id": "P005_C03",
+          "bbox": [
+            340,
+            290,
+            750,
+            850
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "",
+        "normalized": "",
+        "confidence_avg": 0.0,
+        "confidence_min": 0.0,
+        "character_count": 0,
+        "blocks": [],
+        "quality_flags": [
+          "empty_text"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": null,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "在昏暗的影院或剧场中，一位红发女士坐在棕色座椅上，伸手安抚旁边神情紧张的小女孩。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "棕色座椅",
+            "bbox": [
+              120,
+              340,
+              480,
+              860
+            ]
+          },
+          {
+            "name": "棕色座椅",
+            "bbox": [
+              470,
+              340,
+              800,
+              860
+            ]
+          },
+          {
+            "name": "红色杯子",
+            "bbox": [
+              70,
+              590,
+              120,
+              630
+            ]
+          },
+          {
+            "name": "红色杯子",
+            "bbox": [
+              720,
+              590,
+              770,
+              630
+            ]
+          },
+          {
+            "name": "绿色包",
+            "bbox": [
+              140,
+              640,
+              180,
+              700
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "红发女士",
+            "relation": "坐在",
+            "object": "棕色座椅"
+          },
+          {
+            "subject": "小女孩",
+            "relation": "坐在",
+            "object": "棕色座椅"
+          },
+          {
+            "subject": "红发女士",
+            "relation": "伸手安抚",
+            "object": "小女孩"
+          }
+        ],
+        "events": [
+          "红发女士伸手安抚紧张的小女孩"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_012",
+          "name": "红发女士",
+          "aliases": [],
+          "visual_instance_id": "P006_C01",
+          "appearance": "红色卷发，戴蓝色发带，穿绿色短袖连衣裙，戴蓝色项链和耳环，穿蓝色高跟鞋。",
+          "action": "坐在座椅上，身体微微倾向小女孩，右手伸向小女孩。",
+          "emotion": "关切",
+          "bbox": [
+            140,
+            340,
+            470,
+            900
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_013",
+          "name": "小女孩",
+          "aliases": [],
+          "visual_instance_id": "P006_C02",
+          "appearance": "金色头发，戴红色蝴蝶结，穿红底白点短袖上衣和蓝色背带裤，穿白色鞋子。",
+          "action": "坐在座椅上，双手握在胸前，双腿垂下。",
+          "emotion": "紧张、害怕",
+          "bbox": [
+            470,
+            490,
+            650,
+            790
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "昏暗的室内场所，两把带木纹和交叉缝线图案的棕色高背座椅并排，背景为深黑色，地面为浅色。"
+      },
+      "narrative_order": "P006",
+      "character_image_links": [
+        {
+          "character_id": "char_012",
+          "name": "红发女士",
+          "visual_instance_id": "P006_C01",
+          "bbox": [
+            140,
+            340,
+            470,
+            900
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_013",
+          "name": "小女孩",
+          "visual_instance_id": "P006_C02",
+          "bbox": [
+            470,
+            490,
+            650,
+            790
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "For a long time,Kuan has been afraid to see films.He would just close his eyes and bury his headinto Dad's chest whenever anything scaryappeared on the screen.",
+        "normalized": "For a long time,Kuan has been afraid to see films.He would just close his eyes and bury his headinto Dad's chest whenever anything scaryappeared on the screen.",
+        "confidence_avg": 0.9689,
+        "confidence_min": 0.9598,
+        "character_count": 133,
+        "blocks": [
+          {
+            "text": "For a long time,",
+            "score": 0.9661,
+            "box": [
+              167.0,
+              136.0,
+              443.0,
+              184.0
+            ]
+          },
+          {
+            "text": "Kuan has been afraid to see films.",
+            "score": 0.9601,
+            "box": [
+              169.0,
+              209.0,
+              757.0,
+              247.0
+            ]
+          },
+          {
+            "text": "He would just close his eyes and bury his head",
+            "score": 0.9858,
+            "box": [
+              168.0,
+              275.0,
+              982.0,
+              320.0
+            ]
+          },
+          {
+            "text": "into Dad's chest whenever anything scary",
+            "score": 0.9729,
+            "box": [
+              166.0,
+              343.0,
+              891.0,
+              394.0
+            ]
+          },
+          {
+            "text": "appeared on the screen.",
+            "score": 0.9598,
+            "box": [
+              169.0,
+              417.0,
+              596.0,
+              459.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9578,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "宽坐在影院座椅上，身旁有一个蓝色机器人，画面文字描述他过去害怕看电影，遇到恐怖画面会闭眼埋进爸爸胸口。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "影院座椅",
+            "bbox": [
+              0,
+              330,
+              800,
+              880
+            ]
+          },
+          {
+            "name": "爆米花桶",
+            "bbox": [
+              600,
+              580,
+              720,
+              720
+            ]
+          },
+          {
+            "name": "爆米花",
+            "bbox": [
+              650,
+              680,
+              760,
+              780
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "Kuan",
+            "relation": "坐在",
+            "object": "影院座椅"
+          },
+          {
+            "subject": "机器人",
+            "relation": "坐在",
+            "object": "影院座椅"
+          },
+          {
+            "subject": "Kuan",
+            "relation": "旁边有",
+            "object": "机器人"
+          },
+          {
+            "subject": "爆米花桶",
+            "relation": "位于",
+            "object": "座椅扶手旁"
+          }
+        ],
+        "events": [
+          "Kuan坐在影院座椅上，身旁有机器人陪伴",
+          "画面文字描述Kuan过去害怕看电影"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_014",
+          "name": "Kuan",
+          "aliases": [],
+          "visual_instance_id": "P007_C01",
+          "appearance": "棕色卷发，戴眼镜，穿绿色外套、条纹内搭、棕色裤子、灰色运动鞋",
+          "action": "坐在座椅上，一手扶头，身体后靠",
+          "emotion": "紧张、不安",
+          "bbox": [
+            0,
+            350,
+            330,
+            930
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "aliases": [],
+          "visual_instance_id": "P007_C02",
+          "appearance": "蓝色圆形身体，金属质感，有机械臂和管线",
+          "action": "坐在Kuan旁边",
+          "emotion": "",
+          "bbox": [
+            150,
+            420,
+            720,
+            850
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "电影院或放映厅的座椅上，背景为深色"
+      },
+      "narrative_order": "P007",
+      "character_image_links": [
+        {
+          "character_id": "char_014",
+          "name": "Kuan",
+          "visual_instance_id": "P007_C01",
+          "bbox": [
+            0,
+            350,
+            330,
+            930
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "visual_instance_id": "P007_C02",
+          "bbox": [
+            150,
+            420,
+            720,
+            850
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "He's braver now and only covers his eyes a little.POPCORN8",
+        "normalized": "He's braver now and only covers his eyes a little.POPCORN8",
+        "confidence_avg": 0.9904,
+        "confidence_min": 0.9843,
+        "character_count": 49,
+        "blocks": [
+          {
+            "text": "He's braver now and only covers his eyes a little.",
+            "score": 0.9881,
+            "box": [
+              135.0,
+              161.0,
+              975.0,
+              203.0
+            ]
+          },
+          {
+            "text": "POPCORN",
+            "score": 0.9843,
+            "box": [
+              207.0,
+              1318.0,
+              496.0,
+              1673.0
+            ]
+          },
+          {
+            "text": "8",
+            "score": 0.9989,
+            "box": [
+              119.0,
+              1591.0,
+              139.0,
+              1617.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9831,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "在电影院场景中，一个蓝色机器人坐在红色座椅上，用一只机械手遮住一只眼睛，旁边一个红发男孩竖起大拇指，机器人前方有一桶爆米花。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "爆米花桶",
+            "bbox": [
+              150,
+              760,
+              360,
+              1000
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "红色座椅",
+            "bbox": [
+              0,
+              200,
+              800,
+              1000
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "relation": "坐在旁边",
+            "object": "机器人"
+          },
+          {
+            "subject": "男孩",
+            "relation": "竖起大拇指朝向",
+            "object": "机器人"
+          },
+          {
+            "subject": "爆米花桶",
+            "relation": "位于前方",
+            "object": "机器人"
+          }
+        ],
+        "events": [
+          "男孩向机器人竖起大拇指",
+          "机器人遮住一只眼睛"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_016",
+          "name": "未命名角色16",
+          "aliases": [],
+          "visual_instance_id": "P008_C01",
+          "appearance": "蓝色大型机器人，圆润身体，机械手臂，头部有圆形眼睛",
+          "action": "用一只机械手遮住一只眼睛",
+          "emotion": "紧张但勇敢",
+          "bbox": [
+            0,
+            300,
+            620,
+            1000
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_017",
+          "name": "未命名角色17",
+          "aliases": [],
+          "visual_instance_id": "P008_C02",
+          "appearance": "红发男孩，穿蓝色短袖T恤和绿色短裤",
+          "action": "竖起大拇指",
+          "emotion": "鼓励、赞许",
+          "bbox": [
+            560,
+            380,
+            800,
+            1000
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "电影院，红色座椅，深色背景"
+      },
+      "narrative_order": "P008",
+      "character_image_links": [
+        {
+          "character_id": "char_016",
+          "name": "未命名角色16",
+          "visual_instance_id": "P008_C01",
+          "bbox": [
+            0,
+            300,
+            620,
+            1000
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_017",
+          "name": "未命名角色17",
+          "visual_instance_id": "P008_C02",
+          "bbox": [
+            560,
+            380,
+            800,
+            1000
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "O9",
+        "normalized": "O9",
+        "confidence_avg": 0.7458,
+        "confidence_min": 0.5147,
+        "character_count": 2,
+        "blocks": [
+          {
+            "text": "O",
+            "score": 0.5147,
+            "box": [
+              875.0,
+              886.0,
+              1014.0,
+              1024.0
+            ]
+          },
+          {
+            "text": "9",
+            "score": 0.9768,
+            "box": [
+              1009.0,
+              1588.0,
+              1036.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "very_short_text"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 0.6667,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个男孩和一个大胡子男人并排坐在红色座椅上，男孩拿着饮料，男人手扶座椅扶手。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "红色杯子",
+            "bbox": [
+              10,
+              660,
+              110,
+              790
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "座椅扶手",
+            "bbox": [
+              390,
+              640,
+              590,
+              800
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "红色座椅",
+            "bbox": [
+              0,
+              220,
+              800,
+              800
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "relation": "坐在旁边",
+            "object": "男人",
+            "confidence": 0.9
+          },
+          {
+            "subject": "男孩",
+            "relation": "拿着",
+            "object": "红色杯子",
+            "confidence": 0.9
+          },
+          {
+            "subject": "男人",
+            "relation": "手放在",
+            "object": "座椅扶手",
+            "confidence": 0.9
+          }
+        ],
+        "events": [],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_018",
+          "name": "未命名角色18",
+          "aliases": [],
+          "visual_instance_id": "P009_C01",
+          "appearance": "红棕色刺猬头，大眼睛，缺牙，穿蓝色短袖T恤、黄色领结、绿色短裤",
+          "action": "坐着，双手拿着红色杯子",
+          "emotion": "微笑",
+          "bbox": [
+            0,
+            380,
+            300,
+            800
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_019",
+          "name": "未命名角色19",
+          "aliases": [],
+          "visual_instance_id": "P009_C02",
+          "appearance": "光头，黑色大胡子，穿深红色T恤，T恤上有光头大胡子头像图案，蓝色牛仔裤",
+          "action": "坐着，右手放在座椅扶手上",
+          "emotion": "",
+          "bbox": [
+            340,
+            110,
+            800,
+            800
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "室内，红色座椅并排，深色背景"
+      },
+      "narrative_order": "P009",
+      "character_image_links": [
+        {
+          "character_id": "char_018",
+          "name": "未命名角色18",
+          "visual_instance_id": "P009_C01",
+          "bbox": [
+            0,
+            380,
+            300,
+            800
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_019",
+          "name": "未命名角色19",
+          "visual_instance_id": "P009_C02",
+          "bbox": [
+            340,
+            110,
+            800,
+            800
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "赛题参赛使用，请勿外传The cinema has lots of video games,bright lights, and a huge place to buycandies and snacks.ISOORE368仅供第",
+        "normalized": "赛题参赛使用，请勿外传The cinema has lots of video games,bright lights, and a huge place to buycandies and snacks.ISOORE368仅供第",
+        "confidence_avg": 0.9542,
+        "confidence_min": 0.7707,
+        "character_count": 100,
+        "blocks": [
+          {
+            "text": "赛题参赛使用，请勿外传",
+            "score": 0.9912,
+            "box": [
+              782.0,
+              299.0,
+              1135.0,
+              649.0
+            ]
+          },
+          {
+            "text": "The cinema has lots of video games,",
+            "score": 0.988,
+            "box": [
+              252.0,
+              303.0,
+              893.0,
+              352.0
+            ]
+          },
+          {
+            "text": "bright lights, and a huge place to buy",
+            "score": 0.9841,
+            "box": [
+              253.0,
+              374.0,
+              891.0,
+              424.0
+            ]
+          },
+          {
+            "text": "candies and snacks.",
+            "score": 0.9668,
+            "box": [
+              258.0,
+              449.0,
+              607.0,
+              485.0
+            ]
+          },
+          {
+            "text": "ISOORE",
+            "score": 0.7707,
+            "box": [
+              547.0,
+              981.0,
+              649.0,
+              1027.0
+            ]
+          },
+          {
+            "text": "368",
+            "score": 0.9841,
+            "box": [
+              562.0,
+              1021.0,
+              656.0,
+              1090.0
+            ]
+          },
+          {
+            "text": "仅供第",
+            "score": 0.9944,
+            "box": [
+              31.0,
+              1285.0,
+              146.0,
+              1398.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.8807,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个戴绿色棒球帽的男孩在电影院街机前玩方块游戏，旁边有一个蓝色机器人。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "街机",
+            "bbox": [
+              70,
+              330,
+              660,
+              1000
+            ]
+          },
+          {
+            "name": "舞台灯架",
+            "bbox": [
+              0,
+              0,
+              810,
+              130
+            ]
+          },
+          {
+            "name": "摇杆",
+            "bbox": [
+              540,
+              700,
+              590,
+              760
+            ]
+          },
+          {
+            "name": "按钮",
+            "bbox": [
+              120,
+              760,
+              280,
+              860
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "relation": "操作",
+            "object": "街机"
+          },
+          {
+            "subject": "机器人",
+            "relation": "位于",
+            "object": "男孩右侧"
+          }
+        ],
+        "events": [
+          "男孩在玩街机游戏"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_020",
+          "name": "男孩",
+          "aliases": [],
+          "visual_instance_id": "P010_C01",
+          "appearance": "橙色卷发，戴绿色棒球帽，穿紫色格子短袖衬衫、棕色背带裤",
+          "action": "站在街机前，右手操作摇杆",
+          "emotion": "",
+          "bbox": [
+            230,
+            540,
+            620,
+            1000
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "aliases": [],
+          "visual_instance_id": "P010_C02",
+          "appearance": "蓝色圆头，头顶有天线，身体为蓝色",
+          "action": "站在男孩右侧，面向街机",
+          "emotion": "",
+          "bbox": [
+            560,
+            520,
+            810,
+            1000
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "电影院内的街机游戏区，顶部有舞台灯架，画面主体是一台街机。"
+      },
+      "narrative_order": "P010",
+      "character_image_links": [
+        {
+          "character_id": "char_020",
+          "name": "男孩",
+          "visual_instance_id": "P010_C01",
+          "bbox": [
+            230,
+            540,
+            620,
+            1000
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "visual_instance_id": "P010_C02",
+          "bbox": [
+            560,
+            520,
+            810,
+            1000
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "赛使用，请勿外传赛”纸书智伴“赛题又供第二届北京市",
+        "normalized": "赛使用，请勿外传赛”纸书智伴“赛题又供第二届北京市",
+        "confidence_avg": 0.962,
+        "confidence_min": 0.9213,
+        "character_count": 25,
+        "blocks": [
+          {
+            "text": "赛使用，请勿外传",
+            "score": 0.981,
+            "box": [
+              834.0,
+              298.0,
+              1131.0,
+              597.0
+            ]
+          },
+          {
+            "text": "赛”纸书智伴“赛题",
+            "score": 0.9838,
+            "box": [
+              583.0,
+              538.0,
+              892.0,
+              846.0
+            ]
+          },
+          {
+            "text": "又供第二届北京市",
+            "score": 0.9213,
+            "box": [
+              36.0,
+              1145.0,
+              288.0,
+              1392.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "ocr_vlm_text_mismatch"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 0.3019,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个红发男孩在舞台灯光下，一手扶着蓝色大球上的把手，另一只手指向上方；背景有一个售卖台和一名工作人员。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "蓝色大球",
+            "bbox": [
+              0,
+              570,
+              260,
+              990
+            ]
+          },
+          {
+            "name": "蓝色清洁工具",
+            "bbox": [
+              240,
+              620,
+              350,
+              760
+            ]
+          },
+          {
+            "name": "售卖台",
+            "bbox": [
+              390,
+              210,
+              610,
+              320
+            ]
+          },
+          {
+            "name": "舞台灯",
+            "bbox": [
+              0,
+              20,
+              810,
+              120
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "predicate": "扶着",
+            "object": "蓝色大球上的把手"
+          },
+          {
+            "subject": "工作人员",
+            "predicate": "站在",
+            "object": "售卖台后"
+          }
+        ],
+        "events": [
+          "男孩扶着蓝色大球上的把手并指向上方",
+          "工作人员在售卖台后"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_021",
+          "name": "未命名角色21",
+          "aliases": [],
+          "visual_instance_id": "P011_C01",
+          "appearance": "红发、穿蓝色短袖上衣、绿色短裤、黄色鞋子",
+          "action": "一手扶着蓝色大球上的把手，另一只手指向上方，迈步向前",
+          "emotion": "开心",
+          "bbox": [
+            230,
+            390,
+            520,
+            810
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_022",
+          "name": "未命名角色22",
+          "aliases": [],
+          "visual_instance_id": "P011_C02",
+          "appearance": "戴红色帽子、穿白色上衣和深色围裙",
+          "action": "站在售卖台后",
+          "emotion": "",
+          "bbox": [
+            680,
+            170,
+            740,
+            260
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "scene": {
+        "name": "室内舞台或表演场地，顶部有一排舞台灯，地面为浅色。"
+      },
+      "narrative_order": "P011",
+      "character_image_links": [
+        {
+          "character_id": "char_021",
+          "name": "未命名角色21",
+          "visual_instance_id": "P011_C01",
+          "bbox": [
+            230,
+            390,
+            520,
+            810
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_022",
+          "name": "未命名角色22",
+          "visual_instance_id": "P011_C02",
+          "bbox": [
+            680,
+            170,
+            740,
+            260
+          ],
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "请勿外传用，HPOPCORN12",
+        "normalized": "请勿外传用，HPOPCORN12",
+        "confidence_avg": 0.9124,
+        "confidence_min": 0.6429,
+        "character_count": 16,
+        "blocks": [
+          {
+            "text": "请勿外传",
+            "score": 0.9974,
+            "box": [
+              980.0,
+              304.0,
+              1127.0,
+              451.0
+            ]
+          },
+          {
+            "text": "用，",
+            "score": 0.9721,
+            "box": [
+              922.0,
+              407.0,
+              1023.0,
+              509.0
+            ]
+          },
+          {
+            "text": "H",
+            "score": 0.6429,
+            "box": [
+              210.0,
+              688.0,
+              234.0,
+              724.0
+            ]
+          },
+          {
+            "text": "POPCORN",
+            "score": 0.9507,
+            "box": [
+              177.0,
+              1373.0,
+              891.0,
+              1543.0
+            ]
+          },
+          {
+            "text": "12",
+            "score": 0.9991,
+            "box": [
+              113.0,
+              1591.0,
+              149.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "ocr_vlm_text_mismatch"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 0.5424,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面主体是一台爆米花机，透明舱内可见爆米花堆积，右侧有一条手臂伸向机器。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "爆米花机",
+            "bbox": [
+              50,
+              0,
+              700,
+              1000
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "透明舱",
+            "bbox": [
+              120,
+              280,
+              660,
+              620
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "爆米花",
+            "bbox": [
+              140,
+              480,
+              620,
+              620
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "POPCORN标牌",
+            "bbox": [
+              90,
+              760,
+              660,
+              900
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "排气管",
+            "bbox": [
+              330,
+              0,
+              560,
+              260
+            ],
+            "confidence": 0.85
+          },
+          {
+            "name": "灯",
+            "bbox": [
+              180,
+              300,
+              540,
+              380
+            ],
+            "confidence": 0.8
+          },
+          {
+            "name": "风扇",
+            "bbox": [
+              80,
+              640,
+              230,
+              760
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "relations": [
+          {
+            "subject": "人物",
+            "predicate": "伸手靠近",
+            "object": "爆米花机",
+            "confidence": 0.6
+          }
+        ],
+        "events": [],
+        "confidence": 0.75
+      },
+      "characters": [
+        {
+          "character_id": "char_023",
+          "name": "未命名角色23",
+          "aliases": [],
+          "visual_instance_id": "P012_C01",
+          "appearance": "仅见手臂与部分身体，穿红黄条纹上衣、黑色短裙、黑色高跟鞋",
+          "action": "伸手靠近爆米花机透明舱",
+          "emotion": "",
+          "bbox": [
+            560,
+            300,
+            810,
+            1000
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "scene": {
+        "name": "室内/爆米花机旁"
+      },
+      "narrative_order": "P012",
+      "character_image_links": [
+        {
+          "character_id": "char_023",
+          "name": "未命名角色23",
+          "visual_instance_id": "P012_C01",
+          "bbox": [
+            560,
+            300,
+            810,
+            1000
+          ],
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "page_no": 13,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "SUPERMANSugarIYONN1018I think the food is my favourite part of goingto the cinema.There's popcorn,chips,andsugar on everything.13",
+        "normalized": "SUPERMANSugarIYONN1018I think the food is my favourite part of goingto the cinema.There's popcorn,chips,andsugar on everything.13",
+        "confidence_avg": 0.9011,
+        "confidence_min": 0.6864,
+        "character_count": 115,
+        "blocks": [
+          {
+            "text": "SUPER",
+            "score": 0.9011,
+            "box": [
+              627.0,
+              230.0,
+              934.0,
+              426.0
+            ]
+          },
+          {
+            "text": "MAN",
+            "score": 0.9808,
+            "box": [
+              657.0,
+              317.0,
+              902.0,
+              497.0
+            ]
+          },
+          {
+            "text": "Sugar",
+            "score": 0.771,
+            "box": [
+              612.0,
+              664.0,
+              824.0,
+              791.0
+            ]
+          },
+          {
+            "text": "IYONN",
+            "score": 0.9145,
+            "box": [
+              951.0,
+              790.0,
+              1149.0,
+              880.0
+            ]
+          },
+          {
+            "text": "1018",
+            "score": 0.6864,
+            "box": [
+              730.0,
+              1061.0,
+              825.0,
+              1104.0
+            ]
+          },
+          {
+            "text": "I think the food is my favourite part of going",
+            "score": 0.9507,
+            "box": [
+              172.0,
+              1359.0,
+              919.0,
+              1410.0
+            ]
+          },
+          {
+            "text": "to the cinema.There's popcorn,chips,and",
+            "score": 0.9426,
+            "box": [
+              170.0,
+              1431.0,
+              913.0,
+              1479.0
+            ]
+          },
+          {
+            "text": "sugar on everything.",
+            "score": 0.965,
+            "box": [
+              172.0,
+              1503.0,
+              542.0,
+              1549.0
+            ]
+          },
+          {
+            "text": "13",
+            "score": 0.9981,
+            "box": [
+              1003.0,
+              1587.0,
+              1044.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9394,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一位穿红黄条纹围裙、戴红帽的女士站在影院零食柜台旁，伸手触碰墙上贴着的超人海报，海报下方有写着sugar的纸片；旁边还有钢铁侠海报，柜台上摆着爆米花和糖果。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "超人海报",
+            "bbox": [
+              430,
+              140,
+              760,
+              510
+            ],
+            "description": "白纸海报，上方写SUPER MAN，下方贴有写sugar的纸片"
+          },
+          {
+            "name": "钢铁侠海报",
+            "bbox": [
+              770,
+              260,
+              1000,
+              520
+            ],
+            "description": "红色海报，下方写IYONN"
+          },
+          {
+            "name": "爆米花桶",
+            "bbox": [
+              280,
+              590,
+              720,
+              760
+            ],
+            "description": "红白条纹纸桶，装满黄色爆米花，共三桶"
+          },
+          {
+            "name": "糖果杯",
+            "bbox": [
+              780,
+              590,
+              960,
+              760
+            ],
+            "description": "绿色杯子，装有彩色糖果"
+          },
+          {
+            "name": "柜台",
+            "bbox": [
+              180,
+              560,
+              1000,
+              980
+            ],
+            "description": "玻璃展示柜台"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "女士",
+            "relation": "伸手触碰",
+            "object": "超人海报"
+          },
+          {
+            "subject": "超人海报",
+            "relation": "贴在",
+            "object": "墙面"
+          },
+          {
+            "subject": "钢铁侠海报",
+            "relation": "贴在",
+            "object": "墙面"
+          },
+          {
+            "subject": "爆米花桶",
+            "relation": "摆放在",
+            "object": "柜台"
+          },
+          {
+            "subject": "糖果杯",
+            "relation": "摆放在",
+            "object": "柜台"
+          }
+        ],
+        "events": [
+          "女士在影院零食柜台旁伸手触碰超人海报"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_012",
+          "name": "红发女士",
+          "aliases": [],
+          "visual_instance_id": "P013_C01",
+          "appearance": "戴红色带黄边的帽子，红褐色卷发，穿白色短袖衬衫、红黄竖条纹围裙、深色裙子，脚穿深色鞋",
+          "action": "站立，右臂向前伸出触碰超人海报下方",
+          "emotion": "微笑，神情愉快",
+          "bbox": [
+            0,
+            180,
+            560,
+            980
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_024",
+          "name": "Superman",
+          "aliases": [
+            "SUPER MAN"
+          ],
+          "visual_instance_id": "P013_C02",
+          "appearance": "海报中的超级英雄形象，穿蓝色紧身衣、红色披风，胸前有S标志",
+          "action": "海报中举手示意",
+          "emotion": "",
+          "bbox": [
+            430,
+            150,
+            760,
+            500
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_025",
+          "name": "Iron Man",
+          "aliases": [
+            "IYONN"
+          ],
+          "visual_instance_id": "P013_C03",
+          "appearance": "海报中的红色与金色装甲形象",
+          "action": "",
+          "emotion": "",
+          "bbox": [
+            770,
+            260,
+            1000,
+            520
+          ],
+          "confidence": 0.85
+        }
+      ],
+      "scene": {
+        "location": "cinema snack counter",
+        "description": "浅色斑点墙面，墙上用胶带贴着两张超级英雄海报，前方是摆放爆米花和糖果的玻璃柜台。"
+      },
+      "narrative_order": "P013",
+      "character_image_links": [
+        {
+          "character_id": "char_012",
+          "name": "红发女士",
+          "visual_instance_id": "P013_C01",
+          "bbox": [
+            0,
+            180,
+            560,
+            980
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_024",
+          "name": "Superman",
+          "visual_instance_id": "P013_C02",
+          "bbox": [
+            430,
+            150,
+            760,
+            500
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_025",
+          "name": "Iron Man",
+          "visual_instance_id": "P013_C03",
+          "bbox": [
+            770,
+            260,
+            1000,
+            520
+          ],
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "page_no": 14,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "仪供第二届\"Who should buy popcorn?\" I say,interested to see if Dad getsthe hint.14",
+        "normalized": "仪供第二届\"Who should buy popcorn?\" I say,interested to see if Dad getsthe hint.14",
+        "confidence_avg": 0.9489,
+        "confidence_min": 0.8398,
+        "character_count": 66,
+        "blocks": [
+          {
+            "text": "仪供第二届",
+            "score": 0.8398,
+            "box": [
+              30.0,
+              1225.0,
+              205.0,
+              1400.0
+            ]
+          },
+          {
+            "text": "\"Who should buy popcorn?\" I say,",
+            "score": 0.9974,
+            "box": [
+              212.0,
+              1379.0,
+              798.0,
+              1435.0
+            ]
+          },
+          {
+            "text": "interested to see if Dad getsthe hint.",
+            "score": 0.9594,
+            "box": [
+              209.0,
+              1455.0,
+              847.0,
+              1495.0
+            ]
+          },
+          {
+            "text": "14",
+            "score": 0.9989,
+            "box": [
+              114.0,
+              1592.0,
+              148.0,
+              1616.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9474,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面主体是一个蓝色机器人角色，双手在胸前交握，旁边有文字对白和页码。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "机器人",
+            "bbox": [
+              100,
+              30,
+              800,
+              760
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "天线",
+            "bbox": [
+              260,
+              30,
+              450,
+              120
+            ],
+            "confidence": 0.85
+          },
+          {
+            "name": "黑色软管",
+            "bbox": [
+              120,
+              300,
+              300,
+              540
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "relations": [
+          {
+            "subject": "机器人",
+            "predicate": "双手交握",
+            "object": null,
+            "bbox": [
+              300,
+              280,
+              700,
+              520
+            ],
+            "confidence": 0.85
+          }
+        ],
+        "events": [],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_026",
+          "name": "未命名角色26",
+          "aliases": [],
+          "visual_instance_id": "P014_C01",
+          "appearance": "蓝色圆形身体，方形头部，绿色大眼，头顶有带蓝色圆球的天线，手臂有分节，身体左侧有深蓝色圆形开口和黑色软管。",
+          "action": "双手在胸前交握，头部略微倾斜。",
+          "emotion": "",
+          "bbox": [
+            100,
+            30,
+            800,
+            760
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "浅色背景的绘本书页，画面主体为蓝色机器人角色。"
+      },
+      "narrative_order": "P014",
+      "character_image_links": [
+        {
+          "character_id": "char_026",
+          "name": "未命名角色26",
+          "visual_instance_id": "P014_C01",
+          "bbox": [
+            100,
+            30,
+            800,
+            760
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 15,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "纸书智伴“赛题参赛使用，请勿外传北京市大学仅供第二111815",
+        "normalized": "纸书智伴“赛题参赛使用，请勿外传北京市大学仅供第二111815",
+        "confidence_avg": 0.9302,
+        "confidence_min": 0.7399,
+        "character_count": 31,
+        "blocks": [
+          {
+            "text": "纸书智伴“赛题参赛使用，请勿外传",
+            "score": 0.9909,
+            "box": [
+              644.0,
+              297.0,
+              1134.0,
+              784.0
+            ]
+          },
+          {
+            "text": "北京市大学",
+            "score": 0.9978,
+            "box": [
+              174.0,
+              1103.0,
+              333.0,
+              1257.0
+            ]
+          },
+          {
+            "text": "仅供第二",
+            "score": 0.9238,
+            "box": [
+              29.0,
+              1252.0,
+              181.0,
+              1401.0
+            ]
+          },
+          {
+            "text": "1118",
+            "score": 0.7399,
+            "box": [
+              540.0,
+              1548.0,
+              708.0,
+              1656.0
+            ]
+          },
+          {
+            "text": "15",
+            "score": 0.9988,
+            "box": [
+              1004.0,
+              1587.0,
+              1043.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.6552,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面中一个红发男孩双手捂嘴、表情惊讶地看向右下方一双大鞋，左侧可见蓝色背包局部。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "蓝色背包",
+            "bbox": [
+              0,
+              110,
+              230,
+              620
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "大鞋",
+            "bbox": [
+              320,
+              790,
+              800,
+              990
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "大鞋",
+            "bbox": [
+              600,
+              680,
+              800,
+              900
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "relation": "看向",
+            "object": "大鞋",
+            "confidence": 0.85
+          }
+        ],
+        "events": [
+          "男孩双手捂嘴，表情惊讶地看向右下方的大鞋"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_027",
+          "name": "未命名角色27",
+          "aliases": [],
+          "visual_instance_id": "P015_C01",
+          "appearance": "红色刺猬头，穿蓝色短袖上衣、黄色领结、绿色短裤、黄色鞋子",
+          "action": "双手捂嘴，身体前倾，看向右下方",
+          "emotion": "惊讶",
+          "bbox": [
+            100,
+            300,
+            560,
+            760
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点背景的插画场景，画面左侧有蓝色背包，右下方有一双穿棕色裤子的脚。"
+      },
+      "narrative_order": "P015",
+      "character_image_links": [
+        {
+          "character_id": "char_027",
+          "name": "未命名角色27",
+          "visual_instance_id": "P015_C01",
+          "bbox": [
+            100,
+            300,
+            560,
+            760
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 16,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "\"Kuan can buy it,\" he says, smiling.Kuan and I have saved some moneythis week for a new toy.赛题参赛使用，请勿外传仅供第二16",
+        "normalized": "\"Kuan can buy it,\" he says, smiling.Kuan and I have saved some moneythis week for a new toy.赛题参赛使用，请勿外传仅供第二16",
+        "confidence_avg": 0.9747,
+        "confidence_min": 0.951,
+        "character_count": 92,
+        "blocks": [
+          {
+            "text": "\"Kuan can buy it,\" he says, smiling.",
+            "score": 0.9856,
+            "box": [
+              223.0,
+              135.0,
+              827.0,
+              184.0
+            ]
+          },
+          {
+            "text": "Kuan and I have saved some money",
+            "score": 0.951,
+            "box": [
+              221.0,
+              205.0,
+              857.0,
+              252.0
+            ]
+          },
+          {
+            "text": "this week for a new toy.",
+            "score": 0.9695,
+            "box": [
+              219.0,
+              273.0,
+              629.0,
+              323.0
+            ]
+          },
+          {
+            "text": "赛题参赛使用，请勿外传",
+            "score": 0.9752,
+            "box": [
+              795.0,
+              300.0,
+              1133.0,
+              636.0
+            ]
+          },
+          {
+            "text": "仅供第二",
+            "score": 0.9898,
+            "box": [
+              29.0,
+              1247.0,
+              184.0,
+              1402.0
+            ]
+          },
+          {
+            "text": "16",
+            "score": 0.9771,
+            "box": [
+              111.0,
+              1588.0,
+              151.0,
+              1621.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.8608,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面中一个男孩站在一个大型蓝色机器人旁边，抬头看向机器人。页面上方有英文文字，讲述Kuan和叙述者为买新玩具存了钱。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "机器人",
+            "bbox": [
+              60,
+              370,
+              620,
+              860
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "男孩的鞋子",
+            "bbox": [
+              630,
+              790,
+              720,
+              860
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "predicate": "看向",
+            "object": "机器人",
+            "confidence": 0.9
+          },
+          {
+            "subject": "机器人",
+            "predicate": "位于",
+            "object": "男孩左侧",
+            "confidence": 0.9
+          }
+        ],
+        "events": [],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_020",
+          "name": "男孩",
+          "aliases": [],
+          "visual_instance_id": "P016_C01",
+          "appearance": "棕色刺猬头，穿蓝色短袖衬衫、绿色短裤、黄色鞋子，脖子上有黄色领结。",
+          "action": "站立，抬头看向机器人。",
+          "emotion": "微笑",
+          "bbox": [
+            620,
+            390,
+            760,
+            860
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "aliases": [],
+          "visual_instance_id": "P016_C02",
+          "appearance": "大型蓝色圆形身体，头部有天线和一只绿色眼睛，有机械臂和底座。",
+          "action": "站立，面向男孩。",
+          "emotion": "",
+          "bbox": [
+            60,
+            370,
+            620,
+            860
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "浅色背景的绘本书页，一个男孩与一个大型蓝色机器人相对而立。"
+      },
+      "narrative_order": "P016",
+      "character_image_links": [
+        {
+          "character_id": "char_020",
+          "name": "男孩",
+          "visual_instance_id": "P016_C01",
+          "bbox": [
+            620,
+            390,
+            760,
+            860
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_015",
+          "name": "机器人",
+          "visual_instance_id": "P016_C02",
+          "bbox": [
+            60,
+            370,
+            620,
+            860
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 17,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "赛题参赛使用，请勿外传仅供第二届北京市大学生”人工智能+”17",
+        "normalized": "赛题参赛使用，请勿外传仅供第二届北京市大学生”人工智能+”17",
+        "confidence_avg": 0.9482,
+        "confidence_min": 0.9211,
+        "character_count": 31,
+        "blocks": [
+          {
+            "text": "赛题参赛使用，请勿外传",
+            "score": 0.9211,
+            "box": [
+              794.0,
+              298.0,
+              1133.0,
+              635.0
+            ]
+          },
+          {
+            "text": "仅供第二届北京市大学生”人工智能+”",
+            "score": 0.9242,
+            "box": [
+              26.0,
+              883.0,
+              546.0,
+              1401.0
+            ]
+          },
+          {
+            "text": "17",
+            "score": 0.9993,
+            "box": [
+              1007.0,
+              1594.0,
+              1038.0,
+              1618.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "ocr_vlm_text_mismatch"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 0.4062,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一名红棕色卷发、戴眼镜的男孩弯腰前倾，右手食指指向自己脸部，左手扶在腰后，面带笑容。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "眼镜",
+            "bbox": [
+              140,
+              330,
+              210,
+              380
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "绿色外套",
+            "bbox": [
+              200,
+              260,
+              690,
+              500
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "红棕色长裤",
+            "bbox": [
+              470,
+              370,
+              760,
+              830
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "运动鞋",
+            "bbox": [
+              390,
+              760,
+              790,
+              870
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "predicate": "穿着",
+            "object": "绿色外套",
+            "confidence": 0.95
+          },
+          {
+            "subject": "男孩",
+            "predicate": "穿着",
+            "object": "红棕色长裤",
+            "confidence": 0.95
+          },
+          {
+            "subject": "男孩",
+            "predicate": "穿着",
+            "object": "运动鞋",
+            "confidence": 0.95
+          },
+          {
+            "subject": "男孩",
+            "predicate": "佩戴",
+            "object": "眼镜",
+            "confidence": 0.9
+          }
+        ],
+        "events": [
+          {
+            "description": "男孩弯腰前倾，用手指指向自己脸部。",
+            "confidence": 0.9
+          }
+        ],
+        "confidence": 0.92
+      },
+      "characters": [
+        {
+          "character_id": "char_028",
+          "name": "未命名角色28",
+          "aliases": [],
+          "visual_instance_id": "P017_C01",
+          "appearance": "红棕色卷发，戴圆框眼镜，穿绿色外套、浅蓝色内搭、红棕色长裤、白色灰头运动鞋。",
+          "action": "弯腰前倾，右手食指指向自己脸部，左手扶在腰后。",
+          "emotion": "开心",
+          "bbox": [
+            70,
+            250,
+            790,
+            870
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点纹理的空白背景，人物脚下有灰色阴影。"
+      },
+      "narrative_order": "P017",
+      "character_image_links": [
+        {
+          "character_id": "char_028",
+          "name": "未命名角色28",
+          "visual_instance_id": "P017_C01",
+          "bbox": [
+            70,
+            250,
+            790,
+            870
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 18,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Still,snacks would be nice.Kuan and I decide to use our moneyand buy some snacks before the film begins.“赛题参赛使用，请勿外传V仅供第二届北京市大学18",
+        "normalized": "Still,snacks would be nice.Kuan and I decide to use our moneyand buy some snacks before the film begins.“赛题参赛使用，请勿外传V仅供第二届北京市大学18",
+        "confidence_avg": 0.9225,
+        "confidence_min": 0.6541,
+        "character_count": 112,
+        "blocks": [
+          {
+            "text": "Still,snacks would be nice.",
+            "score": 0.9267,
+            "box": [
+              177.0,
+              136.0,
+              641.0,
+              181.0
+            ]
+          },
+          {
+            "text": "Kuan and I decide to use our money",
+            "score": 0.9656,
+            "box": [
+              173.0,
+              205.0,
+              806.0,
+              253.0
+            ]
+          },
+          {
+            "text": "and buy some snacks before the film begins.",
+            "score": 0.9817,
+            "box": [
+              174.0,
+              276.0,
+              948.0,
+              321.0
+            ]
+          },
+          {
+            "text": "“赛题参赛使用，请勿外传",
+            "score": 0.9684,
+            "box": [
+              779.0,
+              299.0,
+              1134.0,
+              652.0
+            ]
+          },
+          {
+            "text": "V",
+            "score": 0.6541,
+            "box": [
+              573.0,
+              971.0,
+              646.0,
+              1021.0
+            ]
+          },
+          {
+            "text": "仅供第二届北京市大学",
+            "score": 0.963,
+            "box": [
+              23.0,
+              1085.0,
+              347.0,
+              1403.0
+            ]
+          },
+          {
+            "text": "18",
+            "score": 0.9979,
+            "box": [
+              110.0,
+              1588.0,
+              150.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.887,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面展示一只蓝色手掌托着纸币和硬币，上方有叙述文字，说明叙述者和Kuan决定在看电影前用钱买零食。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "纸币",
+            "description": "绿色纸币，上面可见数字2和花纹",
+            "bbox": [
+              350,
+              390,
+              700,
+              660
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "硬币",
+            "description": "两枚橙黄色硬币，表面有图案",
+            "bbox": [
+              430,
+              460,
+              640,
+              570
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "手掌",
+            "description": "蓝色手掌托着钱币",
+            "bbox": [
+              180,
+              330,
+              790,
+              790
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "蓝色手掌",
+            "relation": "托着",
+            "object": "纸币和硬币"
+          }
+        ],
+        "events": [
+          "叙述者和Kuan决定在看电影前用钱买零食"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_029",
+          "name": "未命名角色29",
+          "aliases": [],
+          "visual_instance_id": "P018_C01",
+          "appearance": "蓝色手掌，手指圆润，手腕处有灰色袖口",
+          "action": "托着纸币和硬币",
+          "emotion": "",
+          "bbox": [
+            0,
+            330,
+            790,
+            790
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "绘本书页，浅色纹理背景，画面主体为一只蓝色手掌托着钱币，上方为叙述文字。"
+      },
+      "narrative_order": "P018",
+      "character_image_links": [
+        {
+          "character_id": "char_029",
+          "name": "未命名角色29",
+          "visual_instance_id": "P018_C01",
+          "bbox": [
+            0,
+            330,
+            790,
+            790
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 19,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "传赛题大赛”纸书智伴仅供第二届北京市19",
+        "normalized": "传赛题大赛”纸书智伴仅供第二届北京市19",
+        "confidence_avg": 0.8731,
+        "confidence_min": 0.6284,
+        "character_count": 20,
+        "blocks": [
+          {
+            "text": "传",
+            "score": 0.6284,
+            "box": [
+              1060.0,
+              315.0,
+              1116.0,
+              366.0
+            ]
+          },
+          {
+            "text": "赛题",
+            "score": 0.7757,
+            "box": [
+              794.0,
+              564.0,
+              869.0,
+              636.0
+            ]
+          },
+          {
+            "text": "大赛”纸书智伴",
+            "score": 0.9759,
+            "box": [
+              565.0,
+              627.0,
+              806.0,
+              863.0
+            ]
+          },
+          {
+            "text": "仅供第二届北京市",
+            "score": 0.9883,
+            "box": [
+              29.0,
+              1141.0,
+              294.0,
+              1399.0
+            ]
+          },
+          {
+            "text": "19",
+            "score": 0.9971,
+            "box": [
+              1003.0,
+              1587.0,
+              1043.0,
+              1622.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.7692,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一只橙色的手从画面右侧伸出，掌心托着三枚金币和一张绿色纸币，背景为浅色纹理纸面，画面带有斜向水印文字和页码19。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "金币",
+            "description": "三枚圆形金币，表面有红色图案或文字",
+            "bbox": [
+              180,
+              420,
+              380,
+              650
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "纸币",
+            "description": "绿色纸币，上面放有金币",
+            "bbox": [
+              150,
+              400,
+              440,
+              680
+            ],
+            "confidence": 0.85
+          }
+        ],
+        "relations": [
+          {
+            "subject": "手",
+            "relation": "托着",
+            "object": "金币和纸币",
+            "confidence": 0.9
+          }
+        ],
+        "events": [],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_030",
+          "name": "未命名角色30",
+          "aliases": [],
+          "visual_instance_id": "P019_C01",
+          "appearance": "橙色的手臂和手掌，手指张开，掌心向上",
+          "action": "托着金币和纸币",
+          "emotion": "",
+          "bbox": [
+            100,
+            200,
+            800,
+            700
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "浅色带斑点纹理的纸面背景，手从右侧伸入画面中央，掌心向上托着钱币。"
+      },
+      "narrative_order": "P019",
+      "character_image_links": [
+        {
+          "character_id": "char_030",
+          "name": "未命名角色30",
+          "visual_instance_id": "P019_C01",
+          "bbox": [
+            100,
+            200,
+            800,
+            700
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 20,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "使用，请勿外传We bring our snacks to the cinema,settle into our seats, the lights go dark,the crowd gets quiet, and the film comes赛”纸书智伴on the screen.20",
+        "normalized": "使用，请勿外传We bring our snacks to the cinema,settle into our seats, the lights go dark,the crowd gets quiet, and the film comes赛”纸书智伴on the screen.20",
+        "confidence_avg": 0.9648,
+        "confidence_min": 0.9372,
+        "character_count": 123,
+        "blocks": [
+          {
+            "text": "使用，请勿外传",
+            "score": 0.9894,
+            "box": [
+              881.0,
+              299.0,
+              1132.0,
+              547.0
+            ]
+          },
+          {
+            "text": "We bring our snacks to the cinema,",
+            "score": 0.9681,
+            "box": [
+              234.0,
+              430.0,
+              847.0,
+              476.0
+            ]
+          },
+          {
+            "text": "settle into our seats, the lights go dark,",
+            "score": 0.942,
+            "box": [
+              235.0,
+              503.0,
+              899.0,
+              544.0
+            ]
+          },
+          {
+            "text": "the crowd gets quiet, and the film comes",
+            "score": 0.9479,
+            "box": [
+              235.0,
+              570.0,
+              937.0,
+              614.0
+            ]
+          },
+          {
+            "text": "赛”纸书智伴",
+            "score": 0.9372,
+            "box": [
+              591.0,
+              628.0,
+              801.0,
+              840.0
+            ]
+          },
+          {
+            "text": "on the screen.",
+            "score": 0.9698,
+            "box": [
+              234.0,
+              642.0,
+              485.0,
+              681.0
+            ]
+          },
+          {
+            "text": "20",
+            "score": 0.9994,
+            "box": [
+              108.0,
+              1588.0,
+              150.0,
+              1621.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.8919,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面为绘本第20页，上方为浅色背景上的英文正文，下方为深色剪影，表现一排观众坐在电影院座位上，部分人手持零食或举起手臂。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "电影院座位",
+            "bbox": [
+              55,
+              620,
+              795,
+              700
+            ],
+            "confidence": 0.6
+          },
+          {
+            "name": "零食",
+            "bbox": [
+              110,
+              590,
+              160,
+              640
+            ],
+            "confidence": 0.35
+          },
+          {
+            "name": "电影银幕",
+            "bbox": null,
+            "confidence": 0.2
+          }
+        ],
+        "relations": [
+          {
+            "subject": "观众",
+            "predicate": "坐在",
+            "object": "电影院座位",
+            "confidence": 0.7
+          },
+          {
+            "subject": "部分观众",
+            "predicate": "手持",
+            "object": "零食",
+            "confidence": 0.35
+          }
+        ],
+        "events": [
+          "观众带着零食进入电影院",
+          "观众在座位上坐好",
+          "灯光变暗",
+          "人群安静下来",
+          "电影在银幕上开始放映"
+        ],
+        "confidence": 0.7
+      },
+      "characters": [
+        {
+          "character_id": "char_031",
+          "name": "未命名角色31",
+          "aliases": [],
+          "visual_instance_id": "P020_C01",
+          "appearance": "深色剪影，成排坐在座位上，部分人头部或手部轮廓可见，有人手持零食或举起手臂。",
+          "action": "坐在电影院座位上，部分人手持零食或举起手臂。",
+          "emotion": "",
+          "bbox": [
+            55,
+            570,
+            795,
+            700
+          ],
+          "confidence": 0.72
+        }
+      ],
+      "scene": {
+        "name": "电影院观众席，灯光变暗，观众成排就座，画面以剪影呈现。"
+      },
+      "narrative_order": "P020",
+      "character_image_links": [
+        {
+          "character_id": "char_031",
+          "name": "未命名角色31",
+          "visual_instance_id": "P020_C01",
+          "bbox": [
+            55,
+            570,
+            795,
+            700
+          ],
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "page_no": 21,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "21",
+        "normalized": "21",
+        "confidence_avg": 0.9986,
+        "confidence_min": 0.9986,
+        "character_count": 2,
+        "blocks": [
+          {
+            "text": "21",
+            "score": 0.9986,
+            "box": [
+              998.0,
+              1584.0,
+              1045.0,
+              1626.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "very_short_text"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 1.0,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "深蓝色纹理背景上，一道白色三角形光束横贯画面，下方是一排深色剪影人物，似坐在长椅或车厢中。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "白色三角形光带",
+            "bbox": [
+              0,
+              180,
+              804,
+              430
+            ],
+            "confidence": 0.8
+          },
+          {
+            "name": "页码圆标",
+            "bbox": [
+              690,
+              895,
+              740,
+              940
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "剪影人物",
+            "relation": "位于",
+            "object": "白色三角形光带下方",
+            "confidence": 0.7
+          }
+        ],
+        "events": [],
+        "confidence": 0.6
+      },
+      "characters": [
+        {
+          "character_id": "char_032",
+          "name": "未命名角色32",
+          "aliases": [],
+          "visual_instance_id": "P021_C01",
+          "appearance": "深色剪影，部分人物戴帽或头部有轮廓特征",
+          "action": "坐成一排",
+          "emotion": "",
+          "bbox": [
+            0,
+            555,
+            804,
+            700
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "scene": {
+        "name": "深蓝色带纹理的背景，白色三角形光带横穿画面中部，下方为深色剪影人群排成一列。"
+      },
+      "narrative_order": "P021",
+      "character_image_links": [
+        {
+          "character_id": "char_032",
+          "name": "未命名角色32",
+          "visual_instance_id": "P021_C01",
+          "bbox": [
+            0,
+            555,
+            804,
+            700
+          ],
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "page_no": 22,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "PO22",
+        "normalized": "PO22",
+        "confidence_avg": 0.8895,
+        "confidence_min": 0.7797,
+        "character_count": 4,
+        "blocks": [
+          {
+            "text": "PO",
+            "score": 0.7797,
+            "box": [
+              440.0,
+              1346.0,
+              639.0,
+              1551.0
+            ]
+          },
+          {
+            "text": "22",
+            "score": 0.9994,
+            "box": [
+              108.0,
+              1586.0,
+              151.0,
+              1623.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "ocr_vlm_text_mismatch"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 0.5333,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个棕色刺猬头男孩抱着爆米花桶，一手拿着爆米花放入口中，表情紧张或惊讶。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "爆米花桶",
+            "bbox": [
+              300,
+              720,
+              620,
+              980
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "爆米花",
+            "bbox": [
+              350,
+              730,
+              560,
+              800
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "黄色蝴蝶结",
+            "bbox": [
+              430,
+              600,
+              590,
+              700
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "predicate": "抱着",
+            "object": "爆米花桶",
+            "confidence": 0.95
+          },
+          {
+            "subject": "男孩",
+            "predicate": "吃",
+            "object": "爆米花",
+            "confidence": 0.9
+          }
+        ],
+        "events": [
+          "男孩抱着爆米花桶吃爆米花"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_033",
+          "name": "未命名角色33",
+          "aliases": [],
+          "visual_instance_id": "P022_C01",
+          "appearance": "棕色刺猬头，大眼睛，穿蓝色短袖T恤，领口有黄色蝴蝶结，脸颊有红晕",
+          "action": "一手拿着爆米花放入口中，另一手抱着爆米花桶",
+          "emotion": "紧张、惊讶",
+          "bbox": [
+            140,
+            120,
+            700,
+            980
+          ],
+          "confidence": 0.95
+        }
+      ],
+      "scene": {
+        "name": "红色木质纹理背景前，男孩抱着爆米花桶吃爆米花。"
+      },
+      "narrative_order": "P022",
+      "character_image_links": [
+        {
+          "character_id": "char_033",
+          "name": "未命名角色33",
+          "visual_instance_id": "P022_C01",
+          "bbox": [
+            140,
+            120,
+            700,
+            980
+          ],
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "page_no": 23,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0023.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "I always get a little nervous before the film starts.I hope it's interesting.Iat leasthope I won't bebored!23",
+        "normalized": "I always get a little nervous before the film starts.I hope it's interesting.Iat leasthope I won't bebored!23",
+        "confidence_avg": 0.9592,
+        "confidence_min": 0.9288,
+        "character_count": 93,
+        "blocks": [
+          {
+            "text": "I always get a little nervous before the film starts.",
+            "score": 0.9526,
+            "box": [
+              188.0,
+              1115.0,
+              1036.0,
+              1157.0
+            ]
+          },
+          {
+            "text": "I hope it's interesting.",
+            "score": 0.9557,
+            "box": [
+              187.0,
+              1184.0,
+              553.0,
+              1228.0
+            ]
+          },
+          {
+            "text": "Iat leasthope I won't bebored!",
+            "score": 0.9288,
+            "box": [
+              187.0,
+              1255.0,
+              732.0,
+              1294.0
+            ]
+          },
+          {
+            "text": "23",
+            "score": 0.9997,
+            "box": [
+              1002.0,
+              1587.0,
+              1044.0,
+              1619.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9732,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面以深色背景和红色侧边构成，中央有一个发光的方形小屏幕，下方有三条白色文字条，底部有一个灰色矩形区域，右下角有页码23。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "发光方形屏幕",
+            "description": "位于画面上方中央，发出黄白色光。",
+            "bbox": [
+              500,
+              100,
+              600,
+              200
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "白色文字条",
+            "description": "三条白色条带，上面有黑色文字。",
+            "bbox": [
+              100,
+              780,
+              700,
+              950
+            ],
+            "confidence": 0.95
+          },
+          {
+            "name": "灰色矩形区域",
+            "description": "位于画面底部中央，灰色矩形。",
+            "bbox": [
+              150,
+              1000,
+              500,
+              1200
+            ],
+            "confidence": 0.9
+          },
+          {
+            "name": "页码",
+            "description": "右下角圆形内的数字23。",
+            "bbox": [
+              680,
+              1100,
+              720,
+              1150
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "relations": [],
+        "events": [],
+        "confidence": 0.85
+      },
+      "characters": [],
+      "scene": {
+        "description": "深色背景，左侧有红色垂直区域，中央有发光方形屏幕，下方有白色文字条和灰色矩形区域。",
+        "lighting": "暗背景中有一处发光方形屏幕",
+        "bbox": [
+          0,
+          0,
+          800,
+          1200
+        ]
+      },
+      "narrative_order": "P023",
+      "character_image_links": []
+    },
+    {
+      "page_no": 24,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0024.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Thisfilm has cars that talk,my favourite actor,and a car thatknowskarate.In otherwordsit has all of the parts of a great film.24",
+        "normalized": "Thisfilm has cars that talk,my favourite actor,and a car thatknowskarate.In otherwordsit has all of the parts of a great film.24",
+        "confidence_avg": 0.9523,
+        "confidence_min": 0.9071,
+        "character_count": 109,
+        "blocks": [
+          {
+            "text": "Thisfilm has cars that talk,my favourite actor,",
+            "score": 0.9071,
+            "box": [
+              155.0,
+              1261.0,
+              943.0,
+              1302.0
+            ]
+          },
+          {
+            "text": "and a car thatknowskarate.In otherwords",
+            "score": 0.9585,
+            "box": [
+              153.0,
+              1333.0,
+              906.0,
+              1369.0
+            ]
+          },
+          {
+            "text": "it has all of the parts of a great film.",
+            "score": 0.9435,
+            "box": [
+              151.0,
+              1399.0,
+              787.0,
+              1443.0
+            ]
+          },
+          {
+            "text": "24",
+            "score": 0.9999,
+            "box": [
+              109.0,
+              1587.0,
+              149.0,
+              1619.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9624,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面呈现电影院场景：前景是两排橙色座椅，背景银幕上放映一辆紫色拟人化汽车，画面下方有白色文字条叙述电影内容，左下角有页码24。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "橙色电影院座椅",
+            "bbox": [
+              40,
+              500,
+              430,
+              980
+            ]
+          },
+          {
+            "name": "橙色电影院座椅",
+            "bbox": [
+              640,
+              500,
+              800,
+              980
+            ]
+          },
+          {
+            "name": "银幕",
+            "bbox": [
+              240,
+              120,
+              800,
+              500
+            ]
+          },
+          {
+            "name": "建筑背景（银幕内）",
+            "bbox": [
+              240,
+              120,
+              800,
+              300
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "紫色汽车",
+            "predicate": "出现在",
+            "object": "银幕画面中"
+          }
+        ],
+        "events": [
+          "电影院放映一部关于会说话汽车的电影"
+        ],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_034",
+          "name": "紫色汽车",
+          "aliases": [],
+          "visual_instance_id": "P024_C01",
+          "appearance": "紫色车身、圆形大灯状眼睛、白色轮毂、车头有格栅",
+          "action": "停在银幕画面中，面向右侧",
+          "emotion": "",
+          "bbox": [
+            300,
+            230,
+            800,
+            480
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "电影院/放映厅，前景为橙色座椅，背景为银幕画面"
+      },
+      "narrative_order": "P024",
+      "character_image_links": [
+        {
+          "character_id": "char_034",
+          "name": "紫色汽车",
+          "visual_instance_id": "P024_C01",
+          "bbox": [
+            300,
+            230,
+            800,
+            480
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 25,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0025.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "KARATECARFU25",
+        "normalized": "KARATECARFU25",
+        "confidence_avg": 0.9582,
+        "confidence_min": 0.8917,
+        "character_count": 13,
+        "blocks": [
+          {
+            "text": "KARATE",
+            "score": 0.9837,
+            "box": [
+              363.0,
+              192.0,
+              769.0,
+              388.0
+            ]
+          },
+          {
+            "text": "CARFU",
+            "score": 0.8917,
+            "box": [
+              674.0,
+              438.0,
+              792.0,
+              492.0
+            ]
+          },
+          {
+            "text": "25",
+            "score": 0.9991,
+            "box": [
+              998.0,
+              1583.0,
+              1046.0,
+              1623.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9286,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "夜间场景中，一辆紫色汽车停在带有“KARATE CARFU”招牌的建筑旁，前景是红色座椅靠背。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "招牌",
+            "bbox": [
+              230,
+              120,
+              750,
+              400
+            ]
+          },
+          {
+            "name": "红色座椅",
+            "bbox": [
+              0,
+              480,
+              800,
+              1000
+            ]
+          },
+          {
+            "name": "建筑",
+            "bbox": [
+              0,
+              100,
+              750,
+              480
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "紫色汽车",
+            "predicate": "停在",
+            "object": "建筑旁"
+          }
+        ],
+        "events": [],
+        "confidence": 0.75
+      },
+      "characters": [
+        {
+          "character_id": "char_035",
+          "name": "未命名角色35",
+          "aliases": [],
+          "visual_instance_id": "P025_C01",
+          "appearance": "紫色汽车，前脸有牙齿状格栅，圆形车灯",
+          "action": "停放",
+          "emotion": "",
+          "bbox": [
+            0,
+            290,
+            210,
+            480
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "scene": {
+        "name": "夜间，建筑外墙与招牌，前景为红色座椅"
+      },
+      "narrative_order": "P025",
+      "character_image_links": [
+        {
+          "character_id": "char_035",
+          "name": "未命名角色35",
+          "visual_instance_id": "P025_C01",
+          "bbox": [
+            0,
+            290,
+            210,
+            480
+          ],
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "page_no": 26,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "26",
+        "normalized": "26",
+        "confidence_avg": 0.9992,
+        "confidence_min": 0.9992,
+        "character_count": 2,
+        "blocks": [
+          {
+            "text": "26",
+            "score": 0.9992,
+            "box": [
+              109.0,
+              1588.0,
+              150.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [
+          "very_short_text"
+        ],
+        "review_status": "needs_human_review",
+        "vlm_text_similarity": 1.0,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个穿条纹睡衣的男孩在餐桌旁举起蓝色玩具车，一只白底黑斑狗前爪搭在桌边抬头看；桌旁一位戴眼镜的成年男性一手扶额，面前摊着报纸，桌上有早餐食物。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "蓝色玩具车",
+            "bbox": [
+              100,
+              330,
+              280,
+              430
+            ]
+          },
+          {
+            "name": "报纸",
+            "bbox": [
+              700,
+              380,
+              810,
+              480
+            ]
+          },
+          {
+            "name": "吊灯",
+            "bbox": [
+              720,
+              0,
+              950,
+              150
+            ]
+          },
+          {
+            "name": "木门",
+            "bbox": [
+              220,
+              140,
+              560,
+              520
+            ]
+          },
+          {
+            "name": "餐桌",
+            "bbox": [
+              300,
+              430,
+              810,
+              900
+            ]
+          },
+          {
+            "name": "椅子",
+            "bbox": [
+              0,
+              480,
+              180,
+              900
+            ]
+          },
+          {
+            "name": "椅子",
+            "bbox": [
+              650,
+              620,
+              810,
+              990
+            ]
+          },
+          {
+            "name": "杯子",
+            "bbox": [
+              620,
+              440,
+              700,
+              500
+            ]
+          },
+          {
+            "name": "杯子",
+            "bbox": [
+              620,
+              630,
+              700,
+              690
+            ]
+          },
+          {
+            "name": "盘子",
+            "bbox": [
+              600,
+              500,
+              760,
+              580
+            ]
+          },
+          {
+            "name": "盘子",
+            "bbox": [
+              780,
+              470,
+              810,
+              560
+            ]
+          },
+          {
+            "name": "烤鸡",
+            "bbox": [
+              820,
+              470,
+              990,
+              560
+            ]
+          },
+          {
+            "name": "玻璃杯",
+            "bbox": [
+              470,
+              520,
+              520,
+              600
+            ]
+          },
+          {
+            "name": "勺子",
+            "bbox": [
+              540,
+              470,
+              590,
+              520
+            ]
+          },
+          {
+            "name": "勺子",
+            "bbox": [
+              540,
+              560,
+              590,
+              610
+            ]
+          },
+          {
+            "name": "拖鞋",
+            "bbox": [
+              400,
+              780,
+              500,
+              860
+            ]
+          },
+          {
+            "name": "拖鞋",
+            "bbox": [
+              400,
+              880,
+              540,
+              960
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "男孩",
+            "relation": "坐在",
+            "object": "椅子"
+          },
+          {
+            "subject": "男孩",
+            "relation": "举起",
+            "object": "蓝色玩具车"
+          },
+          {
+            "subject": "狗",
+            "relation": "靠近",
+            "object": "餐桌"
+          },
+          {
+            "subject": "成年男性",
+            "relation": "坐在",
+            "object": "餐桌旁"
+          },
+          {
+            "subject": "成年男性",
+            "relation": "阅读",
+            "object": "报纸"
+          }
+        ],
+        "events": [
+          "男孩在餐桌旁举起玩具车",
+          "狗趴在桌边看向桌面",
+          "成年男性扶额看报纸"
+        ],
+        "confidence": 0.85
+      },
+      "characters": [
+        {
+          "character_id": "char_036",
+          "name": "未命名角色36",
+          "aliases": [],
+          "visual_instance_id": "P026_C01",
+          "appearance": "男孩，黄黑条纹长袖睡衣，头发竖起，脚穿黄底橙纹拖鞋",
+          "action": "双手举起蓝色玩具车",
+          "emotion": "兴奋/调皮",
+          "bbox": [
+            120,
+            330,
+            330,
+            760
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_037",
+          "name": "未命名角色37",
+          "aliases": [],
+          "visual_instance_id": "P026_C02",
+          "appearance": "成年男性，红棕色卷发，戴眼镜，绿色带黄点睡衣",
+          "action": "一手扶额，面前摊着报纸",
+          "emotion": "无奈/疲惫",
+          "bbox": [
+            370,
+            210,
+            810,
+            520
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_038",
+          "name": "未命名角色38",
+          "aliases": [],
+          "visual_instance_id": "P026_C03",
+          "appearance": "白底黑斑狗",
+          "action": "前爪搭在桌边，抬头伸舌",
+          "emotion": "期待",
+          "bbox": [
+            40,
+            600,
+            460,
+            990
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "室内餐厅，木门、吊灯、餐桌与椅子，桌上有食物和餐具。"
+      },
+      "narrative_order": "P026",
+      "character_image_links": [
+        {
+          "character_id": "char_036",
+          "name": "未命名角色36",
+          "visual_instance_id": "P026_C01",
+          "bbox": [
+            120,
+            330,
+            330,
+            760
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_037",
+          "name": "未命名角色37",
+          "visual_instance_id": "P026_C02",
+          "bbox": [
+            370,
+            210,
+            810,
+            520
+          ],
+          "confidence": 0.9
+        },
+        {
+          "character_id": "char_038",
+          "name": "未命名角色38",
+          "visual_instance_id": "P026_C03",
+          "bbox": [
+            40,
+            600,
+            460,
+            990
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 27,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Kuan and I are laughing out loud!We have got to see it again.We'll be talking about the filmat thedinner tablefora week.27",
+        "normalized": "Kuan and I are laughing out loud!We have got to see it again.We'll be talking about the filmat thedinner tablefora week.27",
+        "confidence_avg": 0.9615,
+        "confidence_min": 0.9338,
+        "character_count": 102,
+        "blocks": [
+          {
+            "text": "Kuan and I are laughing out loud!",
+            "score": 0.965,
+            "box": [
+              300.0,
+              1104.0,
+              877.0,
+              1149.0
+            ]
+          },
+          {
+            "text": "We have got to see it again.",
+            "score": 0.9583,
+            "box": [
+              301.0,
+              1172.0,
+              786.0,
+              1220.0
+            ]
+          },
+          {
+            "text": "We'll be talking about the film",
+            "score": 0.9512,
+            "box": [
+              298.0,
+              1241.0,
+              814.0,
+              1289.0
+            ]
+          },
+          {
+            "text": "at thedinner tablefora week.",
+            "score": 0.9338,
+            "box": [
+              304.0,
+              1318.0,
+              812.0,
+              1351.0
+            ]
+          },
+          {
+            "text": "27",
+            "score": 0.9991,
+            "box": [
+              1002.0,
+              1587.0,
+              1040.0,
+              1620.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9721,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "一个女孩和一个蓝色机器人坐在餐桌旁，桌上有汤碗和餐具，画面下方有叙述文字，讲述他们因电影而大笑并打算再看一次。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "汤碗",
+            "bbox": [
+              330,
+              480,
+              680,
+              650
+            ]
+          },
+          {
+            "name": "报纸",
+            "bbox": [
+              0,
+              300,
+              220,
+              500
+            ]
+          },
+          {
+            "name": "餐具",
+            "bbox": [
+              0,
+              480,
+              120,
+              700
+            ]
+          },
+          {
+            "name": "餐桌",
+            "bbox": [
+              0,
+              480,
+              700,
+              900
+            ]
+          },
+          {
+            "name": "楼梯栏杆",
+            "bbox": [
+              200,
+              0,
+              800,
+              200
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "subject": "女孩",
+            "relation": "坐在",
+            "object": "餐桌旁"
+          },
+          {
+            "subject": "Kuan",
+            "relation": "坐在",
+            "object": "餐桌旁"
+          },
+          {
+            "subject": "Kuan",
+            "relation": "拿着",
+            "object": "报纸"
+          }
+        ],
+        "events": [
+          "女孩和Kuan在餐桌旁大笑",
+          "他们计划再看一次电影",
+          "他们将在餐桌上讨论电影一周"
+        ],
+        "confidence": 0.9
+      },
+      "characters": [
+        {
+          "character_id": "char_013",
+          "name": "小女孩",
+          "aliases": [],
+          "visual_instance_id": "P027_C01",
+          "appearance": "棕色长发，绿色连衣裙，白色领子",
+          "action": "坐在桌旁，微笑看向机器人",
+          "emotion": "开心",
+          "bbox": [
+            520,
+            140,
+            810,
+            980
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_014",
+          "name": "Kuan",
+          "aliases": [],
+          "visual_instance_id": "P027_C02",
+          "appearance": "蓝色机器人，方形头部，绿色眼睛，机械手臂",
+          "action": "坐在桌旁，手持报纸，另一只手放在桌上",
+          "emotion": "开心",
+          "bbox": [
+            120,
+            150,
+            620,
+            900
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "scene": {
+        "name": "室内餐桌旁，背景有木质楼梯栏杆，桌上有食物和餐具。"
+      },
+      "narrative_order": "P027",
+      "character_image_links": [
+        {
+          "character_id": "char_013",
+          "name": "小女孩",
+          "visual_instance_id": "P027_C01",
+          "bbox": [
+            520,
+            140,
+            810,
+            980
+          ],
+          "confidence": 0.95
+        },
+        {
+          "character_id": "char_014",
+          "name": "Kuan",
+          "visual_instance_id": "P027_C02",
+          "bbox": [
+            120,
+            150,
+            620,
+            900
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "page_no": 28,
+      "image_path": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg",
+      "source_kind": "official_pdf",
+      "hotspots": [],
+      "text": {
+        "raw": "Dad will not be. He's snoring.28",
+        "normalized": "Dad will not be. He's snoring.28",
+        "confidence_avg": 0.9938,
+        "confidence_min": 0.988,
+        "character_count": 27,
+        "blocks": [
+          {
+            "text": "Dad will not be. He's snoring.",
+            "score": 0.988,
+            "box": [
+              207.0,
+              539.0,
+              710.0,
+              590.0
+            ]
+          },
+          {
+            "text": "28",
+            "score": 0.9996,
+            "box": [
+              107.0,
+              1586.0,
+              152.0,
+              1622.0
+            ]
+          }
+        ],
+        "quality_flags": [],
+        "review_status": "auto_pass",
+        "vlm_text_similarity": 0.9846,
+        "normalization_source": "rapidocr"
+      },
+      "visual_content": {
+        "summary": "画面右侧可见一个人物的局部（红发、绿色衣袖、棕色包），左侧为深色背景，画面中央有英文文字，左下角有页码28。",
+        "action": "",
+        "emotion": "",
+        "objects": [
+          {
+            "name": "棕色包/物体",
+            "bbox": [
+              580,
+              520,
+              800,
+              800
+            ],
+            "confidence": 0.5
+          },
+          {
+            "name": "页码标签",
+            "bbox": [
+              70,
+              730,
+              110,
+              770
+            ],
+            "confidence": 0.9
+          }
+        ],
+        "relations": [],
+        "events": [],
+        "confidence": 0.6
+      },
+      "characters": [
+        {
+          "character_id": "char_039",
+          "name": "未命名角色39",
+          "aliases": [],
+          "visual_instance_id": "P028_C01",
+          "appearance": "红发，穿绿色长袖衣物，手臂旁有棕色包或物体",
+          "action": "站立，手臂下垂",
+          "emotion": "",
+          "bbox": [
+            470,
+            0,
+            800,
+            800
+          ],
+          "confidence": 0.6
+        }
+      ],
+      "scene": {
+        "description": "深色纯色背景，右侧为人物局部特写，无明确环境细节",
+        "lighting": null,
+        "location": null
+      },
+      "narrative_order": "P028",
+      "character_image_links": [
+        {
+          "character_id": "char_039",
+          "name": "未命名角色39",
+          "visual_instance_id": "P028_C01",
+          "bbox": [
+            470,
+            0,
+            800,
+            800
+          ],
+          "confidence": 0.6
+        }
+      ]
+    }
+  ],
+  "story": {
+    "sequence": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P028"
+    ],
+    "characters": [
+      {
+        "character_id": "char_001",
+        "canonical_name": "未命名角色1",
+        "aliases": [],
+        "appearance": "画面下方中央有深色竖直轮廓，似人物剪影或阴影，细节不可辨。",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "character_id": "char_002",
+        "canonical_name": "年轻男子",
+        "aliases": [],
+        "appearance": "黑色短发，穿黄色长袖上衣，手持两根木棍（双节棍）",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "character_id": "char_003",
+        "canonical_name": "Charlie",
+        "aliases": [
+          "卓别林"
+        ],
+        "appearance": "戴黑色圆顶礼帽，留小胡子，穿深色西装外套、条纹裤，手持手杖",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "character_id": "char_004",
+        "canonical_name": "Chaplin",
+        "aliases": [
+          "ie Chaplin"
+        ],
+        "appearance": "黑白人物，戴礼帽，穿西装外套、条纹裤，手持手杖",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "character_id": "char_005",
+        "canonical_name": "Cars角色（红色赛车）",
+        "aliases": [],
+        "appearance": "红色赛车，挡风玻璃上有眼睛，车身有黄色贴纸",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "character_id": "char_006",
+        "canonical_name": "未命名角色6",
+        "aliases": [],
+        "appearance": "红发男孩，穿紫色短袖上衣、绿色短裤、黄色鞋子，领口有黄色蝴蝶结。",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "character_id": "char_007",
+        "canonical_name": "未命名角色7",
+        "aliases": [],
+        "appearance": "红发女子，戴绿色发带，穿浅蓝色长裙，裙摆有绿色锯齿纹饰，袖子为白色。",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "character_id": "char_008",
+        "canonical_name": "未命名角色8",
+        "aliases": [],
+        "appearance": "右侧男子，戴蓝色帽子，有棕色胡子，穿棕色背心、白色衬衫、蓝绿条纹裤和棕色鞋子。",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "character_id": "char_009",
+        "canonical_name": "矮人",
+        "aliases": [],
+        "appearance": "棕色胡须，戴蓝色尖顶带星图案帽子，穿棕色上衣、蓝色条纹裤和棕色靴子",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "character_id": "char_010",
+        "canonical_name": "公主",
+        "aliases": [],
+        "appearance": "红发，戴金色王冠，穿粉色层叠长裙，戴珍珠项链",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "character_id": "char_011",
+        "canonical_name": "舞者",
+        "aliases": [],
+        "appearance": "穿绿色带月牙图案的连帽衣，有蓝色小翅膀，穿红色短裙和绿色鞋子",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "character_id": "char_012",
+        "canonical_name": "红发女士",
+        "aliases": [],
+        "appearance": "红色卷发，戴蓝色发带，穿绿色短袖连衣裙，戴蓝色项链和耳环，穿蓝色高跟鞋。",
+        "pages": [
+          6,
+          13
+        ]
+      },
+      {
+        "character_id": "char_013",
+        "canonical_name": "小女孩",
+        "aliases": [],
+        "appearance": "金色头发，戴红色蝴蝶结，穿红底白点短袖上衣和蓝色背带裤，穿白色鞋子。",
+        "pages": [
+          6,
+          27
+        ]
+      },
+      {
+        "character_id": "char_014",
+        "canonical_name": "Kuan",
+        "aliases": [],
+        "appearance": "棕色卷发，戴眼镜，穿绿色外套、条纹内搭、棕色裤子、灰色运动鞋",
+        "pages": [
+          7,
+          27
+        ]
+      },
+      {
+        "character_id": "char_015",
+        "canonical_name": "机器人",
+        "aliases": [],
+        "appearance": "蓝色圆形身体，金属质感，有机械臂和管线",
+        "pages": [
+          7,
+          10,
+          16
+        ]
+      },
+      {
+        "character_id": "char_016",
+        "canonical_name": "未命名角色16",
+        "aliases": [],
+        "appearance": "蓝色大型机器人，圆润身体，机械手臂，头部有圆形眼睛",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "character_id": "char_017",
+        "canonical_name": "未命名角色17",
+        "aliases": [],
+        "appearance": "红发男孩，穿蓝色短袖T恤和绿色短裤",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "character_id": "char_018",
+        "canonical_name": "未命名角色18",
+        "aliases": [],
+        "appearance": "红棕色刺猬头，大眼睛，缺牙，穿蓝色短袖T恤、黄色领结、绿色短裤",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "character_id": "char_019",
+        "canonical_name": "未命名角色19",
+        "aliases": [],
+        "appearance": "光头，黑色大胡子，穿深红色T恤，T恤上有光头大胡子头像图案，蓝色牛仔裤",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "character_id": "char_020",
+        "canonical_name": "男孩",
+        "aliases": [],
+        "appearance": "橙色卷发，戴绿色棒球帽，穿紫色格子短袖衬衫、棕色背带裤",
+        "pages": [
+          10,
+          16
+        ]
+      },
+      {
+        "character_id": "char_021",
+        "canonical_name": "未命名角色21",
+        "aliases": [],
+        "appearance": "红发、穿蓝色短袖上衣、绿色短裤、黄色鞋子",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "character_id": "char_022",
+        "canonical_name": "未命名角色22",
+        "aliases": [],
+        "appearance": "戴红色帽子、穿白色上衣和深色围裙",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "character_id": "char_023",
+        "canonical_name": "未命名角色23",
+        "aliases": [],
+        "appearance": "仅见手臂与部分身体，穿红黄条纹上衣、黑色短裙、黑色高跟鞋",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "character_id": "char_024",
+        "canonical_name": "Superman",
+        "aliases": [
+          "SUPER MAN"
+        ],
+        "appearance": "海报中的超级英雄形象，穿蓝色紧身衣、红色披风，胸前有S标志",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "character_id": "char_025",
+        "canonical_name": "Iron Man",
+        "aliases": [
+          "IYONN"
+        ],
+        "appearance": "海报中的红色与金色装甲形象",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "character_id": "char_026",
+        "canonical_name": "未命名角色26",
+        "aliases": [],
+        "appearance": "蓝色圆形身体，方形头部，绿色大眼，头顶有带蓝色圆球的天线，手臂有分节，身体左侧有深蓝色圆形开口和黑色软管。",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "character_id": "char_027",
+        "canonical_name": "未命名角色27",
+        "aliases": [],
+        "appearance": "红色刺猬头，穿蓝色短袖上衣、黄色领结、绿色短裤、黄色鞋子",
+        "pages": [
+          15
+        ]
+      },
+      {
+        "character_id": "char_028",
+        "canonical_name": "未命名角色28",
+        "aliases": [],
+        "appearance": "红棕色卷发，戴圆框眼镜，穿绿色外套、浅蓝色内搭、红棕色长裤、白色灰头运动鞋。",
+        "pages": [
+          17
+        ]
+      },
+      {
+        "character_id": "char_029",
+        "canonical_name": "未命名角色29",
+        "aliases": [],
+        "appearance": "蓝色手掌，手指圆润，手腕处有灰色袖口",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "character_id": "char_030",
+        "canonical_name": "未命名角色30",
+        "aliases": [],
+        "appearance": "橙色的手臂和手掌，手指张开，掌心向上",
+        "pages": [
+          19
+        ]
+      },
+      {
+        "character_id": "char_031",
+        "canonical_name": "未命名角色31",
+        "aliases": [],
+        "appearance": "深色剪影，成排坐在座位上，部分人头部或手部轮廓可见，有人手持零食或举起手臂。",
+        "pages": [
+          20
+        ]
+      },
+      {
+        "character_id": "char_032",
+        "canonical_name": "未命名角色32",
+        "aliases": [],
+        "appearance": "深色剪影，部分人物戴帽或头部有轮廓特征",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "character_id": "char_033",
+        "canonical_name": "未命名角色33",
+        "aliases": [],
+        "appearance": "棕色刺猬头，大眼睛，穿蓝色短袖T恤，领口有黄色蝴蝶结，脸颊有红晕",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "character_id": "char_034",
+        "canonical_name": "紫色汽车",
+        "aliases": [],
+        "appearance": "紫色车身、圆形大灯状眼睛、白色轮毂、车头有格栅",
+        "pages": [
+          24
+        ]
+      },
+      {
+        "character_id": "char_035",
+        "canonical_name": "未命名角色35",
+        "aliases": [],
+        "appearance": "紫色汽车，前脸有牙齿状格栅，圆形车灯",
+        "pages": [
+          25
+        ]
+      },
+      {
+        "character_id": "char_036",
+        "canonical_name": "未命名角色36",
+        "aliases": [],
+        "appearance": "男孩，黄黑条纹长袖睡衣，头发竖起，脚穿黄底橙纹拖鞋",
+        "pages": [
+          26
+        ]
+      },
+      {
+        "character_id": "char_037",
+        "canonical_name": "未命名角色37",
+        "aliases": [],
+        "appearance": "成年男性，红棕色卷发，戴眼镜，绿色带黄点睡衣",
+        "pages": [
+          26
+        ]
+      },
+      {
+        "character_id": "char_038",
+        "canonical_name": "未命名角色38",
+        "aliases": [],
+        "appearance": "白底黑斑狗",
+        "pages": [
+          26
+        ]
+      },
+      {
+        "character_id": "char_039",
+        "canonical_name": "未命名角色39",
+        "aliases": [],
+        "appearance": "红发，穿绿色长袖衣物，手臂旁有棕色包或物体",
+        "pages": [
+          28
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event_id": "P001_E01",
+        "page_no": 1,
+        "sequence": "P001-E01",
+        "summary": "绘本封面，深色纹理背景中有一盏发光的灯，下方是浅色地面与深色阴影/人物轮廓，上方为标题与作者信息。",
+        "characters": [
+          "未命名角色1"
+        ],
+        "causes": []
+      },
+      {
+        "event_id": "P002_E01",
+        "page_no": 2,
+        "sequence": "P002-E01",
+        "summary": "页面上贴着两张用胶带固定的海报/照片：左侧蓝色背景海报上画着穿黄色上衣、手持双节棍的年轻男子，并写有“Kung Fu”；右侧灰色相框内是穿西装戴礼帽、拄手杖的卓别林形象，下方写有“Charlie”。",
+        "characters": [
+          "年轻男子",
+          "Charlie"
+        ],
+        "causes": [
+          "P001_E01"
+        ]
+      },
+      {
+        "event_id": "P003_E01",
+        "page_no": 3,
+        "sequence": "P003-E01",
+        "summary": "书页上贴着两张电影海报：左侧是卓别林海报，右侧是《Cars》海报，下方有关于喜欢去电影院看电影的英文文字。",
+        "characters": [
+          "Chaplin",
+          "Cars角色（红色赛车）"
+        ],
+        "causes": [
+          "P002_E01"
+        ]
+      },
+      {
+        "event_id": "P004_E01",
+        "page_no": 4,
+        "sequence": "P004-E01",
+        "summary": "男孩表达拒绝看音乐剧并说自己会哭。",
+        "characters": [
+          "未命名角色6",
+          "未命名角色7",
+          "未命名角色8"
+        ],
+        "causes": [
+          "P003_E01"
+        ]
+      },
+      {
+        "event_id": "P004_E02",
+        "page_no": 4,
+        "sequence": "P004-E02",
+        "summary": "女子弯腰向男孩递手帕。",
+        "characters": [
+          "未命名角色6",
+          "未命名角色7",
+          "未命名角色8"
+        ],
+        "causes": [
+          "P004_E01"
+        ]
+      },
+      {
+        "event_id": "P005_E01",
+        "page_no": 5,
+        "sequence": "P005-E01",
+        "summary": "画面中有三个角色：戴尖帽的矮人、戴王冠的公主和穿绿色精灵装的舞者，舞者单腿站立在公主裙摆前。",
+        "characters": [
+          "矮人",
+          "公主",
+          "舞者"
+        ],
+        "causes": [
+          "P004_E02"
+        ]
+      },
+      {
+        "event_id": "P006_E01",
+        "page_no": 6,
+        "sequence": "P006-E01",
+        "summary": "红发女士伸手安抚紧张的小女孩",
+        "characters": [
+          "红发女士",
+          "小女孩"
+        ],
+        "causes": [
+          "P005_E01"
+        ]
+      },
+      {
+        "event_id": "P007_E01",
+        "page_no": 7,
+        "sequence": "P007-E01",
+        "summary": "Kuan坐在影院座椅上，身旁有机器人陪伴",
+        "characters": [
+          "Kuan",
+          "机器人"
+        ],
+        "causes": [
+          "P006_E01"
+        ]
+      },
+      {
+        "event_id": "P007_E02",
+        "page_no": 7,
+        "sequence": "P007-E02",
+        "summary": "画面文字描述Kuan过去害怕看电影",
+        "characters": [
+          "Kuan",
+          "机器人"
+        ],
+        "causes": [
+          "P007_E01"
+        ]
+      },
+      {
+        "event_id": "P008_E01",
+        "page_no": 8,
+        "sequence": "P008-E01",
+        "summary": "男孩向机器人竖起大拇指",
+        "characters": [
+          "未命名角色16",
+          "未命名角色17"
+        ],
+        "causes": [
+          "P007_E02"
+        ]
+      },
+      {
+        "event_id": "P008_E02",
+        "page_no": 8,
+        "sequence": "P008-E02",
+        "summary": "机器人遮住一只眼睛",
+        "characters": [
+          "未命名角色16",
+          "未命名角色17"
+        ],
+        "causes": [
+          "P008_E01"
+        ]
+      },
+      {
+        "event_id": "P009_E01",
+        "page_no": 9,
+        "sequence": "P009-E01",
+        "summary": "一个男孩和一个大胡子男人并排坐在红色座椅上，男孩拿着饮料，男人手扶座椅扶手。",
+        "characters": [
+          "未命名角色18",
+          "未命名角色19"
+        ],
+        "causes": [
+          "P008_E02"
+        ]
+      },
+      {
+        "event_id": "P010_E01",
+        "page_no": 10,
+        "sequence": "P010-E01",
+        "summary": "男孩在玩街机游戏",
+        "characters": [
+          "男孩",
+          "机器人"
+        ],
+        "causes": [
+          "P009_E01"
+        ]
+      },
+      {
+        "event_id": "P011_E01",
+        "page_no": 11,
+        "sequence": "P011-E01",
+        "summary": "男孩扶着蓝色大球上的把手并指向上方",
+        "characters": [
+          "未命名角色21",
+          "未命名角色22"
+        ],
+        "causes": [
+          "P010_E01"
+        ]
+      },
+      {
+        "event_id": "P011_E02",
+        "page_no": 11,
+        "sequence": "P011-E02",
+        "summary": "工作人员在售卖台后",
+        "characters": [
+          "未命名角色21",
+          "未命名角色22"
+        ],
+        "causes": [
+          "P011_E01"
+        ]
+      },
+      {
+        "event_id": "P012_E01",
+        "page_no": 12,
+        "sequence": "P012-E01",
+        "summary": "画面主体是一台爆米花机，透明舱内可见爆米花堆积，右侧有一条手臂伸向机器。",
+        "characters": [
+          "未命名角色23"
+        ],
+        "causes": [
+          "P011_E02"
+        ]
+      },
+      {
+        "event_id": "P013_E01",
+        "page_no": 13,
+        "sequence": "P013-E01",
+        "summary": "女士在影院零食柜台旁伸手触碰超人海报",
+        "characters": [
+          "红发女士",
+          "Superman",
+          "Iron Man"
+        ],
+        "causes": [
+          "P012_E01"
+        ]
+      },
+      {
+        "event_id": "P014_E01",
+        "page_no": 14,
+        "sequence": "P014-E01",
+        "summary": "画面主体是一个蓝色机器人角色，双手在胸前交握，旁边有文字对白和页码。",
+        "characters": [
+          "未命名角色26"
+        ],
+        "causes": [
+          "P013_E01"
+        ]
+      },
+      {
+        "event_id": "P015_E01",
+        "page_no": 15,
+        "sequence": "P015-E01",
+        "summary": "男孩双手捂嘴，表情惊讶地看向右下方的大鞋",
+        "characters": [
+          "未命名角色27"
+        ],
+        "causes": [
+          "P014_E01"
+        ]
+      },
+      {
+        "event_id": "P016_E01",
+        "page_no": 16,
+        "sequence": "P016-E01",
+        "summary": "画面中一个男孩站在一个大型蓝色机器人旁边，抬头看向机器人。页面上方有英文文字，讲述Kuan和叙述者为买新玩具存了钱。",
+        "characters": [
+          "男孩",
+          "机器人"
+        ],
+        "causes": [
+          "P015_E01"
+        ]
+      },
+      {
+        "event_id": "P017_E01",
+        "page_no": 17,
+        "sequence": "P017-E01",
+        "summary": "",
+        "characters": [
+          "未命名角色28"
+        ],
+        "causes": [
+          "P016_E01"
+        ]
+      },
+      {
+        "event_id": "P018_E01",
+        "page_no": 18,
+        "sequence": "P018-E01",
+        "summary": "叙述者和Kuan决定在看电影前用钱买零食",
+        "characters": [
+          "未命名角色29"
+        ],
+        "causes": [
+          "P017_E01"
+        ]
+      },
+      {
+        "event_id": "P019_E01",
+        "page_no": 19,
+        "sequence": "P019-E01",
+        "summary": "一只橙色的手从画面右侧伸出，掌心托着三枚金币和一张绿色纸币，背景为浅色纹理纸面，画面带有斜向水印文字和页码19。",
+        "characters": [
+          "未命名角色30"
+        ],
+        "causes": [
+          "P018_E01"
+        ]
+      },
+      {
+        "event_id": "P020_E01",
+        "page_no": 20,
+        "sequence": "P020-E01",
+        "summary": "观众带着零食进入电影院",
+        "characters": [
+          "未命名角色31"
+        ],
+        "causes": [
+          "P019_E01"
+        ]
+      },
+      {
+        "event_id": "P020_E02",
+        "page_no": 20,
+        "sequence": "P020-E02",
+        "summary": "观众在座位上坐好",
+        "characters": [
+          "未命名角色31"
+        ],
+        "causes": [
+          "P020_E01"
+        ]
+      },
+      {
+        "event_id": "P020_E03",
+        "page_no": 20,
+        "sequence": "P020-E03",
+        "summary": "灯光变暗",
+        "characters": [
+          "未命名角色31"
+        ],
+        "causes": [
+          "P020_E02"
+        ]
+      },
+      {
+        "event_id": "P020_E04",
+        "page_no": 20,
+        "sequence": "P020-E04",
+        "summary": "人群安静下来",
+        "characters": [
+          "未命名角色31"
+        ],
+        "causes": [
+          "P020_E03"
+        ]
+      },
+      {
+        "event_id": "P020_E05",
+        "page_no": 20,
+        "sequence": "P020-E05",
+        "summary": "电影在银幕上开始放映",
+        "characters": [
+          "未命名角色31"
+        ],
+        "causes": [
+          "P020_E04"
+        ]
+      },
+      {
+        "event_id": "P021_E01",
+        "page_no": 21,
+        "sequence": "P021-E01",
+        "summary": "深蓝色纹理背景上，一道白色三角形光束横贯画面，下方是一排深色剪影人物，似坐在长椅或车厢中。",
+        "characters": [
+          "未命名角色32"
+        ],
+        "causes": [
+          "P020_E05"
+        ]
+      },
+      {
+        "event_id": "P022_E01",
+        "page_no": 22,
+        "sequence": "P022-E01",
+        "summary": "男孩抱着爆米花桶吃爆米花",
+        "characters": [
+          "未命名角色33"
+        ],
+        "causes": [
+          "P021_E01"
+        ]
+      },
+      {
+        "event_id": "P023_E01",
+        "page_no": 23,
+        "sequence": "P023-E01",
+        "summary": "画面以深色背景和红色侧边构成，中央有一个发光的方形小屏幕，下方有三条白色文字条，底部有一个灰色矩形区域，右下角有页码23。",
+        "characters": [],
+        "causes": [
+          "P022_E01"
+        ]
+      },
+      {
+        "event_id": "P024_E01",
+        "page_no": 24,
+        "sequence": "P024-E01",
+        "summary": "电影院放映一部关于会说话汽车的电影",
+        "characters": [
+          "紫色汽车"
+        ],
+        "causes": [
+          "P023_E01"
+        ]
+      },
+      {
+        "event_id": "P025_E01",
+        "page_no": 25,
+        "sequence": "P025-E01",
+        "summary": "夜间场景中，一辆紫色汽车停在带有“KARATE CARFU”招牌的建筑旁，前景是红色座椅靠背。",
+        "characters": [
+          "未命名角色35"
+        ],
+        "causes": [
+          "P024_E01"
+        ]
+      },
+      {
+        "event_id": "P026_E01",
+        "page_no": 26,
+        "sequence": "P026-E01",
+        "summary": "男孩在餐桌旁举起玩具车",
+        "characters": [
+          "未命名角色36",
+          "未命名角色37",
+          "未命名角色38"
+        ],
+        "causes": [
+          "P025_E01"
+        ]
+      },
+      {
+        "event_id": "P026_E02",
+        "page_no": 26,
+        "sequence": "P026-E02",
+        "summary": "狗趴在桌边看向桌面",
+        "characters": [
+          "未命名角色36",
+          "未命名角色37",
+          "未命名角色38"
+        ],
+        "causes": [
+          "P026_E01"
+        ]
+      },
+      {
+        "event_id": "P026_E03",
+        "page_no": 26,
+        "sequence": "P026-E03",
+        "summary": "成年男性扶额看报纸",
+        "characters": [
+          "未命名角色36",
+          "未命名角色37",
+          "未命名角色38"
+        ],
+        "causes": [
+          "P026_E02"
+        ]
+      },
+      {
+        "event_id": "P027_E01",
+        "page_no": 27,
+        "sequence": "P027-E01",
+        "summary": "女孩和Kuan在餐桌旁大笑",
+        "characters": [
+          "小女孩",
+          "Kuan"
+        ],
+        "causes": [
+          "P026_E03"
+        ]
+      },
+      {
+        "event_id": "P027_E02",
+        "page_no": 27,
+        "sequence": "P027-E02",
+        "summary": "他们计划再看一次电影",
+        "characters": [
+          "小女孩",
+          "Kuan"
+        ],
+        "causes": [
+          "P027_E01"
+        ]
+      },
+      {
+        "event_id": "P027_E03",
+        "page_no": 27,
+        "sequence": "P027-E03",
+        "summary": "他们将在餐桌上讨论电影一周",
+        "characters": [
+          "小女孩",
+          "Kuan"
+        ],
+        "causes": [
+          "P027_E02"
+        ]
+      },
+      {
+        "event_id": "P028_E01",
+        "page_no": 28,
+        "sequence": "P028-E01",
+        "summary": "画面右侧可见一个人物的局部（红发、绿色衣袖、棕色包），左侧为深色背景，画面中央有英文文字，左下角有页码28。",
+        "characters": [
+          "未命名角色39"
+        ],
+        "causes": [
+          "P027_E03"
+        ]
+      }
+    ],
+    "narrative_arc": [
+      "绘本封面，深色纹理背景中有一盏发光的灯，下方是浅色地面与深色阴影/人物轮廓，上方为标题与作者信息。",
+      "页面上贴着两张用胶带固定的海报/照片：左侧蓝色背景海报上画着穿黄色上衣、手持双节棍的年轻男子，并写有“Kung Fu”；右侧灰色相框内是穿西装戴礼帽、拄手杖的卓别林形象，下方写有“Charlie”。",
+      "书页上贴着两张电影海报：左侧是卓别林海报，右侧是《Cars》海报，下方有关于喜欢去电影院看电影的英文文字。",
+      "一个红发男孩闭眼皱眉、双手放在身前，旁边一位穿浅蓝色长裙的红发女子弯腰递给他一块手帕；画面右侧有一位穿棕色背心、蓝绿条纹裤、戴帽子的男子。画面文字表达男孩拒绝看音乐剧并说自己会哭。",
+      "画面中有三个角色：戴尖帽的矮人、戴王冠的公主和穿绿色精灵装的舞者，舞者单腿站立在公主裙摆前。",
+      "在昏暗的影院或剧场中，一位红发女士坐在棕色座椅上，伸手安抚旁边神情紧张的小女孩。",
+      "宽坐在影院座椅上，身旁有一个蓝色机器人，画面文字描述他过去害怕看电影，遇到恐怖画面会闭眼埋进爸爸胸口。",
+      "在电影院场景中，一个蓝色机器人坐在红色座椅上，用一只机械手遮住一只眼睛，旁边一个红发男孩竖起大拇指，机器人前方有一桶爆米花。",
+      "一个男孩和一个大胡子男人并排坐在红色座椅上，男孩拿着饮料，男人手扶座椅扶手。",
+      "一个戴绿色棒球帽的男孩在电影院街机前玩方块游戏，旁边有一个蓝色机器人。",
+      "一个红发男孩在舞台灯光下，一手扶着蓝色大球上的把手，另一只手指向上方；背景有一个售卖台和一名工作人员。",
+      "画面主体是一台爆米花机，透明舱内可见爆米花堆积，右侧有一条手臂伸向机器。",
+      "一位穿红黄条纹围裙、戴红帽的女士站在影院零食柜台旁，伸手触碰墙上贴着的超人海报，海报下方有写着sugar的纸片；旁边还有钢铁侠海报，柜台上摆着爆米花和糖果。",
+      "画面主体是一个蓝色机器人角色，双手在胸前交握，旁边有文字对白和页码。",
+      "画面中一个红发男孩双手捂嘴、表情惊讶地看向右下方一双大鞋，左侧可见蓝色背包局部。",
+      "画面中一个男孩站在一个大型蓝色机器人旁边，抬头看向机器人。页面上方有英文文字，讲述Kuan和叙述者为买新玩具存了钱。",
+      "一名红棕色卷发、戴眼镜的男孩弯腰前倾，右手食指指向自己脸部，左手扶在腰后，面带笑容。",
+      "画面展示一只蓝色手掌托着纸币和硬币，上方有叙述文字，说明叙述者和Kuan决定在看电影前用钱买零食。",
+      "一只橙色的手从画面右侧伸出，掌心托着三枚金币和一张绿色纸币，背景为浅色纹理纸面，画面带有斜向水印文字和页码19。",
+      "画面为绘本第20页，上方为浅色背景上的英文正文，下方为深色剪影，表现一排观众坐在电影院座位上，部分人手持零食或举起手臂。",
+      "深蓝色纹理背景上，一道白色三角形光束横贯画面，下方是一排深色剪影人物，似坐在长椅或车厢中。",
+      "一个棕色刺猬头男孩抱着爆米花桶，一手拿着爆米花放入口中，表情紧张或惊讶。",
+      "画面以深色背景和红色侧边构成，中央有一个发光的方形小屏幕，下方有三条白色文字条，底部有一个灰色矩形区域，右下角有页码23。",
+      "画面呈现电影院场景：前景是两排橙色座椅，背景银幕上放映一辆紫色拟人化汽车，画面下方有白色文字条叙述电影内容，左下角有页码24。",
+      "夜间场景中，一辆紫色汽车停在带有“KARATE CARFU”招牌的建筑旁，前景是红色座椅靠背。",
+      "一个穿条纹睡衣的男孩在餐桌旁举起蓝色玩具车，一只白底黑斑狗前爪搭在桌边抬头看；桌旁一位戴眼镜的成年男性一手扶额，面前摊着报纸，桌上有早餐食物。",
+      "一个女孩和一个蓝色机器人坐在餐桌旁，桌上有汤碗和餐具，画面下方有叙述文字，讲述他们因电影而大笑并打算再看一次。",
+      "画面右侧可见一个人物的局部（红发、绿色衣袖、棕色包），左侧为深色背景，画面中央有英文文字，左下角有页码28。"
+    ]
+  },
+  "quality": {
+    "status": "needs_review",
+    "empty_pages": [
+      6
+    ],
+    "review_pages": [
+      6,
+      9,
+      11,
+      12,
+      17,
+      21,
+      22,
+      26
+    ],
+    "page_count": 28,
+    "validation_errors": []
+  },
+  "provenance": {
+    "created_at": "2026-11-19T09:47:56.678644+00:00",
+    "ocr": "rapidocr_onnxruntime",
+    "vlm": {
+      "provider": "deepseek_flash",
+      "model": "deepseek-flash",
+      "failures": [],
+      "failure_count": 0,
+      "latency_ms": {
+        "mean": 2835.18,
+        "max": 5302.06,
+        "pages": [
+          {
+            "page_no": 1,
+            "elapsed_ms": 2728.48
+          },
+          {
+            "page_no": 2,
+            "elapsed_ms": 2783.1
+          },
+          {
+            "page_no": 3,
+            "elapsed_ms": 2755.74
+          },
+          {
+            "page_no": 4,
+            "elapsed_ms": 5302.06
+          },
+          {
+            "page_no": 5,
+            "elapsed_ms": 2975.94
+          },
+          {
+            "page_no": 6,
+            "elapsed_ms": 3858.51
+          },
+          {
+            "page_no": 7,
+            "elapsed_ms": 4186.6
+          },
+          {
+            "page_no": 8,
+            "elapsed_ms": 2085.4
+          },
+          {
+            "page_no": 9,
+            "elapsed_ms": 3417.32
+          },
+          {
+            "page_no": 10,
+            "elapsed_ms": 2230.46
+          },
+          {
+            "page_no": 11,
+            "elapsed_ms": 2500.42
+          },
+          {
+            "page_no": 12,
+            "elapsed_ms": 2384.17
+          },
+          {
+            "page_no": 13,
+            "elapsed_ms": 3796.67
+          },
+          {
+            "page_no": 14,
+            "elapsed_ms": 2990.61
+          },
+          {
+            "page_no": 15,
+            "elapsed_ms": 2024.18
+          },
+          {
+            "page_no": 16,
+            "elapsed_ms": 2351.39
+          },
+          {
+            "page_no": 17,
+            "elapsed_ms": 2389.29
+          },
+          {
+            "page_no": 18,
+            "elapsed_ms": 2121.86
+          },
+          {
+            "page_no": 19,
+            "elapsed_ms": 3310.98
+          },
+          {
+            "page_no": 20,
+            "elapsed_ms": 2481.72
+          },
+          {
+            "page_no": 21,
+            "elapsed_ms": 2655.41
+          },
+          {
+            "page_no": 22,
+            "elapsed_ms": 2273.52
+          },
+          {
+            "page_no": 23,
+            "elapsed_ms": 2071.67
+          },
+          {
+            "page_no": 24,
+            "elapsed_ms": 2335.62
+          },
+          {
+            "page_no": 25,
+            "elapsed_ms": 1639.2
+          },
+          {
+            "page_no": 26,
+            "elapsed_ms": 3896.48
+          },
+          {
+            "page_no": 27,
+            "elapsed_ms": 3885.63
+          },
+          {
+            "page_no": 28,
+            "elapsed_ms": 1952.72
+          }
+        ]
+      }
+    },
+    "reasoning": {
+      "status": "deferred_live_vlm_ocr_report"
+    },
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Linked Page M1 Book State",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "book",
+        "pages",
+        "story",
+        "quality",
+        "provenance"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "m1.0"
+        },
+        "book": {
+          "type": "object"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "character_image_links",
+              "characters",
+              "hotspots",
+              "narrative_order",
+              "page_no",
+              "scene",
+              "text",
+              "visual_content"
+            ],
+            "properties": {
+              "page_no": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "image_path": {
+                "type": "string"
+              },
+              "text": {
+                "type": "object",
+                "required": [
+                  "raw",
+                  "normalized",
+                  "confidence_avg",
+                  "quality_flags"
+                ],
+                "properties": {
+                  "raw": {
+                    "type": "string"
+                  },
+                  "normalized": {
+                    "type": "string"
+                  },
+                  "confidence_avg": {
+                    "type": "number"
+                  },
+                  "confidence_min": {
+                    "type": "number"
+                  },
+                  "character_count": {
+                    "type": "integer"
+                  },
+                  "blocks": {
+                    "type": "array"
+                  },
+                  "quality_flags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "review_status": {
+                    "type": "string"
+                  },
+                  "normalization_source": {
+                    "type": "string"
+                  },
+                  "vlm_text_similarity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "visual_content": {
+                "type": "object"
+              },
+              "characters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "character_id",
+                    "name",
+                    "visual_instance_id"
+                  ],
+                  "properties": {
+                    "character_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "aliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "visual_instance_id": {
+                      "type": "string"
+                    },
+                    "appearance": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "emotion": {
+                      "type": "string"
+                    },
+                    "bbox": {
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "confidence": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "scene": {
+                "type": "object"
+              },
+              "narrative_order": {
+                "type": "string"
+              },
+              "character_image_links": {
+                "type": "array"
+              },
+              "hotspots": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        "story": {
+          "type": "object"
+        },
+        "quality": {
+          "type": "object"
+        },
+        "provenance": {
+          "type": "object"
+        }
+      }
+    },
+    "ocr_report": "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\official_ocr.json"
+  }
+}

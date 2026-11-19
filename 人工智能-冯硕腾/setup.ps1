@@ -9,6 +9,7 @@ try {
     }
     & $venvPython -m pip install --upgrade pip
     & $venvPython -m pip install -r requirements.txt
+    & $venvPython -m pip install -r (Join-Path $project '..\backend\requirements.txt')
     & $venvPython .\models\download_models.py --all --workers 8
     Write-Host "环境与模型已就绪。现在运行："
     Write-Host "powershell -ExecutionPolicy Bypass -File .\run_demo.ps1"

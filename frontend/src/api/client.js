@@ -457,6 +457,21 @@ export async function postM4Audio(audioBase64, sessionId, bookId = 'zh', { signa
   return readJson(response, '语音问答响应解析失败。')
 }
 
+export async function postM4VoiceFull(audioBase64, sessionId, bookId = 'official_zh', { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/ask-voice-full'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ audio_base64: audioBase64, session_id: sessionId, book_id: bookId }),
+      signal,
+    },
+    60000,
+  )
+  await assertOk(response)
+  return readJson(response, '语音问答响应解析失败。')
+}
+
 export async function getM4History(sessionId, { signal } = {}) {
   const response = await fetchWithTimeout(
     buildUrl(`/api/m4/history/${encodeURIComponent(sessionId)}`),

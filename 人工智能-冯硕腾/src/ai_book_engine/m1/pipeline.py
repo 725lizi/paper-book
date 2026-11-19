@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -145,6 +146,9 @@ def _assemble_book(
         if vlm_metadata.get('provider') in {'fixture', 'offline_visual_annotation'}:
             text['quality_flags'].append('vlm_fixture_used')
             text['review_status'] = 'needs_model_validation'
+        if visual.get('model_error'):
+            text['quality_flags'].append('vlm_call_failed')
+            text['review_status'] = 'needs_human_review'
         bound_characters = []
         for index, observation in enumerate(_normalize_character_rows(visual), start=1):
             bound_characters.append(registry.bind(observation, page_no, index))
@@ -227,6 +231,9 @@ def build_m1_from_ocr_report(
     manifest_path: Path,
     ocr_report_path: Path,
     output_path: Path,
+    live_vlm: bool = False,
+    vlm_provider: str | None = None,
+    vlm_model: str | None = None,
 ) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     ocr_report = json.loads(ocr_report_path.read_text(encoding='utf-8'))
@@ -265,15 +272,63 @@ def build_m1_from_ocr_report(
                 row['text'] = embedded_story
                 row['normalization_source'] = 'embedded_pdf'
         ocr_results[page_no] = row
-    fixture = FixtureVisionModel(manifest)
-    visual_results = {
-        page.page_no: fixture.understand_page(
-            page.image_path,
-            page.page_no,
-            ocr_results[page.page_no]['text'],
-        )
-        for page in sources
-    }
+    vlm_failures: list[dict[str, Any]] = []
+    if live_vlm:
+        try:
+            vlm = GatewayVisionModel(vlm_provider, vlm_model)
+        except Exception as exc:
+            raise RuntimeError(
+                f'VLM is not configured: {type(exc).__name__}: {exc}'
+            ) from exc
+        try:
+            visual_results = {}
+            vlm_latencies = []
+            for page in sources:
+                started = time.perf_counter()
+                try:
+                    visual_results[page.page_no] = vlm.understand_page(
+                        page.image_path,
+                        page.page_no,
+                        ocr_results[page.page_no]['text'],
+                    )
+                except Exception as exc:
+                    visual_results[page.page_no] = _fallback_visual_content(
+                        page, ocr_results[page.page_no]['text'], exc
+                    )
+                    vlm_failures.append({
+                        'page_no': page.page_no,
+                        'error': f'{type(exc).__name__}: {exc}',
+                    })
+                vlm_latencies.append({
+                    'page_no': page.page_no,
+                    'elapsed_ms': round((time.perf_counter() - started) * 1000, 2),
+                })
+            vlm_metadata = dict(vlm.metadata)
+            vlm_metadata['failures'] = vlm_failures
+            vlm_metadata['failure_count'] = len(vlm_failures)
+            vlm_metadata['latency_ms'] = {
+                'mean': round(sum(row['elapsed_ms'] for row in vlm_latencies) / len(vlm_latencies), 2),
+                'max': max(row['elapsed_ms'] for row in vlm_latencies),
+                'pages': vlm_latencies,
+            }
+        finally:
+            vlm.close()
+        reasoning_status = {'status': 'deferred_live_vlm_ocr_report'}
+    else:
+        fixture = FixtureVisionModel(manifest)
+        visual_results = {
+            page.page_no: fixture.understand_page(
+                page.image_path,
+                page.page_no,
+                ocr_results[page.page_no]['text'],
+            )
+            for page in sources
+        }
+        vlm_metadata = {
+            'provider': 'offline_visual_annotation',
+            'model': 'human-reviewed-page-annotations',
+        }
+        reasoning_status = {'status': 'deferred_until_live_model_configured'}
     book = {
         **manifest['book'],
         'book_id': manifest['book'].get('book_id') or _book_id(str(manifest_path)),
@@ -286,8 +341,8 @@ def build_m1_from_ocr_report(
         sources,
         ocr_results,
         visual_results,
-        {'provider': 'offline_visual_annotation', 'model': 'human-reviewed-page-annotations'},
-        {'status': 'deferred_until_live_model_configured'},
+        vlm_metadata,
+        reasoning_status,
         0.72,
         0.45,
     )
@@ -295,6 +350,23 @@ def build_m1_from_ocr_report(
     write_json(output_path, result)
     write_json(output_path.with_name(output_path.stem + '.schema.json'), json_schema())
     return result
+
+
+def _fallback_visual_content(source: SourcePage, ocr_text: str, error: Exception) -> dict[str, Any]:
+    summary = (ocr_text or source.embedded_text or '').strip()[:300]
+    if not summary:
+        summary = 'Visual model failed; manual review required.'
+    return {
+        'summary': summary,
+        'scene': {'name': 'needs_visual_review', 'objects': []},
+        'visible_text': ocr_text,
+        'characters': [],
+        'objects': [],
+        'relations': [],
+        'events': [{'summary': summary, 'characters': []}],
+        'confidence': 0.0,
+        'model_error': f'{type(error).__name__}: {error}',
+    }
 
 
 def _try_reasoning(pages: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any] | None]:
@@ -385,15 +457,23 @@ def build_m1_from_source(
             f'并确认model_gateway配置完整。底层错误：{type(exc).__name__}: {exc}'
         ) from exc
     try:
-        visual_results = {
-            page.page_no: vlm.understand_page(
-                page.image_path,
-                page.page_no,
-                ocr_results[page.page_no]['text'],
-            )
-            for page in sources
-        }
-        vlm_metadata = vlm.metadata
+        visual_results = {}
+        vlm_failures = []
+        for page in sources:
+            try:
+                visual_results[page.page_no] = vlm.understand_page(
+                    page.image_path,
+                    page.page_no,
+                    ocr_results[page.page_no]['text'],
+                )
+            except Exception as exc:
+                visual_results[page.page_no] = _fallback_visual_content(
+                    page, ocr_results[page.page_no]['text'], exc
+                )
+                vlm_failures.append({'page_no': page.page_no, 'error': f'{type(exc).__name__}: {exc}'})
+        vlm_metadata = dict(vlm.metadata)
+        vlm_metadata['failures'] = vlm_failures
+        vlm_metadata['failure_count'] = len(vlm_failures)
     finally:
         vlm.close()
     book = {

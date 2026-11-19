@@ -1,0 +1,53 @@
+{
+  "zh": {
+    "book": "一起搭积木吧",
+    "pages": 12,
+    "vlm_provider": "deepseek_flash",
+    "vlm_model": "deepseek-flash",
+    "failure_count": 0,
+    "latency_ms": {
+      "mean": 3461.03,
+      "max": 6714.43
+    },
+    "summary_present": 12,
+    "scene_present": 12,
+    "characters_present": 12,
+    "confidence_mean": 0.9075,
+    "review_pages": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      10,
+      11
+    ],
+    "quality_status": "needs_review"
+  },
+  "en": {
+    "book": "Going to the Cinema",
+    "pages": 28,
+    "vlm_provider": "deepseek_flash",
+    "vlm_model": "deepseek-flash",
+    "failure_count": 0,
+    "latency_ms": {
+      "mean": 2835.18,
+      "max": 5302.06
+    },
+    "summary_present": 28,
+    "scene_present": 28,
+    "characters_present": 27,
+    "confidence_mean": 0.8382,
+    "review_pages": [
+      6,
+      9,
+      11,
+      12,
+      17,
+      21,
+      22,
+      26
+    ],
+    "quality_status": "needs_review"
+  }
+}

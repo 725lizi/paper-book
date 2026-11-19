@@ -1,0 +1,111 @@
+{
+  "scope": "six curated official picture-book object clicks; not a hidden-set detection score",
+  "cases": 6,
+  "target_correct": 6,
+  "contains_click_rate": 1.0,
+  "mean_latency_ms": 25.04,
+  "results": [
+    {
+      "book_id": "official_zh",
+      "page_no": 1,
+      "x": 505,
+      "y": 647,
+      "target_name": "积木城堡",
+      "contains_click": true,
+      "selected_bbox": [
+        340.0,
+        490.0,
+        670.0,
+        805.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 14.19
+    },
+    {
+      "book_id": "official_zh",
+      "page_no": 9,
+      "x": 220,
+      "y": 397,
+      "target_name": "生日卡片",
+      "contains_click": true,
+      "selected_bbox": [
+        185.0,
+        350.0,
+        255.0,
+        445.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 11.96
+    },
+    {
+      "book_id": "official_zh",
+      "page_no": 10,
+      "x": 265,
+      "y": 280,
+      "target_name": "生日卡片",
+      "contains_click": true,
+      "selected_bbox": [
+        210.0,
+        210.0,
+        330.0,
+        350.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 15.6
+    },
+    {
+      "book_id": "official_en",
+      "page_no": 13,
+      "x": 490,
+      "y": 1150,
+      "target_name": "爆米花",
+      "contains_click": true,
+      "selected_bbox": [
+        250.0,
+        900.0,
+        720.0,
+        1400.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 48.41
+    },
+    {
+      "book_id": "official_en",
+      "page_no": 24,
+      "x": 680,
+      "y": 545,
+      "target_name": "Talking car",
+      "contains_click": true,
+      "selected_bbox": [
+        360.0,
+        360.0,
+        1000.0,
+        730.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 40.91
+    },
+    {
+      "book_id": "official_en",
+      "page_no": 28,
+      "x": 850,
+      "y": 750,
+      "target_name": "Dad",
+      "contains_click": true,
+      "selected_bbox": [
+        700.0,
+        0.0,
+        1000.0,
+        1500.0
+      ],
+      "score": 0.98,
+      "source": "page_object_catalog",
+      "latency_ms": 19.19
+    }
+  ]
+}
