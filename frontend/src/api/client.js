@@ -481,3 +481,33 @@ export async function postM4Touch(payload, { signal } = {}) {
   await assertOk(response)
   return readJson(response, '触控识别响应解析失败。')
 }
+
+// ===== M4 流式识别（说话过程中分片上传，压低“话音结束→首音”的识别耗时）=====
+
+export async function postAsrChunk(runId, pcmBase64, { final = false, sampleRate = 16000 } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/asr-chunk'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ run_id: runId, pcm_base64: pcmBase64, sample_rate: sampleRate, final }),
+    },
+    final ? 15000 : 8000,
+  )
+  await assertOk(response)
+  return readJson(response, '流式识别响应解析失败。')
+}
+
+export async function resetAsrSession(runId) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/asr-reset'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ run_id: runId }),
+    },
+    8000,
+  )
+  await assertOk(response)
+  return readJson(response, '流式识别会话释放失败。')
+}

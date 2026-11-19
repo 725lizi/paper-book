@@ -82,3 +82,7 @@ artifacts/
 .vscode/*
 !.vscode/extensions.json
 *.code-workspace
+
+# Vosk 中文路径的 ASCII 缓存（运行期自动生成，不入库）
+lingxi_vosk_*/
+pytest-of-*/

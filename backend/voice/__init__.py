@@ -7,15 +7,17 @@ Vosk，模型下载到本地后识别不联网。
 常用入口：
 - VoiceService.handle_voice：一次完整语音问答（推荐，含计时）
 - tts.synthesize / synthesize_to_file：只做文字转语音
-- asr.recognize_*：只做语音转文字
+- asr.recognize_*：只做语音转文字（整段）
+- asr_stream.feed：边说边识别的流式会话（首音前只补最后一小段）
 - audio.*：WAV 解码、格式校验、静音判断
 """
-from . import asr, audio, tts
+from . import asr, asr_stream, audio, tts
 from .service import VoiceService
 
 __all__ = [
     "VoiceService",
     "asr",
+    "asr_stream",
     "audio",
     "tts",
 ]
