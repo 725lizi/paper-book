@@ -1,0 +1,229 @@
+{
+  "api": "POST /api/m4/ask-voice-full",
+  "warmup_runs": 2,
+  "measured_runs": 5,
+  "meets_2s_count": 5,
+  "meets_2s_rate": 1.0,
+  "first_audio_mean_ms": 668.42,
+  "first_audio_min_ms": 639.22,
+  "first_audio_max_ms": 690.65,
+  "runs": [
+    {
+      "run": 1,
+      "warmup": true,
+      "status": 200,
+      "wall_ms": 4990.42,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 993.71,
+        "answer": 0.02,
+        "tts_first_audio": 2959.86,
+        "tts_full": 3820.12,
+        "speech_end_to_first_audio": 3953.59,
+        "total": 4814.36
+      },
+      "meets_2s_target": false,
+      "tts": {
+        "engine": "edge-tts",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 2959.86,
+        "synthesize_ms": 3820.12,
+        "cache_hit": false
+      }
+    },
+    {
+      "run": 2,
+      "warmup": true,
+      "status": 200,
+      "wall_ms": 687.84,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 683.36,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 683.38,
+        "total": 683.9
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    },
+    {
+      "run": 3,
+      "warmup": false,
+      "status": 200,
+      "wall_ms": 643.55,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 639.2,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 639.22,
+        "total": 639.91
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    },
+    {
+      "run": 4,
+      "warmup": false,
+      "status": 200,
+      "wall_ms": 694.82,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 690.63,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 690.65,
+        "total": 691.12
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    },
+    {
+      "run": 5,
+      "warmup": false,
+      "status": 200,
+      "wall_ms": 681.79,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 677.27,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 677.29,
+        "total": 677.75
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    },
+    {
+      "run": 6,
+      "warmup": false,
+      "status": 200,
+      "wall_ms": 660.7,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 656.52,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 656.54,
+        "total": 657.01
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    },
+    {
+      "run": 7,
+      "warmup": false,
+      "status": 200,
+      "wall_ms": 682.68,
+      "asr_text": "他们在答什么",
+      "normalized_query": "他们在搭什么积木？",
+      "answer": "他们在搭积木城堡。",
+      "evidence_pages": [
+        2,
+        3
+      ],
+      "timing_ms": {
+        "asr": 678.4,
+        "answer": 0.02,
+        "tts_first_audio": 0.0,
+        "tts_full": 0.0,
+        "speech_end_to_first_audio": 678.42,
+        "total": 678.88
+      },
+      "meets_2s_target": true,
+      "tts": {
+        "engine": "edge-tts-cache",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "rate": "-5%",
+        "bytes": 13968,
+        "first_audio_ms": 0.0,
+        "synthesize_ms": 0.0,
+        "cache_hit": true
+      }
+    }
+  ]
+}

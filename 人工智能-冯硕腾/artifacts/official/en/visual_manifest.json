@@ -1,0 +1,465 @@
+{
+  "book": {
+    "book_id": "official_en_going_to_the_cinema",
+    "title": "Going to the Cinema",
+    "aliases": [
+      "看电影"
+    ],
+    "language": "en",
+    "source_file": "英文绘本01",
+    "style": "Dark cinema atmosphere with warm character illustrations",
+    "license": "Official competition picture book, demo use only",
+    "page_count": 28
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "image_path": "pages/page_0001.jpg",
+      "summary": "The cover shows a cinema screen and the title.",
+      "scene": "cinema exterior",
+      "action": "title page",
+      "emotion": "curious",
+      "characters": [],
+      "objects": [
+        "cinema",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 2,
+      "image_path": "pages/page_0002.jpg",
+      "summary": "Movie posters introduce the narrator's favourite films.",
+      "scene": "poster wall",
+      "action": "looking at film posters",
+      "emotion": "excited",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "Kung Fu poster",
+        "Chaplin poster"
+      ]
+    },
+    {
+      "page_no": 3,
+      "image_path": "pages/page_0003.jpg",
+      "summary": "A racing-car poster explains the narrator's love of action and talking cars.",
+      "scene": "poster wall",
+      "action": "comparing posters",
+      "emotion": "enthusiastic",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "racing car",
+        "posters"
+      ]
+    },
+    {
+      "page_no": 4,
+      "image_path": "pages/page_0004.jpg",
+      "summary": "A musical scene makes the narrator say dancing and singing will make them cry.",
+      "scene": "imagined stage",
+      "action": "watching a musical",
+      "emotion": "upset",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "stage",
+        "costumes"
+      ]
+    },
+    {
+      "page_no": 5,
+      "image_path": "pages/page_0005.jpg",
+      "summary": "A colourful crowd of film characters fills the page.",
+      "scene": "film collage",
+      "action": "imagining movie characters",
+      "emotion": "lively",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "costumes",
+        "stage"
+      ]
+    },
+    {
+      "page_no": 6,
+      "image_path": "pages/page_0006.jpg",
+      "summary": "Kuan sits nervously between Dad and another cinema-goer.",
+      "scene": "cinema auditorium",
+      "action": "waiting for the film",
+      "emotion": "nervous",
+      "characters": [
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "cinema seats",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 7,
+      "image_path": "pages/page_0007.jpg",
+      "summary": "Kuan hides from a scary scene while the narrator watches with popcorn.",
+      "scene": "cinema auditorium",
+      "action": "Kuan hides in Dad's chest",
+      "emotion": "afraid",
+      "characters": [
+        "Kuan",
+        "Dad",
+        "Narrator"
+      ],
+      "objects": [
+        "seats",
+        "popcorn",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 8,
+      "image_path": "pages/page_0008.jpg",
+      "summary": "Kuan is braver now and only covers a little of his eyes.",
+      "scene": "cinema auditorium",
+      "action": "Kuan covers part of his eyes",
+      "emotion": "a little scared but brave",
+      "characters": [
+        "Kuan",
+        "Narrator"
+      ],
+      "objects": [
+        "popcorn",
+        "seats"
+      ]
+    },
+    {
+      "page_no": 9,
+      "image_path": "pages/page_0009.jpg",
+      "summary": "A bearded Dad sits beside Kuan in the cinema.",
+      "scene": "cinema auditorium",
+      "action": "Dad watches the film with Kuan",
+      "emotion": "relaxed",
+      "characters": [
+        "Dad",
+        "Kuan"
+      ],
+      "objects": [
+        "seats",
+        "drink"
+      ]
+    },
+    {
+      "page_no": 10,
+      "image_path": "pages/page_0010.jpg",
+      "summary": "The cinema lobby has bright video games and a large snack area.",
+      "scene": "cinema lobby",
+      "action": "looking at arcade games and snacks",
+      "emotion": "excited",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "arcade machine",
+        "lights",
+        "candy"
+      ]
+    },
+    {
+      "page_no": 11,
+      "image_path": "pages/page_0011.jpg",
+      "summary": "The narrator tries a claw machine while a blue robot watches nearby.",
+      "scene": "cinema arcade corner",
+      "action": "playing a claw machine",
+      "emotion": "focused",
+      "characters": [
+        "Narrator",
+        "Robot"
+      ],
+      "objects": [
+        "claw machine",
+        "prizes"
+      ]
+    },
+    {
+      "page_no": 12,
+      "image_path": "pages/page_0012.jpg",
+      "summary": "A large popcorn machine is full of popcorn.",
+      "scene": "cinema snack area",
+      "action": "popcorn pours into the machine",
+      "emotion": "hungry",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "popcorn machine",
+        "popcorn"
+      ]
+    },
+    {
+      "page_no": 13,
+      "image_path": "pages/page_0013.jpg",
+      "summary": "A fishlike cinema worker stands behind a counter of snacks.",
+      "scene": "cinema snack counter",
+      "action": "choosing snacks",
+      "emotion": "eager",
+      "characters": [
+        "Narrator",
+        "Usher"
+      ],
+      "objects": [
+        "popcorn",
+        "chips",
+        "candy"
+      ]
+    },
+    {
+      "page_no": 14,
+      "image_path": "pages/page_0014.jpg",
+      "summary": "The blue robot grins as the narrator asks who should buy popcorn.",
+      "scene": "cinema lobby",
+      "action": "narrator asks Dad about popcorn",
+      "emotion": "hopeful",
+      "characters": [
+        "Narrator",
+        "Robot"
+      ],
+      "objects": [
+        "popcorn",
+        "robot"
+      ]
+    },
+    {
+      "page_no": 15,
+      "image_path": "pages/page_0015.jpg",
+      "summary": "Kuan smiles beside the robot while the family discusses using their saved money.",
+      "scene": "cinema lobby",
+      "action": "Kuan offers to buy popcorn",
+      "emotion": "happy",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [
+        "popcorn",
+        "money"
+      ]
+    },
+    {
+      "page_no": 16,
+      "image_path": "pages/page_0016.jpg",
+      "summary": "The robot and narrator decide to spend saved money on snacks.",
+      "scene": "cinema lobby",
+      "action": "talking about saved money",
+      "emotion": "thoughtful",
+      "characters": [
+        "Narrator",
+        "Robot"
+      ],
+      "objects": [
+        "money",
+        "robot"
+      ]
+    },
+    {
+      "page_no": 17,
+      "image_path": "pages/page_0017.jpg",
+      "summary": "The narrator bends down to check their pocket and count saved money.",
+      "scene": "cinema lobby",
+      "action": "checking pocket money",
+      "emotion": "concerned",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "pocket",
+        "money"
+      ]
+    },
+    {
+      "page_no": 18,
+      "image_path": "pages/page_0018.jpg",
+      "summary": "A blue hand holds out money as the children decide to buy snacks.",
+      "scene": "cinema lobby",
+      "action": "deciding to buy snacks",
+      "emotion": "decided",
+      "characters": [
+        "Robot"
+      ],
+      "objects": [
+        "money",
+        "robot hand"
+      ]
+    },
+    {
+      "page_no": 19,
+      "image_path": "pages/page_0019.jpg",
+      "summary": "A hand holds folded money and three coins in the cinema lobby.",
+      "scene": "cinema lobby",
+      "action": "holding saved money",
+      "emotion": "ready",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "money",
+        "coins"
+      ]
+    },
+    {
+      "page_no": 20,
+      "image_path": "pages/page_0020.jpg",
+      "summary": "The family settles into seats as the lights dim and the screen begins.",
+      "scene": "dark cinema auditorium",
+      "action": "settling into seats",
+      "emotion": "quiet anticipation",
+      "characters": [
+        "Narrator",
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "seats",
+        "screen",
+        "snacks"
+      ]
+    },
+    {
+      "page_no": 21,
+      "image_path": "pages/page_0021.jpg",
+      "summary": "The cinema screen glows in a dark auditorium while the audience waits.",
+      "scene": "dark cinema auditorium",
+      "action": "watching the dark screen",
+      "emotion": "nervous",
+      "characters": [
+        "Narrator",
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "screen",
+        "seats"
+      ]
+    },
+    {
+      "page_no": 22,
+      "image_path": "pages/page_0022.jpg",
+      "summary": "The narrator eats popcorn while nervously waiting for the film.",
+      "scene": "cinema auditorium",
+      "action": "eating popcorn",
+      "emotion": "nervous",
+      "characters": [
+        "Narrator"
+      ],
+      "objects": [
+        "popcorn",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 23,
+      "image_path": "pages/page_0023.jpg",
+      "summary": "A dark screen shows the start of a film featuring a car.",
+      "scene": "cinema screen",
+      "action": "the film starts",
+      "emotion": "curious",
+      "characters": [],
+      "objects": [
+        "car",
+        "screen",
+        "seats"
+      ]
+    },
+    {
+      "page_no": 24,
+      "image_path": "pages/page_0024.jpg",
+      "summary": "A talking car performs a karate move on the cinema screen.",
+      "scene": "film-within-the-film",
+      "action": "a car does karate",
+      "emotion": "excited",
+      "characters": [
+        "Talking car"
+      ],
+      "objects": [
+        "car",
+        "karate",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 25,
+      "image_path": "pages/page_0025.jpg",
+      "summary": "The screen displays a KARATE CAR FU title card.",
+      "scene": "film-within-the-film",
+      "action": "the film title appears",
+      "emotion": "excited",
+      "characters": [],
+      "objects": [
+        "KARATE CAR FU",
+        "screen"
+      ]
+    },
+    {
+      "page_no": 26,
+      "image_path": "pages/page_0026.jpg",
+      "summary": "The audience watches the film in a dark auditorium.",
+      "scene": "dark cinema auditorium",
+      "action": "watching the car film",
+      "emotion": "engaged",
+      "characters": [
+        "Narrator",
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "screen",
+        "seats"
+      ]
+    },
+    {
+      "page_no": 27,
+      "image_path": "pages/page_0027.jpg",
+      "summary": "At dinner, Kuan and the narrator laugh and discuss seeing the film again.",
+      "scene": "family dinner table",
+      "action": "talking excitedly about the film",
+      "emotion": "happy",
+      "characters": [
+        "Narrator",
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "dinner table",
+        "food"
+      ]
+    },
+    {
+      "page_no": 28,
+      "image_path": "pages/page_0028.jpg",
+      "summary": "Dad is asleep at the dinner table after the cinema trip.",
+      "scene": "family dinner table at night",
+      "action": "Dad snores",
+      "emotion": "sleepy",
+      "characters": [
+        "Dad"
+      ],
+      "objects": [
+        "dinner table",
+        "lamp"
+      ]
+    }
+  ],
+  "click_cases": {
+    "24": {
+      "target": "Talking car",
+      "expected_bbox": [
+        360,
+        360,
+        1000,
+        730
+      ]
+    }
+  }
+}

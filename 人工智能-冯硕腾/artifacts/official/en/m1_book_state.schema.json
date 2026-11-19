@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linked Page M1 Book State",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "book",
+    "pages",
+    "story",
+    "quality",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "m1.0"
+    },
+    "book": {
+      "type": "object"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "character_image_links",
+          "characters",
+          "hotspots",
+          "narrative_order",
+          "page_no",
+          "scene",
+          "text",
+          "visual_content"
+        ],
+        "properties": {
+          "page_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "image_path": {
+            "type": "string"
+          },
+          "text": {
+            "type": "object",
+            "required": [
+              "raw",
+              "normalized",
+              "confidence_avg",
+              "quality_flags"
+            ],
+            "properties": {
+              "raw": {
+                "type": "string"
+              },
+              "normalized": {
+                "type": "string"
+              },
+              "confidence_avg": {
+                "type": "number"
+              },
+              "confidence_min": {
+                "type": "number"
+              },
+              "character_count": {
+                "type": "integer"
+              },
+              "blocks": {
+                "type": "array"
+              },
+              "quality_flags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "review_status": {
+                "type": "string"
+              },
+              "normalization_source": {
+                "type": "string"
+              },
+              "vlm_text_similarity": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "visual_content": {
+            "type": "object"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "character_id",
+                "name",
+                "visual_instance_id"
+              ],
+              "properties": {
+                "character_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "visual_instance_id": {
+                  "type": "string"
+                },
+                "appearance": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "emotion": {
+                  "type": "string"
+                },
+                "bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "confidence": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "scene": {
+            "type": "object"
+          },
+          "narrative_order": {
+            "type": "string"
+          },
+          "character_image_links": {
+            "type": "array"
+          },
+          "hotspots": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "object"
+    },
+    "quality": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    }
+  }
+}

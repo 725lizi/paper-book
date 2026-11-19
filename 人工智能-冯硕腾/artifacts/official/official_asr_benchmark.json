@@ -1,0 +1,721 @@
+{
+  "engine": "vosk-small",
+  "books": {
+    "zh": {
+      "book": "中文绘本01",
+      "cases": 50,
+      "exact_match_rate": 0.4,
+      "mean_character_similarity": 0.6726,
+      "records": [
+        {
+          "query_id": "01",
+          "ground_truth": "播放 （必选）",
+          "transcript": "播放",
+          "similarity": 0.6667,
+          "exact_match": false
+        },
+        {
+          "query_id": "02",
+          "ground_truth": "暂停 （必选）",
+          "transcript": "暂停",
+          "similarity": 0.6667,
+          "exact_match": false
+        },
+        {
+          "query_id": "03",
+          "ground_truth": "继续 （必选）",
+          "transcript": "继续",
+          "similarity": 0.6667,
+          "exact_match": false
+        },
+        {
+          "query_id": "04",
+          "ground_truth": "找到搭了九块积木的画面 （必选）",
+          "transcript": "找到 大 了 酒 会 寂寞 的 画面",
+          "similarity": 0.5,
+          "exact_match": false
+        },
+        {
+          "query_id": "05",
+          "ground_truth": "他们在搭什么？ （必选）",
+          "transcript": "他们 在 答 什么",
+          "similarity": 0.7143,
+          "exact_match": false
+        },
+        {
+          "query_id": "06",
+          "ground_truth": "高亮“积木城堡”",
+          "transcript": "高亮 积木 城堡",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "07",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "08",
+          "ground_truth": "Pause",
+          "transcript": "跑 啊",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "09",
+          "ground_truth": "找到城堡晃动的画面",
+          "transcript": "找到 城堡 混 动 的 画面",
+          "similarity": 0.8889,
+          "exact_match": false
+        },
+        {
+          "query_id": "10",
+          "ground_truth": "为什么会晃？",
+          "transcript": "为什么 规划",
+          "similarity": 0.6,
+          "exact_match": false
+        },
+        {
+          "query_id": "11",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "12",
+          "ground_truth": "找到城堡倒塌的画面",
+          "transcript": "找到 重 宝岛 他 的 画面",
+          "similarity": 0.5556,
+          "exact_match": false
+        },
+        {
+          "query_id": "13",
+          "ground_truth": "What happened?",
+          "transcript": "我 还 本",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "14",
+          "ground_truth": "为什么倒了？",
+          "transcript": "为什么 倒 了",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "15",
+          "ground_truth": "播放",
+          "transcript": "播放",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "16",
+          "ground_truth": "找到两人吵架的画面 （必选）",
+          "transcript": "找到 两人 吵架 的 画面",
+          "similarity": 0.9,
+          "exact_match": false
+        },
+        {
+          "query_id": "17",
+          "ground_truth": "Why are they angry? （必选）",
+          "transcript": "我 爱 而 的 嗯 鬼",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "18",
+          "ground_truth": "查找“我又不是故意的” （必选）",
+          "transcript": "查找 我 又 不是 故意 的",
+          "similarity": 0.9,
+          "exact_match": false
+        },
+        {
+          "query_id": "19",
+          "ground_truth": "高亮这句话",
+          "transcript": "高亮 这句话",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "20",
+          "ground_truth": "找到花花独处的画面",
+          "transcript": "找到 花花 独处 的 画面",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "21",
+          "ground_truth": "她想念谁？",
+          "transcript": "他 想念 谁",
+          "similarity": 0.75,
+          "exact_match": false
+        },
+        {
+          "query_id": "22",
+          "ground_truth": "Play",
+          "transcript": "同类",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "23",
+          "ground_truth": "找到小满在草地的画面",
+          "transcript": "找到 小满 在 草地 的 画面",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "24",
+          "ground_truth": "Where is Xiaoman?",
+          "transcript": "韦恩 小满",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "25",
+          "ground_truth": "她想和谁玩？",
+          "transcript": "他 想 和 谁 玩",
+          "similarity": 0.8,
+          "exact_match": false
+        },
+        {
+          "query_id": "26",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "27",
+          "ground_truth": "找到花花生日的画面",
+          "transcript": "找到 花花 舒适 的 画面",
+          "similarity": 0.7778,
+          "exact_match": false
+        },
+        {
+          "query_id": "28",
+          "ground_truth": "Why is she sad?",
+          "transcript": "王爷 去 意思 啊",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "29",
+          "ground_truth": "查找“生日快乐”",
+          "transcript": "查找 生日快乐",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "30",
+          "ground_truth": "找到小满画卡片的画面 （必选）",
+          "transcript": "找到 小满 话 卡片 的 画面",
+          "similarity": 0.8182,
+          "exact_match": false
+        },
+        {
+          "query_id": "31",
+          "ground_truth": "Who made the card?",
+          "transcript": "和 没 的 而",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "32",
+          "ground_truth": "这张卡片送给谁？",
+          "transcript": "这 张 卡片 送给 谁",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "33",
+          "ground_truth": "播放",
+          "transcript": "播放",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "34",
+          "ground_truth": "找到小狗叼卡片的画面 （必选）",
+          "transcript": "找到 小狗 丢 卡片 的 画面",
+          "similarity": 0.8182,
+          "exact_match": false
+        },
+        {
+          "query_id": "35",
+          "ground_truth": "What is the dog carrying?",
+          "transcript": "我 也 死者 而 调匀",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "36",
+          "ground_truth": "它叫什么？",
+          "transcript": "他 就是 吗",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "37",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "38",
+          "ground_truth": "找到两人重逢的画面 （必选）",
+          "transcript": "找到 两人 重逢 的 画面",
+          "similarity": 0.9,
+          "exact_match": false
+        },
+        {
+          "query_id": "39",
+          "ground_truth": "What did Xiaoman say? （必选）",
+          "transcript": "我 爹 满 喜爱",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "40",
+          "ground_truth": "高亮“生日快乐”",
+          "transcript": "高亮 生日快乐",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "41",
+          "ground_truth": "花花开心吗？",
+          "transcript": "花花 开心 吗",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "42",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "43",
+          "ground_truth": "找到两人拥抱的画面",
+          "transcript": "找到 两人 拥抱 的 画面",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "44",
+          "ground_truth": "Did they make up?",
+          "transcript": "的 得 美感",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "45",
+          "ground_truth": "找到结尾的城堡",
+          "transcript": "找到 结尾 的 城堡",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "46",
+          "ground_truth": "Is it the same castle?",
+          "transcript": "理解 的 审查 说",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "47",
+          "ground_truth": "找到“还不倒”",
+          "transcript": "找到 还 不 不倒",
+          "similarity": 0.9091,
+          "exact_match": false
+        },
+        {
+          "query_id": "48",
+          "ground_truth": "这句话什么意思？",
+          "transcript": "这句话 什么 意思",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "49",
+          "ground_truth": "继续",
+          "transcript": "继续",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "50",
+          "ground_truth": "结束播放 （必选）",
+          "transcript": "结束 播放",
+          "similarity": 0.8,
+          "exact_match": false
+        }
+      ]
+    },
+    "en": {
+      "book": "英文绘本01",
+      "cases": 50,
+      "exact_match_rate": 0.28,
+      "mean_character_similarity": 0.4037,
+      "records": [
+        {
+          "query_id": "01",
+          "ground_truth": "播放 （必选）",
+          "transcript": "more fun",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "02",
+          "ground_truth": "暂停 （必选）",
+          "transcript": "then here",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "03",
+          "ground_truth": "继续 （必选）",
+          "transcript": "t shit",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "04",
+          "ground_truth": "找到电影海报的画面 （必选）",
+          "transcript": "jogging your hideout a one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "05",
+          "ground_truth": "Which film?",
+          "transcript": "watch film",
+          "similarity": 0.7778,
+          "exact_match": false
+        },
+        {
+          "query_id": "06",
+          "ground_truth": "高亮文字“Kung Fu” （必选）",
+          "transcript": "go no one's it kung fu",
+          "similarity": 0.4286,
+          "exact_match": false
+        },
+        {
+          "query_id": "07",
+          "ground_truth": "找到歌舞片的画面",
+          "transcript": "all goop yeah no qualm yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "08",
+          "ground_truth": "Why no musicals?",
+          "transcript": "why no musicals",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "09",
+          "ground_truth": "继续",
+          "transcript": "jeez yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "10",
+          "ground_truth": "找到害怕的画面",
+          "transcript": "jada have had a while yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "11",
+          "ground_truth": "Who is scared?",
+          "transcript": "who is scared",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "12",
+          "ground_truth": "找到机器人的画面",
+          "transcript": "da da teacher children the one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "13",
+          "ground_truth": "What is it?",
+          "transcript": "what is it",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "14",
+          "ground_truth": "Pause",
+          "transcript": "pause",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "15",
+          "ground_truth": "继续",
+          "transcript": "jeez yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "16",
+          "ground_truth": "找到男孩的画面",
+          "transcript": "todo now hide a one year",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "17",
+          "ground_truth": "Is he braver now?",
+          "transcript": "is he braver now",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "18",
+          "ground_truth": "查找文字“braver”",
+          "transcript": "charge are once a braver",
+          "similarity": 0.4,
+          "exact_match": false
+        },
+        {
+          "query_id": "19",
+          "ground_truth": "找到爸爸的画面",
+          "transcript": "job at the why i'm yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "20",
+          "ground_truth": "Who is he?",
+          "transcript": "who is he",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "21",
+          "ground_truth": "找到街机的画面 （必选）",
+          "transcript": "john doe dnc the one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "22",
+          "ground_truth": "What's the score?",
+          "transcript": "what's the score",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "23",
+          "ground_truth": "继续",
+          "transcript": "gee shit",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "24",
+          "ground_truth": "找到零食区的画面 （必选）",
+          "transcript": "jol don't you should see the one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "25",
+          "ground_truth": "What food is there? （必选）",
+          "transcript": "what food is there",
+          "similarity": 0.9375,
+          "exact_match": false
+        },
+        {
+          "query_id": "26",
+          "ground_truth": "查找文字“POPCORN” （必选）",
+          "transcript": "charge i wouldn't the popcorn",
+          "similarity": 0.3784,
+          "exact_match": false
+        },
+        {
+          "query_id": "27",
+          "ground_truth": "找到爆米花的画面",
+          "transcript": "da da bomb you want one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "28",
+          "ground_truth": "What is this?",
+          "transcript": "what is this",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "29",
+          "ground_truth": "高亮文字“POPCORN”",
+          "transcript": "goalie on when it popcorn",
+          "similarity": 0.4375,
+          "exact_match": false
+        },
+        {
+          "query_id": "30",
+          "ground_truth": "Who buys snacks?",
+          "transcript": "who buy snacks",
+          "similarity": 0.96,
+          "exact_match": false
+        },
+        {
+          "query_id": "31",
+          "ground_truth": "找到零钱的画面",
+          "transcript": "jol don't usually under one yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "32",
+          "ground_truth": "Who saved it?",
+          "transcript": "who saved it",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "33",
+          "ground_truth": "Why buy snacks?",
+          "transcript": "why buy snacks",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "34",
+          "ground_truth": "找到观众入座的画面 （必选）",
+          "transcript": "jada wondering why i'm yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "35",
+          "ground_truth": "找到灯光变暗的画面",
+          "transcript": "jada don't be beyond the lam yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "36",
+          "ground_truth": "暂停",
+          "transcript": "then he'll",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "37",
+          "ground_truth": "继续",
+          "transcript": "jeez you",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "38",
+          "ground_truth": "找到吃零食的画面 （必选）",
+          "transcript": "john dowd sure you should have one yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "39",
+          "ground_truth": "Who is eating?",
+          "transcript": "who is eating",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "40",
+          "ground_truth": "找到会说话的汽车画面",
+          "transcript": "john elway for why the teacher one yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "41",
+          "ground_truth": "What can it do?",
+          "transcript": "what can it do",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "42",
+          "ground_truth": "查找文字“KARATE”",
+          "transcript": "charge are once a karate",
+          "similarity": 0.4,
+          "exact_match": false
+        },
+        {
+          "query_id": "43",
+          "ground_truth": "What sport is it?",
+          "transcript": "what sport is it",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "44",
+          "ground_truth": "高亮文字“KARATE”",
+          "transcript": "don't know when to the carrot",
+          "similarity": 0.2424,
+          "exact_match": false
+        },
+        {
+          "query_id": "45",
+          "ground_truth": "找到晚餐的画面 （必选）",
+          "transcript": "jada ones handle i'm yeah",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "46",
+          "ground_truth": "What do they discuss?",
+          "transcript": "what do they discuss",
+          "similarity": 1.0,
+          "exact_match": true
+        },
+        {
+          "query_id": "47",
+          "ground_truth": "找到机器人的画面",
+          "transcript": "da da je children alam yet",
+          "similarity": 0.0,
+          "exact_match": false
+        },
+        {
+          "query_id": "48",
+          "ground_truth": "单词“snore”是什么意思？",
+          "transcript": "dances nor she's really is that",
+          "similarity": 0.2703,
+          "exact_match": false
+        },
+        {
+          "query_id": "49",
+          "ground_truth": "Is Dad awake?",
+          "transcript": "his dad awake",
+          "similarity": 0.9524,
+          "exact_match": false
+        },
+        {
+          "query_id": "50",
+          "ground_truth": "结束播放 （必选）",
+          "transcript": "the issue more fun",
+          "similarity": 0.0,
+          "exact_match": false
+        }
+      ]
+    }
+  }
+}

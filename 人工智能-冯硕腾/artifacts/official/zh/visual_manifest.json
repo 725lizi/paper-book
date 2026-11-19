@@ -1,0 +1,234 @@
+{
+  "book": {
+    "book_id": "official_zh_building_blocks",
+    "title": "一起搭积木吧",
+    "aliases": [
+      "堆积木"
+    ],
+    "language": "zh",
+    "source_file": "中文绘本01",
+    "style": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替",
+    "license": "比赛官方绘本素材，仅用于纸书智伴赛题展示",
+    "page_count": 12
+  },
+  "pages": [
+    {
+      "page_no": 1,
+      "image_path": "pages/page_0001.jpg",
+      "summary": "封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡。",
+      "scene": "绘本封面",
+      "action": "两位女孩和一只小狗围着积木城堡",
+      "emotion": "开心",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "积木城堡",
+        "彩色积木",
+        "小狗"
+      ]
+    },
+    {
+      "page_no": 2,
+      "image_path": "pages/page_0002.jpg",
+      "summary": "下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡。",
+      "scene": "下雨天的室内游戏角",
+      "action": "两个女孩轮流把积木往上叠",
+      "emotion": "期待",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "积木",
+        "积木城堡",
+        "雨窗"
+      ]
+    },
+    {
+      "page_no": 3,
+      "image_path": "pages/page_0003.jpg",
+      "summary": "积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡。",
+      "scene": "室内游戏角",
+      "action": "继续加高积木城堡并数积木数量",
+      "emotion": "专注又兴奋",
+      "characters": [
+        "花花",
+        "小满"
+      ],
+      "objects": [
+        "积木",
+        "城堡",
+        "数字"
+      ]
+    },
+    {
+      "page_no": 4,
+      "image_path": "pages/page_0004.jpg",
+      "summary": "花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心。",
+      "scene": "室内游戏角",
+      "action": "添加门窗并扶住摇动的城堡",
+      "emotion": "紧张、小心",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "积木城堡",
+        "小木门",
+        "小木窗"
+      ]
+    },
+    {
+      "page_no": 5,
+      "image_path": "pages/page_0005.jpg",
+      "summary": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。",
+      "scene": "室内游戏角",
+      "action": "喷嚏震动导致城堡倒塌",
+      "emotion": "惊讶",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "散落的积木",
+        "倒下的城堡"
+      ]
+    },
+    {
+      "page_no": 6,
+      "image_path": "pages/page_0006.jpg",
+      "summary": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
+      "scene": "室内游戏角",
+      "action": "两个好朋友争吵",
+      "emotion": "生气、委屈",
+      "characters": [
+        "花花",
+        "小满"
+      ],
+      "objects": [
+        "散落的积木"
+      ]
+    },
+    {
+      "page_no": 7,
+      "image_path": "pages/page_0007.jpg",
+      "summary": "花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩。",
+      "scene": "花花家和草地两个并排场景",
+      "action": "两个人分开后各自想念对方",
+      "emotion": "孤单、想念",
+      "characters": [
+        "花花",
+        "小满"
+      ],
+      "objects": [
+        "积木",
+        "草地",
+        "小虫"
+      ]
+    },
+    {
+      "page_no": 8,
+      "image_path": "pages/page_0008.jpg",
+      "summary": "花花的生日到了，但因为小满不在身边，她看着窗外并不开心。",
+      "scene": "花花的生日房间",
+      "action": "花花独自守着生日蛋糕和气球",
+      "emotion": "难过、想念",
+      "characters": [
+        "花花"
+      ],
+      "objects": [
+        "生日蛋糕",
+        "气球",
+        "窗户"
+      ]
+    },
+    {
+      "page_no": 9,
+      "image_path": "pages/page_0009.jpg",
+      "summary": "小满亲手画好生日卡片，黄米团叼起卡片准备送给花花。",
+      "scene": "小满的书桌",
+      "action": "小满制作卡片，黄米团叼着卡片出发",
+      "emotion": "认真、期待",
+      "characters": [
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "生日卡片",
+        "画笔",
+        "红色小怪兽玩偶"
+      ]
+    },
+    {
+      "page_no": 10,
+      "image_path": "pages/page_0010.jpg",
+      "summary": "黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面。",
+      "scene": "花花家门口与花园",
+      "action": "黄米团送卡片，小满向花花问好",
+      "emotion": "惊喜、开心",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "生日卡片",
+        "花朵",
+        "门口"
+      ]
+    },
+    {
+      "page_no": 11,
+      "image_path": "pages/page_0011.jpg",
+      "summary": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
+      "scene": "花花的生日房间",
+      "action": "道歉、拥抱并一起拆生日礼物",
+      "emotion": "释然、快乐",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "生日礼物",
+        "生日蛋糕",
+        "卡片"
+      ]
+    },
+    {
+      "page_no": 12,
+      "image_path": "pages/page_0012.jpg",
+      "summary": "花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。",
+      "scene": "明亮的室内游戏角",
+      "action": "两位朋友和黄米团一起重建城堡",
+      "emotion": "满足、开心",
+      "characters": [
+        "花花",
+        "小满",
+        "黄米团"
+      ],
+      "objects": [
+        "积木城堡",
+        "彩色积木",
+        "小狗"
+      ]
+    }
+  ],
+  "click_cases": {
+    "1": {
+      "target": "积木城堡",
+      "expected_bbox": [
+        340,
+        490,
+        670,
+        805
+      ]
+    }
+  }
+}
