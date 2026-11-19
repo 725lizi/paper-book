@@ -40,6 +40,37 @@ PAGE_SYSTEM_PROMPT = '''
 '''.strip()
 
 
+# 提示词②：带名册“对号入座”。名册 JSON 在运行时注入；无名册时走旧的 PAGE_SYSTEM_PROMPT。
+ROSTER_SYSTEM_PROMPT = '''
+你是儿童绘本书页视觉理解器。我会给你：当前页图片、该页 OCR 文字，以及这本书的“角色名册”。
+请严格只依据图片和 OCR 回答，不续写故事、不编造。
+
+角色识别规则：
+1. 画面中的角色，characters 里的 character_id 必须从名册中选择，并照抄名册的 canonical_name；
+   只有确认出现了名册里没有的新角色时，才允许 character_id 填 “NEW”、is_new 填 true，并给出完整特征。
+2. 海报、屏幕、印刷图案、图画里的人物，以及玩具、玩偶、车辆、道具，一律放进 objects 或
+   poster_elements，不得放进 characters。
+3. 同一角色不同造型仍用同一个 character_id。
+4. 外观 appearance 用结构化短句描述：物种、性别/年龄段、主色、标志性配饰、发型，不要写长段落。
+5. objects 必须列出本页关键物体（如积木城堡、生日卡片、爆米花、零食），没有关键物体才填空数组，
+   不要默认留空。
+6. bbox 用原图像素坐标 [x1,y1,x2,y2]；无法确认的字段填 null 或空数组。
+
+本书角色名册（JSON）：
+{roster_json}
+
+只输出 JSON 对象，字段：page_no、summary、scene、visible_text、characters（character_id、name、
+is_new、appearance、action、emotion、bbox、confidence）、objects、poster_elements、relations、
+events、confidence。
+'''.strip()
+
+
+def build_roster_system_prompt(roster: dict[str, Any]) -> str:
+    """把名册压缩成紧凑 JSON 后注入系统提示词。ensure_ascii=False 保留中文，便于模型理解。"""
+    roster_json = json.dumps(roster, ensure_ascii=False, separators=(',', ':'))
+    return ROSTER_SYSTEM_PROMPT.replace('{roster_json}', roster_json)
+
+
 def parse_json_object(text: str) -> dict[str, Any]:
     text = text.strip()
     if text.startswith('```'):
@@ -59,9 +90,12 @@ class GatewayVisionModel:
         self,
         provider_name: str | None = None,
         model: str | None = None,
+        roster: dict[str, Any] | None = None,
     ) -> None:
         self.provider_name = provider_name or os.getenv('M1_VLM_PROVIDER', 'doubao')
         self.model = model or os.getenv('M1_VLM_MODEL', '').strip() or None
+        # 名册：给了就走“对号入座”提示词；不给则保持旧行为，保证向后兼容、可回退。
+        self.roster = roster
         self.provider = get_provider(self.provider_name)
         if self.model:
             self.provider.model = self.model
@@ -82,8 +116,12 @@ OCR文字：{ocr_text or '(空)'}
 action、emotion、bbox、confidence）、objects、relations、events、confidence。
 visible_text只写画面中确实可见的文字，不要改写OCR。
 '''.strip()
+        # 有名册走“对号入座”，无名册走旧提示词，两条路径都保留。
+        system_prompt = (
+            build_roster_system_prompt(self.roster) if self.roster else PAGE_SYSTEM_PROMPT
+        )
         request = ChatRequest(
-            messages=[Message.system(PAGE_SYSTEM_PROMPT), Message.user(prompt, [str(image_path)])],
+            messages=[Message.system(system_prompt), Message.user(prompt, [str(image_path)])],
             temperature=0.1,
             json_mode=True,
             max_tokens=2200,
