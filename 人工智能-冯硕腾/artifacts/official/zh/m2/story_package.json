@@ -1,0 +1,1038 @@
+{
+  "schema_version": "m2.0",
+  "book": {
+    "book_id": "official_zh_building_blocks",
+    "title": "一起搭积木吧"
+  },
+  "characters": [
+    {
+      "character_id": "char_001",
+      "name": "花花",
+      "aliases": [],
+      "appearance": "花花",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+      ],
+      "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    },
+    {
+      "character_id": "char_002",
+      "name": "小满",
+      "aliases": [],
+      "appearance": "小满",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+      ],
+      "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    },
+    {
+      "character_id": "char_003",
+      "name": "黄米团",
+      "aliases": [],
+      "appearance": "黄米团",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+      ],
+      "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓"
+    }
+  ],
+  "style_guide": {
+    "global_style": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替",
+    "palette": "沿用原绘本主色，低对比、温暖、柔和",
+    "camera": "以儿童平视视角为主，一镜一个主要动作"
+  },
+  "story": {
+    "title": "一起搭积木吧",
+    "story_text": "学而思儿童中文分级读物阅读树学而思大阅读起搭积亲吧学而思内容中心著学生人工智能+”创新大赛纸书智伴“赛题参赛使用请分外传仅供第二届北京市LLJIL中园久酸出版社。下雨了，小满、花花只好在家里玩。“我们一起搭城堡，搭高高，还不倒。”三块、四块、五块，积木城堡没有倒。六块、八块、九块……七块、积木城堡。花花放上小木门，高高积木动了动。小满放上小木窗，高高积木晃三晃。“小心，小心，要小心。”。不好！不好！积木城堡一倒，积木满地跑。一块、两块、三块、四块、五块、六块、七块、八块、九块……。高高积木倒一地，花花很生气。“小满，都怪你！”“我不要和小满玩！”“我也不和花花玩！”。花花在家玩积木。“一个人，不好玩，真想出去找小满。”小满来到草地上。“小虫子，真好看，想和花花一起玩。”。花花的生日到了，可是花花一点儿也不开心。“想和小满一起过生日。”。小满画好了生日卡片。“花花会不会喜欢我的卡片？”“黄米团，你去哪儿？”。小满、花花见了面。“花花，生日快乐！”“生日卡片真好看！”“黄米团，你怎么来了？你咬的是什么？”。“花花，对不起！”“小满，我们一起过生日，好不好？”“我早就不生气了。”花花好开心。一块、两块、三块、四块、五块、六块、七块、八块、九块……“我们一起搭城堡，搭高高，还不倒。”。",
+    "events": [
+      {
+        "order": 1,
+        "page_no": 1,
+        "summary": "封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 2,
+        "page_no": 2,
+        "summary": "下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 3,
+        "page_no": 3,
+        "summary": "积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡。",
+        "characters": [
+          "花花",
+          "小满"
+        ]
+      },
+      {
+        "order": 4,
+        "page_no": 4,
+        "summary": "花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 5,
+        "page_no": 5,
+        "summary": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 6,
+        "page_no": 6,
+        "summary": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
+        "characters": [
+          "花花",
+          "小满"
+        ]
+      },
+      {
+        "order": 7,
+        "page_no": 7,
+        "summary": "花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩。",
+        "characters": [
+          "花花",
+          "小满"
+        ]
+      },
+      {
+        "order": 8,
+        "page_no": 8,
+        "summary": "花花的生日到了，但因为小满不在身边，她看着窗外并不开心。",
+        "characters": [
+          "花花"
+        ]
+      },
+      {
+        "order": 9,
+        "page_no": 9,
+        "summary": "小满亲手画好生日卡片，黄米团叼起卡片准备送给花花。",
+        "characters": [
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 10,
+        "page_no": 10,
+        "summary": "黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 11,
+        "page_no": 11,
+        "summary": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      },
+      {
+        "order": 12,
+        "page_no": 12,
+        "summary": "花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。",
+        "characters": [
+          "花花",
+          "小满",
+          "黄米团"
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "shot_id": "S001",
+        "page_no": 1,
+        "order": 1,
+        "duration_seconds": 9.0,
+        "start": 0.0,
+        "end": 9.0,
+        "start_state": "绘本封面；人物：花花、小满、黄米团",
+        "action": "封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡",
+        "end_state": "绘本封面；封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡完成后的状态；人物：花花、小满、黄米团",
+        "scene": "绘本封面",
+        "objects": [
+          "积木城堡",
+          "彩色积木",
+          "小狗"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：绘本封面。动作：封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "学而思儿童中文分级读物阅读树学而思大阅读起搭积亲吧学而思内容中心著学生人工智能+”创新大赛纸书智伴“赛题参赛使用请分外传仅供第二届北京市LLJIL中园久酸出版社。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S002",
+        "page_no": 2,
+        "order": 2,
+        "duration_seconds": 9.0,
+        "start": 9.0,
+        "end": 18.0,
+        "start_state": "绘本封面；封面展示花花、小满和黄米团一起搭起高高的彩色积木城堡完成后的状态；人物：花花、小满、黄米团",
+        "action": "下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡",
+        "end_state": "下雨天的室内游戏角；下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡完成后的状态；人物：花花、小满、黄米团",
+        "scene": "下雨天的室内游戏角",
+        "objects": [
+          "积木",
+          "积木城堡",
+          "雨窗"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：下雨天的室内游戏角。动作：下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "下雨了，小满、花花只好在家里玩。“我们一起搭城堡，搭高高，还不倒。”三块、四块、五块，积木城堡没有倒。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S003",
+        "page_no": 3,
+        "order": 3,
+        "duration_seconds": 9.0,
+        "start": 18.0,
+        "end": 27.0,
+        "start_state": "下雨天的室内游戏角；下雨天，花花、小满和黄米团留在室内，一起从三块积木开始搭城堡完成后的状态；人物：花花、小满、黄米团",
+        "action": "积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡",
+        "end_state": "室内游戏角；积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡完成后的状态；人物：花花、小满",
+        "scene": "室内游戏角",
+        "objects": [
+          "积木",
+          "城堡",
+          "数字"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：室内游戏角。动作：积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡。人物：花花、小满。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "六块、八块、九块……七块、积木城堡。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S004",
+        "page_no": 4,
+        "order": 4,
+        "duration_seconds": 9.0,
+        "start": 27.0,
+        "end": 36.0,
+        "start_state": "室内游戏角；积木从三块增加到九块，花花和小满认真观察城堡是否还能保持平衡完成后的状态；人物：花花、小满",
+        "action": "花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心",
+        "end_state": "室内游戏角；花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心完成后的状态；人物：花花、小满、黄米团",
+        "scene": "室内游戏角",
+        "objects": [
+          "积木城堡",
+          "小木门",
+          "小木窗"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：室内游戏角。动作：花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "花花放上小木门，高高积木动了动。小满放上小木窗，高高积木晃三晃。“小心，小心，要小心。”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S005",
+        "page_no": 5,
+        "order": 5,
+        "duration_seconds": 9.0,
+        "start": 36.0,
+        "end": 45.0,
+        "start_state": "室内游戏角；花花放上小木门，小满放上小木窗，城堡开始轻轻晃动，两人提醒彼此要小心完成后的状态；人物：花花、小满、黄米团",
+        "action": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地",
+        "end_state": "室内游戏角；小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地完成后的状态；人物：花花、小满、黄米团",
+        "scene": "室内游戏角",
+        "objects": [
+          "散落的积木",
+          "倒下的城堡"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：室内游戏角。动作：小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "不好！不好！积木城堡一倒，积木满地跑。一块、两块、三块、四块、五块、六块、七块、八块、九块……。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S006",
+        "page_no": 6,
+        "order": 6,
+        "duration_seconds": 9.0,
+        "start": 45.0,
+        "end": 54.0,
+        "start_state": "室内游戏角；小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地完成后的状态；人物：花花、小满、黄米团",
+        "action": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气",
+        "end_state": "室内游戏角；城堡倒塌后花花和小满互相责怪，两人背对着对方生气完成后的状态；人物：花花、小满",
+        "scene": "室内游戏角",
+        "objects": [
+          "散落的积木"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：室内游戏角。动作：城堡倒塌后花花和小满互相责怪，两人背对着对方生气。人物：花花、小满。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "高高积木倒一地，花花很生气。“小满，都怪你！”“我不要和小满玩！”“我也不和花花玩！”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S007",
+        "page_no": 7,
+        "order": 7,
+        "duration_seconds": 9.0,
+        "start": 54.0,
+        "end": 63.0,
+        "start_state": "室内游戏角；城堡倒塌后花花和小满互相责怪，两人背对着对方生气完成后的状态；人物：花花、小满",
+        "action": "花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩",
+        "end_state": "花花家和草地两个并排场景；花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩完成后的状态；人物：花花、小满",
+        "scene": "花花家和草地两个并排场景",
+        "objects": [
+          "积木",
+          "草地",
+          "小虫"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：花花家和草地两个并排场景。动作：花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩。人物：花花、小满。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "花花在家玩积木。“一个人，不好玩，真想出去找小满。”小满来到草地上。“小虫子，真好看，想和花花一起玩。”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S008",
+        "page_no": 8,
+        "order": 8,
+        "duration_seconds": 9.0,
+        "start": 63.0,
+        "end": 72.0,
+        "start_state": "花花家和草地两个并排场景；花花独自在家玩积木，小满来到草地看小虫，两人都想起对方并觉得一个人不好玩完成后的状态；人物：花花、小满",
+        "action": "花花的生日到了，但因为小满不在身边，她看着窗外并不开心",
+        "end_state": "花花的生日房间；花花的生日到了，但因为小满不在身边，她看着窗外并不开心完成后的状态；人物：花花",
+        "scene": "花花的生日房间",
+        "objects": [
+          "生日蛋糕",
+          "气球",
+          "窗户"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：花花的生日房间。动作：花花的生日到了，但因为小满不在身边，她看着窗外并不开心。人物：花花。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "花花的生日到了，可是花花一点儿也不开心。“想和小满一起过生日。”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S009",
+        "page_no": 9,
+        "order": 9,
+        "duration_seconds": 9.0,
+        "start": 72.0,
+        "end": 81.0,
+        "start_state": "花花的生日房间；花花的生日到了，但因为小满不在身边，她看着窗外并不开心完成后的状态；人物：花花",
+        "action": "小满亲手画好生日卡片，黄米团叼起卡片准备送给花花",
+        "end_state": "小满的书桌；小满亲手画好生日卡片，黄米团叼起卡片准备送给花花完成后的状态；人物：小满、黄米团",
+        "scene": "小满的书桌",
+        "objects": [
+          "生日卡片",
+          "画笔",
+          "红色小怪兽玩偶"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：小满的书桌。动作：小满亲手画好生日卡片，黄米团叼起卡片准备送给花花。人物：小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "小满画好了生日卡片。“花花会不会喜欢我的卡片？”“黄米团，你去哪儿？”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S010",
+        "page_no": 10,
+        "order": 10,
+        "duration_seconds": 9.0,
+        "start": 81.0,
+        "end": 90.0,
+        "start_state": "小满的书桌；小满亲手画好生日卡片，黄米团叼起卡片准备送给花花完成后的状态；人物：小满、黄米团",
+        "action": "黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面",
+        "end_state": "花花家门口与花园；黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面完成后的状态；人物：花花、小满、黄米团",
+        "scene": "花花家门口与花园",
+        "objects": [
+          "生日卡片",
+          "花朵",
+          "门口"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：花花家门口与花园。动作：黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "小满、花花见了面。“花花，生日快乐！”“生日卡片真好看！”“黄米团，你怎么来了？你咬的是什么？”。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S011",
+        "page_no": 11,
+        "order": 11,
+        "duration_seconds": 9.0,
+        "start": 90.0,
+        "end": 99.0,
+        "start_state": "花花家门口与花园；黄米团叼着生日卡片来找花花，小满也来到门外，两位朋友重新见面完成后的状态；人物：花花、小满、黄米团",
+        "action": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友",
+        "end_state": "花花的生日房间；花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友完成后的状态；人物：花花、小满、黄米团",
+        "scene": "花花的生日房间",
+        "objects": [
+          "生日礼物",
+          "生日蛋糕",
+          "卡片"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：花花的生日房间。动作：花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "“花花，对不起！”“小满，我们一起过生日，好不好？”“我早就不生气了。”花花好开心。",
+        "dialogue": [],
+        "transition": "尾帧与下一镜起始状态衔接"
+      },
+      {
+        "shot_id": "S012",
+        "page_no": 12,
+        "order": 12,
+        "duration_seconds": 9.0,
+        "start": 99.0,
+        "end": 108.0,
+        "start_state": "花花的生日房间；花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友完成后的状态；人物：花花、小满、黄米团",
+        "action": "花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了",
+        "end_state": "明亮的室内游戏角；花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了完成后的状态；人物：花花、小满、黄米团",
+        "scene": "明亮的室内游戏角",
+        "objects": [
+          "积木城堡",
+          "彩色积木",
+          "小狗"
+        ],
+        "character_refs": [
+          {
+            "character_id": "char_001",
+            "name": "花花",
+            "visual_prompt": "花花，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0008.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_002",
+            "name": "小满",
+            "visual_prompt": "小满，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0003.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0006.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0007.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          },
+          {
+            "character_id": "char_003",
+            "name": "黄米团",
+            "visual_prompt": "黄米团，保持绘本原有外貌、服装、体型、配饰与主色一致，儿童绘本圆润轮廓",
+            "reference_images": [
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0001.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0002.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0004.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0005.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0009.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0010.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0011.jpg",
+              "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+            ]
+          }
+        ],
+        "reference_images": [
+          "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\zh\\pages\\page_0012.jpg"
+        ],
+        "visual_prompt": "明亮温暖的水彩儿童绘本，圆润线条，室内生活与草地场景交替。场景：明亮的室内游戏角。动作：花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。人物：花花、小满、黄米团。角色外观严格参考角色卡和当前页参考图，构图温暖，适合4至8岁儿童。",
+        "negative_prompt": "角色换脸，服装漂移，画风突变，肢体畸变，文字乱码，恐怖，暴力，成人化",
+        "narration": "一块、两块、三块、四块、五块、六块、七块、八块、九块……“我们一起搭城堡，搭高高，还不倒。”。",
+        "dialogue": [],
+        "transition": "淡出"
+      }
+    ]
+  },
+  "generator": {
+    "status": "disabled"
+  },
+  "quality": {
+    "status": "pass",
+    "errors": []
+  },
+  "created_at": "2026-11-14T08:53:42.737934+00:00"
+}
