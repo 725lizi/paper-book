@@ -14,6 +14,17 @@ import {
 } from '../api/client.js'
 import { getM4SessionId } from '../utils/session.js'
 
+// 点击目标后立即暂停正在播放的媒体（对应“点击→视频立即暂停→展示目标信息”）
+function pauseMedia() {
+  document.querySelectorAll('video, audio').forEach((element) => {
+    try {
+      if (!element.paused) element.pause()
+    } catch {
+      // 某些浏览器对未就绪的媒体 pause 会抛错，忽略
+    }
+  })
+}
+
 // ===== 模式一：任务问答 + 语义对象触控 =====
 function AskAndTap() {
   const [jobId, setJobId] = useState(() => getCurrentJob())
@@ -262,6 +273,9 @@ function CoordinateTouch() {
     const rect = image.getBoundingClientRect()
     const x = ((event.clientX - rect.left) / rect.width) * image.naturalWidth
     const y = ((event.clientY - rect.top) / rect.height) * image.naturalHeight
+    // 44 CSS px 的最小触控目标，换算回原图像素作为命中容差
+    const hitRadius = Math.max(12, (44 * image.naturalWidth) / Math.max(1, rect.width))
+    pauseMedia()
     setBusy(true)
     setError('')
     try {
@@ -270,6 +284,7 @@ function CoordinateTouch() {
         page_no: demo.touch.page_no,
         x,
         y,
+        hit_radius: hitRadius,
       })
       setResult(data)
     } catch (reason) {
@@ -337,13 +352,26 @@ function CoordinateTouch() {
               {result ? (
                 <>
                   <h3>{result.target_name || '画面候选对象'}</h3>
+                  <p className={result.hit ? 'muted' : 'warning-text'}>
+                    {result.hit ? `已命中（容差 ${Math.round(result.hit_radius)} 像素）` : result.hint}
+                  </p>
                   <p>边界框：<code>{result.selected.bbox.join(', ')}</code></p>
                   <p>点击是否落在候选内：{result.selected.contains_click ? '是' : '否'}</p>
+                  {result.distance_px !== null && result.distance_px !== undefined && (
+                    <p>离候选框：{result.distance_px} 像素</p>
+                  )}
                   <p>候选得分：{(result.selected.score * 100).toFixed(1)}%</p>
                   <p>候选数量：{result.candidates.length}</p>
                   <p className={result.ambiguous ? 'warning-text' : 'muted'}>
                     {result.ambiguous ? '相似候选较多，真实界面应让儿童二次确认。' : '当前候选较明确。'}
                   </p>
+                  {result.overlay_url && (
+                    <p>
+                      <a href={result.overlay_url} target='_blank' rel='noreferrer'>
+                        查看服务端标注图
+                      </a>
+                    </p>
+                  )}
                 </>
               ) : (
                 <p className="empty-state">请点击画面中的小目标。</p>

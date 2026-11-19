@@ -1,3 +1,13 @@
+// 麦克风录音：既产出整段 WAV（兜底），也在说话过程中持续吐出 16k PCM 分片（流式识别用）。
+//
+// 为什么要分片：整段识别要等录音结束才开始，Vosk 大约 0.7 倍实时，说 3 秒就要
+// 识别 2 秒多，2 秒门槛根本不可能达标。改成边说边上传后，识别几乎全部发生在
+// “说”的过程中，说完只剩最后一小段。
+const TARGET_RATE = 16000
+// 0.3 秒一片：单片识别约 0.22 秒，留出上传和调度的余量，避免积压
+const DEFAULT_CHUNK_SECONDS = 0.3
+
+
 function mergeChunks(chunks) {
   const length = chunks.reduce((total, chunk) => total + chunk.length, 0)
   const result = new Float32Array(length)
@@ -10,7 +20,7 @@ function mergeChunks(chunks) {
 }
 
 
-function resample(samples, sourceRate, targetRate = 16000) {
+function resample(samples, sourceRate, targetRate = TARGET_RATE) {
   if (sourceRate === targetRate) return samples
   const ratio = sourceRate / targetRate
   const length = Math.round(samples.length / ratio)
@@ -21,6 +31,16 @@ function resample(samples, sourceRate, targetRate = 16000) {
     const right = Math.min(left + 1, samples.length - 1)
     const weight = sourceIndex - left
     result[index] = samples[left] * (1 - weight) + samples[right] * weight
+  }
+  return result
+}
+
+
+function floatToInt16(samples) {
+  const result = new Int16Array(samples.length)
+  for (let index = 0; index < samples.length; index += 1) {
+    const value = Math.max(-1, Math.min(1, samples[index]))
+    result[index] = value < 0 ? value * 0x8000 : value * 0x7fff
   }
   return result
 }
@@ -57,7 +77,7 @@ function encodeWav(samples, sampleRate) {
 }
 
 
-function toBase64(bytes) {
+function bytesToBase64(bytes) {
   let binary = ''
   const block = 0x8000
   for (let index = 0; index < bytes.length; index += block) {
@@ -67,11 +87,29 @@ function toBase64(bytes) {
 }
 
 
-export async function startWavRecording() {
+function toBase64(bytes) {
+  return bytesToBase64(bytes)
+}
+
+
+/** Int16 PCM 转 base64，给 /api/m4/asr-chunk 用。 */
+export function pcmToBase64(int16Samples) {
+  const bytes = new Uint8Array(int16Samples.buffer, int16Samples.byteOffset, int16Samples.byteLength)
+  return bytesToBase64(bytes)
+}
+
+
+export async function startWavRecording({ onChunk, chunkSeconds = DEFAULT_CHUNK_SECONDS } = {}) {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('当前浏览器不支持麦克风录音。')
   }
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+      channelCount: 1,
+      echoCancellation: true,
+      noiseSuppression: true,
+    },
+  })
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
   const context = new AudioContextClass()
   await context.resume()
@@ -80,8 +118,25 @@ export async function startWavRecording() {
   const silentGain = context.createGain()
   silentGain.gain.value = 0
   const chunks = []
+  let pending = new Float32Array(0)
+  const sourceRate = context.sampleRate
+  const needSamples = Math.max(1, Math.round(sourceRate * chunkSeconds))
+
   processor.onaudioprocess = (event) => {
-    chunks.push(new Float32Array(event.inputBuffer.getChannelData(0)))
+    const block = new Float32Array(event.inputBuffer.getChannelData(0))
+    chunks.push(block)
+    if (!onChunk) return
+    // 按固定长度切片再重采样，保证分片之间不重叠、不丢样本
+    const merged = new Float32Array(pending.length + block.length)
+    merged.set(pending)
+    merged.set(block, pending.length)
+    let offset = 0
+    while (merged.length - offset >= needSamples) {
+      const slice = merged.slice(offset, offset + needSamples)
+      onChunk(floatToInt16(resample(slice, sourceRate, TARGET_RATE)))
+      offset += needSamples
+    }
+    pending = merged.slice(offset)
   }
   source.connect(processor)
   processor.connect(silentGain)
@@ -92,14 +147,14 @@ export async function startWavRecording() {
     source.disconnect()
     silentGain.disconnect()
     stream.getTracks().forEach((track) => track.stop())
-    const sourceRate = context.sampleRate
     await context.close()
     const merged = mergeChunks(chunks)
     if (!merged.length) throw new Error('没有录到声音。')
-    const pcm = resample(merged, sourceRate, 16000)
-    return toBase64(encodeWav(pcm, 16000))
+    const pcm = resample(merged, sourceRate, TARGET_RATE)
+    // 尾部不足一个分片的部分单独返回，由调用方以 final=true 发出去
+    const remainder = pending.length ? floatToInt16(resample(pending, sourceRate, TARGET_RATE)) : null
+    return { wavBase64: toBase64(encodeWav(pcm, TARGET_RATE)), remainder }
   }
 
-  return { stop }
+  return { stop, sampleRate: sourceRate }
 }
-
