@@ -36,6 +36,9 @@ yarn-error.log*
 pnpm-debug.log*
 dist-node/
 dist-ui/
+# 前端构建产物：现场由 demo_server 同源托管，构建后随交付包一起走
+!frontend/dist/
+!frontend/dist/**
 .pnpm-store/
 coverage/
 *.local
@@ -79,3 +82,7 @@ artifacts/
 .vscode/*
 !.vscode/extensions.json
 *.code-workspace
+
+# Vosk 中文路径的 ASCII 缓存（运行期自动生成，不入库）
+lingxi_vosk_*/
+pytest-of-*/
