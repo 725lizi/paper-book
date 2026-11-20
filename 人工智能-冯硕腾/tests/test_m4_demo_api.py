@@ -72,6 +72,17 @@ class M4ApiTest(unittest.TestCase):
         self.assertEqual(history.status_code, 200)
         self.assertEqual(len(history.json()['turns']), 2)
 
+    def test_m4_command_route(self):
+        response = self.client.post('/api/m4/command', json={
+            'session_id': 'api-m4-command',
+            'book_id': 'official_zh',
+            'question': '\u627e\u5230\u4e24\u4eba\u89c1\u9762\u7684\u753b\u9762',
+        })
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body['action']['type'], 'find_frame')
+        self.assertEqual(body['evidence_pages'], [10])
+
 
 if __name__ == '__main__':
     unittest.main()

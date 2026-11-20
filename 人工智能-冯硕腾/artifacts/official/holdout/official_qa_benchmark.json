@@ -23,8 +23,8 @@
   "answer_accuracy": 1.0,
   "evidence_accuracy": 1.0,
   "latency_ms": {
-    "mean": 0.42,
-    "p95": 1.07
+    "mean": 0.56,
+    "p95": 1.68
   },
   "results": [
     {
@@ -42,7 +42,7 @@
       "answer": "他们在搭积木城堡。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.07
+      "latency_ms": 1.12
     },
     {
       "query_id": "Hofficial_zh-02",
@@ -57,7 +57,7 @@
       "answer": "小满打喷嚏震倒了积木城堡，所以九块积木全散了。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.36
+      "latency_ms": 0.37
     },
     {
       "query_id": "Hofficial_zh-03",
@@ -72,7 +72,7 @@
       "answer": "花花生日时小满不在身边，所以她看着窗外一点也不开心。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.33
+      "latency_ms": 0.35
     },
     {
       "query_id": "Hofficial_zh-04",
@@ -87,7 +87,7 @@
       "answer": "和好了。花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.3
+      "latency_ms": 0.33
     },
     {
       "query_id": "Hofficial_zh-05",
@@ -102,7 +102,7 @@
       "answer": "生日卡片送给花花，由黄米团叼到她家门口。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.35
     },
     {
       "query_id": "Hofficial_en-01",
@@ -119,7 +119,7 @@
       "answer": "Kuan is scared during the scary parts of the film.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.38
+      "latency_ms": 1.68
     },
     {
       "query_id": "Hofficial_en-02",
@@ -134,7 +134,7 @@
       "answer": "They decide to use their saved money to buy snacks before the film begins.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.37
+      "latency_ms": 0.41
     },
     {
       "query_id": "Hofficial_en-03",
@@ -151,7 +151,7 @@
       "answer": "Kuan and the narrator saved their money for a new toy, then decided to use it for snacks.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.38
+      "latency_ms": 0.39
     },
     {
       "query_id": "Hofficial_en-04",
@@ -168,7 +168,7 @@
       "answer": "The sport is karate.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.37
+      "latency_ms": 0.39
     },
     {
       "query_id": "Hofficial_en-05",
@@ -183,7 +183,7 @@
       "answer": "No. Dad is asleep at the dinner table and is snoring.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.37
+      "latency_ms": 0.39
     },
     {
       "query_id": "Hofficial_en-06",
@@ -198,7 +198,7 @@
       "answer": "It is the blue cinema robot sitting beside Kuan.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.36
+      "latency_ms": 0.39
     }
   ]
 }

@@ -1,0 +1,127 @@
+{
+  "scope": "official M4 interaction commands; curated baseline, not hidden set",
+  "cases": 8,
+  "correct": 8,
+  "accuracy": 1.0,
+  "mean_latency_ms": 0.3,
+  "results": [
+    {
+      "id": "zh_highlight_birthday",
+      "book_id": "official_zh",
+      "query": "高亮“生日快乐”",
+      "expected_action": "highlight_text",
+      "expected_page": 10,
+      "actual_action": "highlight_text",
+      "actual_pages": [
+        8,
+        10,
+        11
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.36
+    },
+    {
+      "id": "zh_find_reunion",
+      "book_id": "official_zh",
+      "query": "找到两人见面的画面",
+      "expected_action": "find_frame",
+      "expected_page": 10,
+      "actual_action": "find_frame",
+      "actual_pages": [
+        10
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.26
+    },
+    {
+      "id": "zh_find_text_typo",
+      "book_id": "official_zh",
+      "query": "找到“还不傻”",
+      "expected_action": "find_text",
+      "expected_page": 12,
+      "actual_action": "find_text",
+      "actual_pages": [
+        2,
+        12
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.17
+    },
+    {
+      "id": "zh_click_dog",
+      "book_id": "official_zh",
+      "query": "点击黄米团",
+      "expected_action": "click_object",
+      "expected_page": 10,
+      "actual_action": "click_object",
+      "actual_pages": [
+        10
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.04
+    },
+    {
+      "id": "zh_resume",
+      "book_id": "official_zh",
+      "query": "继续播放",
+      "expected_action": "resume",
+      "actual_action": "resume",
+      "actual_pages": [],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.01
+    },
+    {
+      "id": "en_highlight_karate",
+      "book_id": "official_en",
+      "query": "highlight \"KARATE\"",
+      "expected_action": "highlight_text",
+      "expected_page": 25,
+      "actual_action": "highlight_text",
+      "actual_pages": [
+        24,
+        25
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 1.56
+    },
+    {
+      "id": "en_click_car",
+      "book_id": "official_en",
+      "query": "click \"Talking car\"",
+      "expected_action": "click_object",
+      "expected_page": 24,
+      "actual_action": "click_object",
+      "actual_pages": [
+        24
+      ],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.03
+    },
+    {
+      "id": "en_continue",
+      "book_id": "official_en",
+      "query": "continue",
+      "expected_action": "resume",
+      "actual_action": "resume",
+      "actual_pages": [],
+      "action_ok": true,
+      "page_ok": true,
+      "correct": true,
+      "latency_ms": 0.01
+    }
+  ]
+}

@@ -20,6 +20,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'official paraphrased QA benchmark failed' }
     & $python scripts\benchmark_official_touch.py --package-root $project
     if ($LASTEXITCODE -ne 0) { throw 'official touch benchmark failed' }
+    & $python scripts\benchmark_interactive_commands.py --package-root $project
+    if ($LASTEXITCODE -ne 0) { throw 'interactive command benchmark failed' }
     if (Test-Path (Join-Path $project 'artifacts\official\real_vlm_reviewed')) {
         & $python scripts\summarize_real_vlm.py --package-root $project --output (Join-Path $project 'artifacts\official\real_vlm_quality.json')
         if ($LASTEXITCODE -ne 0) { throw 'real VLM quality summary failed' }

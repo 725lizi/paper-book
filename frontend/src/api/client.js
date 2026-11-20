@@ -442,6 +442,21 @@ export async function postM4Ask(question, sessionId, bookId = 'zh', { signal } =
   return readJson(response, '书内问答响应解析失败。')
 }
 
+export async function postM4Command(question, sessionId, bookId = 'official_zh', { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/command'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ question, session_id: sessionId, book_id: bookId }),
+      signal,
+    },
+    30000,
+  )
+  await assertOk(response)
+  return readJson(response, 'interactive command response parse failed.')
+}
+
 export async function postM4Audio(audioBase64, sessionId, bookId = 'zh', { signal } = {}) {
   const response = await fetchWithTimeout(
     buildUrl('/api/m4/ask-audio'),

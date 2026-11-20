@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "zh_highlight_birthday",
+      "book_id": "official_zh",
+      "query": "\u9ad8\u4eae\u201c\u751f\u65e5\u5feb\u4e50\u201d",
+      "expected_action": "highlight_text",
+      "expected_page": 10
+    },
+    {
+      "id": "zh_find_reunion",
+      "book_id": "official_zh",
+      "query": "\u627e\u5230\u4e24\u4eba\u89c1\u9762\u7684\u753b\u9762",
+      "expected_action": "find_frame",
+      "expected_page": 10
+    },
+    {
+      "id": "zh_find_text_typo",
+      "book_id": "official_zh",
+      "query": "\u627e\u5230\u201c\u8fd8\u4e0d\u50bb\u201d",
+      "expected_action": "find_text",
+      "expected_page": 12
+    },
+    {
+      "id": "zh_click_dog",
+      "book_id": "official_zh",
+      "query": "\u70b9\u51fb\u9ec4\u7c73\u56e2",
+      "expected_action": "click_object",
+      "expected_page": 10
+    },
+    {
+      "id": "zh_resume",
+      "book_id": "official_zh",
+      "query": "\u7ee7\u7eed\u64ad\u653e",
+      "expected_action": "resume"
+    },
+    {
+      "id": "en_highlight_karate",
+      "book_id": "official_en",
+      "query": "highlight \"KARATE\"",
+      "expected_action": "highlight_text",
+      "expected_page": 25
+    },
+    {
+      "id": "en_click_car",
+      "book_id": "official_en",
+      "query": "click \"Talking car\"",
+      "expected_action": "click_object",
+      "expected_page": 24
+    },
+    {
+      "id": "en_continue",
+      "book_id": "official_en",
+      "query": "continue",
+      "expected_action": "resume"
+    }
+  ]
+}

@@ -62,6 +62,19 @@ async def m4_ask(payload: AskTextIn) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@router.post('/m4/command')
+async def m4_command(payload: AskTextIn) -> dict[str, Any]:
+    try:
+        return await run_in_threadpool(
+            _service().ask_text,
+            payload.session_id,
+            payload.question,
+            payload.book_id,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @router.post('/m4/ask-audio', summary='语音提问')
 async def m4_ask_audio(payload: AskAudioIn) -> dict[str, Any]:
     try:

@@ -23,8 +23,8 @@
   "answer_accuracy": 1.0,
   "evidence_accuracy": 1.0,
   "latency_ms": {
-    "mean": 0.33,
-    "p95": 0.36
+    "mean": 0.47,
+    "p95": 1.26
   },
   "results": [
     {
@@ -42,7 +42,7 @@
       "answer": "他们在搭积木城堡。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 1.04
+      "latency_ms": 1.26
     },
     {
       "query_id": "10",
@@ -57,7 +57,7 @@
       "answer": "花花放上小木门、小满放上小木窗后，高高的积木城堡开始晃动。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.42
     },
     {
       "query_id": "13",
@@ -72,7 +72,7 @@
       "answer": "小满打了个喷嚏，九块积木搭成的城堡倒塌，积木散落一地。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.39
     },
     {
       "query_id": "14",
@@ -87,7 +87,7 @@
       "answer": "小满打喷嚏震倒了积木城堡，所以九块积木全散了。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.3
+      "latency_ms": 0.39
     },
     {
       "query_id": "17",
@@ -102,7 +102,7 @@
       "answer": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.38
     },
     {
       "query_id": "21",
@@ -117,7 +117,7 @@
       "answer": "花花在家想念小满，小满在草地也想和花花玩。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.37
     },
     {
       "query_id": "24",
@@ -132,7 +132,7 @@
       "answer": "花花在家想念小满，小满在草地也想和花花玩。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.28
+      "latency_ms": 0.37
     },
     {
       "query_id": "25",
@@ -147,7 +147,7 @@
       "answer": "花花在家想念小满，小满在草地也想和花花玩。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.38
     },
     {
       "query_id": "28",
@@ -162,7 +162,7 @@
       "answer": "花花生日时小满不在身边，所以她看着窗外一点也不开心。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.28
+      "latency_ms": 0.37
     },
     {
       "query_id": "31",
@@ -177,7 +177,7 @@
       "answer": "生日卡片是小满亲手画好的。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.28
+      "latency_ms": 0.39
     },
     {
       "query_id": "32",
@@ -192,7 +192,7 @@
       "answer": "生日卡片送给花花，由黄米团叼到她家门口。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.39
     },
     {
       "query_id": "35",
@@ -207,7 +207,7 @@
       "answer": "黄米团叼着送给花花的生日卡片。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.37
     },
     {
       "query_id": "36",
@@ -222,7 +222,7 @@
       "answer": "小狗叫黄米团。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.34
+      "latency_ms": 0.41
     },
     {
       "query_id": "41",
@@ -239,7 +239,7 @@
       "answer": "花花重新见到小满并收到生日卡片后很开心。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.38
     },
     {
       "query_id": "44",
@@ -254,7 +254,7 @@
       "answer": "和好了。花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.28
+      "latency_ms": 0.37
     },
     {
       "query_id": "46",
@@ -269,7 +269,7 @@
       "answer": "不是原来的城堡；结尾两人重新搭起了一座更长、更稳的积木城堡。",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.29
+      "latency_ms": 0.37
     },
     {
       "query_id": "05",
@@ -286,7 +286,7 @@
       "answer": "The narrator likes Kung Fu Charlie and action films with talking cars.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.35
+      "latency_ms": 1.88
     },
     {
       "query_id": "08",
@@ -301,7 +301,7 @@
       "answer": "The narrator avoids musicals because dancing and singing make them cry.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.34
+      "latency_ms": 0.43
     },
     {
       "query_id": "11",
@@ -318,7 +318,7 @@
       "answer": "Kuan is scared during the scary parts of the film.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.33
+      "latency_ms": 0.43
     },
     {
       "query_id": "13",
@@ -333,7 +333,7 @@
       "answer": "It is the blue cinema robot sitting beside Kuan.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.34
+      "latency_ms": 0.42
     },
     {
       "query_id": "17",
@@ -348,7 +348,7 @@
       "answer": "Kuan is braver now and only covers a little of his eyes.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.36
+      "latency_ms": 0.43
     },
     {
       "query_id": "20",
@@ -363,7 +363,7 @@
       "answer": "He is Dad, sitting beside Kuan in the cinema.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.33
+      "latency_ms": 0.43
     },
     {
       "query_id": "22",
@@ -378,7 +378,7 @@
       "answer": "The arcade score shown on the screen is 368.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.34
+      "latency_ms": 0.42
     },
     {
       "query_id": "25",
@@ -393,7 +393,7 @@
       "answer": "The cinema snack counter has popcorn, chips and candy.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.34
+      "latency_ms": 0.42
     },
     {
       "query_id": "28",
@@ -410,7 +410,7 @@
       "answer": "This is popcorn from the cinema popcorn machine.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.42
     },
     {
       "query_id": "30",
@@ -425,7 +425,7 @@
       "answer": "Kuan offers to buy the popcorn using money the children saved.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.33
+      "latency_ms": 0.41
     },
     {
       "query_id": "32",
@@ -442,7 +442,7 @@
       "answer": "Kuan and the narrator saved their money for a new toy, then decided to use it for snacks.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.41
     },
     {
       "query_id": "33",
@@ -457,7 +457,7 @@
       "answer": "They decide to use their saved money to buy snacks before the film begins.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.43
     },
     {
       "query_id": "39",
@@ -472,7 +472,7 @@
       "answer": "The narrator is eating popcorn while waiting nervously for the film.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.31
+      "latency_ms": 0.41
     },
     {
       "query_id": "41",
@@ -488,7 +488,7 @@
       "answer": "The talking car can do karate.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.31
+      "latency_ms": 0.43
     },
     {
       "query_id": "43",
@@ -504,7 +504,7 @@
       "answer": "The sport is karate.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.31
+      "latency_ms": 0.42
     },
     {
       "query_id": "46",
@@ -519,7 +519,7 @@
       "answer": "Kuan and the narrator discuss the film and say they want to see it again.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.31
+      "latency_ms": 0.42
     },
     {
       "query_id": "49",
@@ -534,7 +534,7 @@
       "answer": "No. Dad is asleep at the dinner table and is snoring.",
       "answer_correct": true,
       "evidence_correct": true,
-      "latency_ms": 0.32
+      "latency_ms": 0.42
     }
   ]
 }

@@ -3,7 +3,7 @@
   "cases": 6,
   "target_correct": 6,
   "contains_click_rate": 1.0,
-  "mean_latency_ms": 25.04,
+  "mean_latency_ms": 29.25,
   "results": [
     {
       "book_id": "official_zh",
@@ -20,7 +20,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 14.19
+      "latency_ms": 15.99
     },
     {
       "book_id": "official_zh",
@@ -37,7 +37,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 11.96
+      "latency_ms": 13.6
     },
     {
       "book_id": "official_zh",
@@ -54,7 +54,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 15.6
+      "latency_ms": 18.97
     },
     {
       "book_id": "official_en",
@@ -71,7 +71,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 48.41
+      "latency_ms": 55.76
     },
     {
       "book_id": "official_en",
@@ -88,7 +88,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 40.91
+      "latency_ms": 48.42
     },
     {
       "book_id": "official_en",
@@ -105,7 +105,7 @@
       ],
       "score": 0.98,
       "source": "page_object_catalog",
-      "latency_ms": 19.19
+      "latency_ms": 22.76
     }
   ]
 }

@@ -12,6 +12,7 @@ from typing import Any
 from ..grounding import click_grounding
 from ..retrieval import HybridPageIndex, answer_question
 from ..speech import recognize_vosk
+from .commands import route_interactive_command
 from .knowledge import StoryKnowledgeBase
 from .session import SessionStore
 
@@ -185,6 +186,7 @@ class M4DemoService:
                 'languages': list(self.books),
                 'voice_output_browser': True,
                 'video_clip_search': True,
+                'interactive_commands': True,
                 'story_knowledge_base': bool(self.knowledge.books),
                 'touch_object_catalog': True,
                 'touch_grounding': True,
@@ -211,6 +213,26 @@ class M4DemoService:
         started = time.perf_counter()
         book_key = self._select_book(book_id, question)
         book = self.books[book_key]
+        command_result = route_interactive_command(book_key, book, question)
+        if command_result is not None:
+            elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
+            command_result['session_id'] = session_id
+            command_result['input_modality'] = 'text'
+            command_result['answer_text_for_tts'] = command_result['answer']
+            command_result['timing_ms'] = {'retrieval': elapsed_ms, 'total': elapsed_ms}
+            self.sessions.append(
+                session_id,
+                'text',
+                {'question': question, 'book_id': book_key, 'language': command_result['language']},
+                {
+                    'answer': command_result['answer'],
+                    'action': command_result['action'],
+                    'evidence_pages': command_result['evidence_pages'],
+                    'video_clips': command_result['video_clips'],
+                    'timing_ms': command_result['timing_ms'],
+                },
+            )
+            return command_result
         memory = self.sessions.memory(session_id + '::' + book_key)
         fact = self.knowledge.answer(book_key, question)
         if fact is not None:

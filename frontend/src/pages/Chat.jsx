@@ -214,6 +214,9 @@ export default function Chat() {
                 {turn.user?.book_id && <span className='history-modality'>{turn.user.book_id}</span>}
                 <p className='answer-question'>问：{turn.user?.question || turn.user?.asr_text || '点击了画面'}</p>
                 <p className='answer-text'>{turn.assistant?.answer || '已记录触控位置'}</p>
+                {turn.assistant?.action && (
+                  <span className='muted'>Action: {turn.assistant.action.type}</span>
+                )}
                 {turn.assistant?.evidence_pages?.length > 0 && (
                   <span className='muted'>证据页：{turn.assistant.evidence_pages.join('、')}</span>
                 )}
