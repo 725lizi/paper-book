@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import Optional
 
 from .base import BaseAgent
+from .composer import ComposerAgent
 from .context import PipelineState
 from .interaction import InteractionAgent
 from .story import StoryAgent
@@ -28,11 +29,12 @@ class Orchestrator:
 
     @classmethod
     def default(cls) -> "Orchestrator":
-        """完整顺序：理解 -> 分镜 -> 视频 -> 交互。"""
+        """完整顺序：理解 -> 分镜 -> 视频 -> 自动合成 -> 交互。"""
         return cls([
             UnderstandAgent(),
             StoryAgent(),
             VideoAgent(),
+            ComposerAgent(),
             InteractionAgent(),
         ])
 

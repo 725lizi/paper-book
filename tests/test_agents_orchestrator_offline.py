@@ -361,6 +361,11 @@ check("门槛常量为0.60", report["threshold"] == 0.60)
 check("门槛判定与正确率一致",
       report["meets_threshold"] == (report["accuracy"] >= report["threshold"]))
 
+# 11. 默认编排顺序：理解 -> 分镜 -> 视频 -> 自动合成 -> 交互
+default_names = [agent.name for agent in Orchestrator.default().agents]
+check("默认编排为五 Agent 且顺序正确",
+      default_names == ["understand", "story", "video", "composer", "interaction"])
+
 # 清理临时目录
 shutil.rmtree(WORK, ignore_errors=True)
 

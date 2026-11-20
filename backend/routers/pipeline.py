@@ -14,6 +14,7 @@ from fastapi import APIRouter, File, HTTPException, UploadFile, status
 from pydantic import BaseModel
 
 from backend.agents import (
+    ComposerAgent,
     InteractionAgent,
     Orchestrator,
     PipelineState,
@@ -81,6 +82,7 @@ def _run_in_background(state: PipelineState) -> None:
         UnderstandAgent(),
         StoryAgent(use_llm=False),
         VideoAgent(use_real=False),
+        ComposerAgent(),
         interaction,
     ]
     try:
