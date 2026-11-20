@@ -1,0 +1,159 @@
+{
+  "scope": "official competition picture books: Building Blocks (zh) and Going to the Cinema (en)",
+  "cases": 10,
+  "answer_correct": 10,
+  "evidence_correct": 10,
+  "answer_accuracy": 1.0,
+  "evidence_accuracy": 1.0,
+  "latency_ms": {
+    "mean": 0.63,
+    "p95": 1.14
+  },
+  "results": [
+    {
+      "book_id": "official_zh",
+      "question": "花花和小满为什么吵架？",
+      "expected_pages": [
+        6
+      ],
+      "evidence_pages": [
+        6
+      ],
+      "answer": "城堡倒塌后花花和小满互相责怪，两人背对着对方生气。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.33
+    },
+    {
+      "book_id": "official_zh",
+      "question": "城堡为什么会倒？",
+      "expected_pages": [
+        5
+      ],
+      "evidence_pages": [
+        5
+      ],
+      "answer": "小满打了一个喷嚏，九块积木搭成的城堡倒下，积木散落一地。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.19
+    },
+    {
+      "book_id": "official_zh",
+      "question": "花花生日时为什么难过？",
+      "expected_pages": [
+        8
+      ],
+      "evidence_pages": [
+        8
+      ],
+      "answer": "花花的生日到了，但因为小满不在身边，她看着窗外并不开心。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.22
+    },
+    {
+      "book_id": "official_zh",
+      "question": "谁把生日卡片送给花花？",
+      "expected_pages": [
+        9,
+        10
+      ],
+      "evidence_pages": [
+        9
+      ],
+      "answer": "小满亲手画好生日卡片，黄米团叼起卡片准备送给花花。；人物：小满、黄米团",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.21
+    },
+    {
+      "book_id": "official_zh",
+      "question": "两个人最后和好了吗？",
+      "expected_pages": [
+        11,
+        12
+      ],
+      "evidence_pages": [
+        12,
+        11
+      ],
+      "answer": "花花向小满道歉，小满邀请花花一起过生日，两人重新成为好朋友。；花花和小满重新搭起一座更长的积木城堡，友谊和积木城堡都恢复了。",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.18
+    },
+    {
+      "book_id": "official_en",
+      "question": "Why is Kuan afraid of films?",
+      "expected_pages": [
+        7
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.93
+    },
+    {
+      "book_id": "official_en",
+      "question": "Who goes to the cinema?",
+      "expected_pages": [
+        7,
+        20
+      ],
+      "evidence_pages": [
+        7
+      ],
+      "answer": "Kuan hides from a scary scene while the narrator watches with popcorn.；人物：Kuan、Dad、Narrator",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.79
+    },
+    {
+      "book_id": "official_en",
+      "question": "What snack does the narrator like?",
+      "expected_pages": [
+        13
+      ],
+      "evidence_pages": [
+        13
+      ],
+      "answer": "A fishlike cinema worker stands behind a counter of snacks.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 1.14
+    },
+    {
+      "book_id": "official_en",
+      "question": "What happens in the film?",
+      "expected_pages": [
+        24,
+        25
+      ],
+      "evidence_pages": [
+        24
+      ],
+      "answer": "A talking car performs a karate move on the cinema screen.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 0.88
+    },
+    {
+      "book_id": "official_en",
+      "question": "Why does Dad not talk about the film at dinner?",
+      "expected_pages": [
+        28
+      ],
+      "evidence_pages": [
+        28
+      ],
+      "answer": "Dad is asleep at the dinner table after the cinema trip.",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "latency_ms": 1.46
+    }
+  ]
+}

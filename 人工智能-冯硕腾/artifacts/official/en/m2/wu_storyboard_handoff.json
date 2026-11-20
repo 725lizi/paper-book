@@ -1,0 +1,1679 @@
+{
+  "schema_version": "m2.0",
+  "book": {
+    "book_id": "official_en_going_to_the_cinema",
+    "title": "Going to the Cinema"
+  },
+  "style_guide": {
+    "global_style": "Dark cinema atmosphere with warm character illustrations",
+    "palette": "preserve the original palette with warm, soft, low-contrast lighting",
+    "camera": "child-height camera, one main action per shot"
+  },
+  "characters": [
+    {
+      "character_id": "char_001",
+      "name": "Narrator",
+      "aliases": [],
+      "appearance": "Narrator",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+      ],
+      "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    },
+    {
+      "character_id": "char_002",
+      "name": "Kuan",
+      "aliases": [],
+      "appearance": "Kuan",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+      ],
+      "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    },
+    {
+      "character_id": "char_003",
+      "name": "Dad",
+      "aliases": [],
+      "appearance": "Dad",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+      ],
+      "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    },
+    {
+      "character_id": "char_004",
+      "name": "Robot",
+      "aliases": [],
+      "appearance": "Robot",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+      ],
+      "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    },
+    {
+      "character_id": "char_005",
+      "name": "Usher",
+      "aliases": [],
+      "appearance": "Usher",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg"
+      ],
+      "visual_prompt": "Usher, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    },
+    {
+      "character_id": "char_006",
+      "name": "Talking car",
+      "aliases": [],
+      "appearance": "Talking car",
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0024.jpg"
+      ],
+      "visual_prompt": "Talking car, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S001",
+      "page_no": 1,
+      "order": 1,
+      "duration_seconds": 5.714285714285714,
+      "start": 0.0,
+      "end": 5.71,
+      "start_state": "Scene: cinema exterior; characters: no clearly identified character",
+      "action": "The cover shows a cinema screen and the title",
+      "end_state": "Scene: cinema exterior; after action: The cover shows a cinema screen and the title; characters: no clearly identified character",
+      "scene": "cinema exterior",
+      "objects": [
+        "cinema",
+        "screen"
+      ],
+      "character_refs": [],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0001.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema exterior. Action: The cover shows a cinema screen and the title. Characters: no clearly identified character. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "GoingtotheCinemaStorybyTedKluckandAlliHorstPicturesbyXiuminZhang上东电子音像出版社。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S002",
+      "page_no": 2,
+      "order": 2,
+      "duration_seconds": 5.714285714285714,
+      "start": 5.71,
+      "end": 11.43,
+      "start_state": "Scene: cinema exterior; after action: The cover shows a cinema screen and the title; characters: no clearly identified character",
+      "action": "Movie posters introduce the narrator's favourite films",
+      "end_state": "Scene: poster wall; after action: Movie posters introduce the narrator's favourite films; characters: Narrator",
+      "scene": "poster wall",
+      "objects": [
+        "Kung Fu poster",
+        "Chaplin poster"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: poster wall. Action: Movie posters introduce the narrator's favourite films. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Kung FuCharlie2.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S003",
+      "page_no": 3,
+      "order": 3,
+      "duration_seconds": 5.714285714285714,
+      "start": 11.43,
+      "end": 17.14,
+      "start_state": "Scene: poster wall; after action: Movie posters introduce the narrator's favourite films; characters: Narrator",
+      "action": "A racing-car poster explains the narrator's love of action and talking cars",
+      "end_state": "Scene: poster wall; after action: A racing-car poster explains the narrator's love of action and talking cars; characters: Narrator",
+      "scene": "poster wall",
+      "objects": [
+        "racing car",
+        "posters"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: poster wall. Action: A racing-car poster explains the narrator's love of action and talking cars. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "a人veChapin供第Iliketogotothecinematosee'films.Myfavouritefilmshaveaction,comedy,andcarsthatcantalk.3。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S004",
+      "page_no": 4,
+      "order": 4,
+      "duration_seconds": 5.714285714285714,
+      "start": 17.14,
+      "end": 22.86,
+      "start_state": "Scene: poster wall; after action: A racing-car poster explains the narrator's love of action and talking cars; characters: Narrator",
+      "action": "A musical scene makes the narrator say dancing and singing will make them cry",
+      "end_state": "Scene: imagined stage; after action: A musical scene makes the narrator say dancing and singing will make them cry; characters: Narrator",
+      "scene": "imagined stage",
+      "objects": [
+        "stage",
+        "costumes"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: imagined stage. Action: A musical scene makes the narrator say dancing and singing will make them cry. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Iwillnever,everwatchamusical.Ifithasdancingandsinging,IknowIwillcry.纸书智伴“赛题参赛使用，请勿外传仅供第。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S005",
+      "page_no": 5,
+      "order": 5,
+      "duration_seconds": 5.714285714285714,
+      "start": 22.86,
+      "end": 28.57,
+      "start_state": "Scene: imagined stage; after action: A musical scene makes the narrator say dancing and singing will make them cry; characters: Narrator",
+      "action": "A colourful crowd of film characters fills the page",
+      "end_state": "Scene: film collage; after action: A colourful crowd of film characters fills the page; characters: Narrator",
+      "scene": "film collage",
+      "objects": [
+        "costumes",
+        "stage"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: film collage. Action: A colourful crowd of film characters fills the page. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "智伴“赛题参赛使用，请勿外传。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S006",
+      "page_no": 6,
+      "order": 6,
+      "duration_seconds": 5.714285714285714,
+      "start": 28.57,
+      "end": 34.29,
+      "start_state": "Scene: film collage; after action: A colourful crowd of film characters fills the page; characters: Narrator",
+      "action": "Kuan sits nervously between Dad and another cinema-goer",
+      "end_state": "Scene: cinema auditorium; after action: Kuan sits nervously between Dad and another cinema-goer; characters: Kuan, Dad",
+      "scene": "cinema auditorium",
+      "objects": [
+        "cinema seats",
+        "screen"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema auditorium. Action: Kuan sits nervously between Dad and another cinema-goer. Characters: Kuan, Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Kuan sits nervously between Dad and another cinema-goer.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S007",
+      "page_no": 7,
+      "order": 7,
+      "duration_seconds": 5.714285714285714,
+      "start": 34.29,
+      "end": 40.0,
+      "start_state": "Scene: cinema auditorium; after action: Kuan sits nervously between Dad and another cinema-goer; characters: Kuan, Dad",
+      "action": "Kuan hides from a scary scene while the narrator watches with popcorn",
+      "end_state": "Scene: cinema auditorium; after action: Kuan hides from a scary scene while the narrator watches with popcorn; characters: Kuan, Dad, Narrator",
+      "scene": "cinema auditorium",
+      "objects": [
+        "seats",
+        "popcorn",
+        "screen"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        },
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema auditorium. Action: Kuan hides from a scary scene while the narrator watches with popcorn. Characters: Kuan, Dad, Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "For a long time,Kuan has been afraid to see films.He would just close his eyes and bury his headinto Dad's chest whenever anything scaryappeared on the screen.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S008",
+      "page_no": 8,
+      "order": 8,
+      "duration_seconds": 5.714285714285714,
+      "start": 40.0,
+      "end": 45.71,
+      "start_state": "Scene: cinema auditorium; after action: Kuan hides from a scary scene while the narrator watches with popcorn; characters: Kuan, Dad, Narrator",
+      "action": "Kuan is braver now and only covers a little of his eyes",
+      "end_state": "Scene: cinema auditorium; after action: Kuan is braver now and only covers a little of his eyes; characters: Kuan, Narrator",
+      "scene": "cinema auditorium",
+      "objects": [
+        "popcorn",
+        "seats"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema auditorium. Action: Kuan is braver now and only covers a little of his eyes. Characters: Kuan, Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "He's braver now and only covers his eyes a little.POPCORN8.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S009",
+      "page_no": 9,
+      "order": 9,
+      "duration_seconds": 5.714285714285714,
+      "start": 45.71,
+      "end": 51.43,
+      "start_state": "Scene: cinema auditorium; after action: Kuan is braver now and only covers a little of his eyes; characters: Kuan, Narrator",
+      "action": "A bearded Dad sits beside Kuan in the cinema",
+      "end_state": "Scene: cinema auditorium; after action: A bearded Dad sits beside Kuan in the cinema; characters: Dad, Kuan",
+      "scene": "cinema auditorium",
+      "objects": [
+        "seats",
+        "drink"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema auditorium. Action: A bearded Dad sits beside Kuan in the cinema. Characters: Dad, Kuan. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "O9.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S010",
+      "page_no": 10,
+      "order": 10,
+      "duration_seconds": 5.714285714285714,
+      "start": 51.43,
+      "end": 57.14,
+      "start_state": "Scene: cinema auditorium; after action: A bearded Dad sits beside Kuan in the cinema; characters: Dad, Kuan",
+      "action": "The cinema lobby has bright video games and a large snack area",
+      "end_state": "Scene: cinema lobby; after action: The cinema lobby has bright video games and a large snack area; characters: Narrator",
+      "scene": "cinema lobby",
+      "objects": [
+        "arcade machine",
+        "lights",
+        "candy"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: The cinema lobby has bright video games and a large snack area. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "赛题参赛使用，请勿外传Thecinemahaslotsofvideogames,brightlights,andahugeplacetobuycandiesandsnacks.ISOORE368仅供第。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S011",
+      "page_no": 11,
+      "order": 11,
+      "duration_seconds": 5.714285714285714,
+      "start": 57.14,
+      "end": 62.86,
+      "start_state": "Scene: cinema lobby; after action: The cinema lobby has bright video games and a large snack area; characters: Narrator",
+      "action": "The narrator tries a claw machine while a blue robot watches nearby",
+      "end_state": "Scene: cinema arcade corner; after action: The narrator tries a claw machine while a blue robot watches nearby; characters: Narrator, Robot",
+      "scene": "cinema arcade corner",
+      "objects": [
+        "claw machine",
+        "prizes"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_004",
+          "name": "Robot",
+          "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema arcade corner. Action: The narrator tries a claw machine while a blue robot watches nearby. Characters: Narrator, Robot. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "赛使用，请勿外传赛”纸书智伴“赛题又供第二届北京市。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S012",
+      "page_no": 12,
+      "order": 12,
+      "duration_seconds": 5.714285714285714,
+      "start": 62.86,
+      "end": 68.57,
+      "start_state": "Scene: cinema arcade corner; after action: The narrator tries a claw machine while a blue robot watches nearby; characters: Narrator, Robot",
+      "action": "A large popcorn machine is full of popcorn",
+      "end_state": "Scene: cinema snack area; after action: A large popcorn machine is full of popcorn; characters: Narrator",
+      "scene": "cinema snack area",
+      "objects": [
+        "popcorn machine",
+        "popcorn"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema snack area. Action: A large popcorn machine is full of popcorn. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "请勿外传用，HPOPCORN12。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S013",
+      "page_no": 13,
+      "order": 13,
+      "duration_seconds": 5.714285714285714,
+      "start": 68.57,
+      "end": 74.29,
+      "start_state": "Scene: cinema snack area; after action: A large popcorn machine is full of popcorn; characters: Narrator",
+      "action": "A fishlike cinema worker stands behind a counter of snacks",
+      "end_state": "Scene: cinema snack counter; after action: A fishlike cinema worker stands behind a counter of snacks; characters: Narrator, Usher",
+      "scene": "cinema snack counter",
+      "objects": [
+        "popcorn",
+        "chips",
+        "candy"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_005",
+          "name": "Usher",
+          "visual_prompt": "Usher, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema snack counter. Action: A fishlike cinema worker stands behind a counter of snacks. Characters: Narrator, Usher. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "SUPERMANSugarIYONN1018I think the food is my favourite part of goingto the cinema.There's popcorn,chips,andsugar on everything.13.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S014",
+      "page_no": 14,
+      "order": 14,
+      "duration_seconds": 5.714285714285714,
+      "start": 74.29,
+      "end": 80.0,
+      "start_state": "Scene: cinema snack counter; after action: A fishlike cinema worker stands behind a counter of snacks; characters: Narrator, Usher",
+      "action": "The blue robot grins as the narrator asks who should buy popcorn",
+      "end_state": "Scene: cinema lobby; after action: The blue robot grins as the narrator asks who should buy popcorn; characters: Narrator, Robot",
+      "scene": "cinema lobby",
+      "objects": [
+        "popcorn",
+        "robot"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_004",
+          "name": "Robot",
+          "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: The blue robot grins as the narrator asks who should buy popcorn. Characters: Narrator, Robot. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "仪供第二届\"Whoshouldbuypopcorn?\"Isay,interestedtoseeifDadgetsthehint.14。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S015",
+      "page_no": 15,
+      "order": 15,
+      "duration_seconds": 5.714285714285714,
+      "start": 80.0,
+      "end": 85.71,
+      "start_state": "Scene: cinema lobby; after action: The blue robot grins as the narrator asks who should buy popcorn; characters: Narrator, Robot",
+      "action": "Kuan smiles beside the robot while the family discusses using their saved money",
+      "end_state": "Scene: cinema lobby; after action: Kuan smiles beside the robot while the family discusses using their saved money; characters: Kuan, Robot",
+      "scene": "cinema lobby",
+      "objects": [
+        "popcorn",
+        "money"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_004",
+          "name": "Robot",
+          "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: Kuan smiles beside the robot while the family discusses using their saved money. Characters: Kuan, Robot. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "纸书智伴“赛题参赛使用，请勿外传北京市大学仅供第二111815。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S016",
+      "page_no": 16,
+      "order": 16,
+      "duration_seconds": 5.714285714285714,
+      "start": 85.71,
+      "end": 91.43,
+      "start_state": "Scene: cinema lobby; after action: Kuan smiles beside the robot while the family discusses using their saved money; characters: Kuan, Robot",
+      "action": "The robot and narrator decide to spend saved money on snacks",
+      "end_state": "Scene: cinema lobby; after action: The robot and narrator decide to spend saved money on snacks; characters: Narrator, Robot",
+      "scene": "cinema lobby",
+      "objects": [
+        "money",
+        "robot"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_004",
+          "name": "Robot",
+          "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: The robot and narrator decide to spend saved money on snacks. Characters: Narrator, Robot. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "\"Kuancanbuyit,\"hesays,smiling.KuanandIhavesavedsomemoneythisweekforanewtoy.赛题参赛使用，请勿外传仅供第二16。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S017",
+      "page_no": 17,
+      "order": 17,
+      "duration_seconds": 5.714285714285714,
+      "start": 91.43,
+      "end": 97.14,
+      "start_state": "Scene: cinema lobby; after action: The robot and narrator decide to spend saved money on snacks; characters: Narrator, Robot",
+      "action": "The narrator bends down to check their pocket and count saved money",
+      "end_state": "Scene: cinema lobby; after action: The narrator bends down to check their pocket and count saved money; characters: Narrator",
+      "scene": "cinema lobby",
+      "objects": [
+        "pocket",
+        "money"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: The narrator bends down to check their pocket and count saved money. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "赛题参赛使用，请勿外传仅供第二届北京市大学生”人工智能+”17。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S018",
+      "page_no": 18,
+      "order": 18,
+      "duration_seconds": 5.714285714285714,
+      "start": 97.14,
+      "end": 102.86,
+      "start_state": "Scene: cinema lobby; after action: The narrator bends down to check their pocket and count saved money; characters: Narrator",
+      "action": "A blue hand holds out money as the children decide to buy snacks",
+      "end_state": "Scene: cinema lobby; after action: A blue hand holds out money as the children decide to buy snacks; characters: Robot",
+      "scene": "cinema lobby",
+      "objects": [
+        "money",
+        "robot hand"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_004",
+          "name": "Robot",
+          "visual_prompt": "Robot, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0018.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: A blue hand holds out money as the children decide to buy snacks. Characters: Robot. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Still,snackswouldbenice.KuanandIdecidetouseourmoneyandbuysomesnacksbeforethefilmbegins.“赛题参赛使用，请勿外传V仅供第二届北京市大学18。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S019",
+      "page_no": 19,
+      "order": 19,
+      "duration_seconds": 5.714285714285714,
+      "start": 102.86,
+      "end": 108.57,
+      "start_state": "Scene: cinema lobby; after action: A blue hand holds out money as the children decide to buy snacks; characters: Robot",
+      "action": "A hand holds folded money and three coins in the cinema lobby",
+      "end_state": "Scene: cinema lobby; after action: A hand holds folded money and three coins in the cinema lobby; characters: Narrator",
+      "scene": "cinema lobby",
+      "objects": [
+        "money",
+        "coins"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema lobby. Action: A hand holds folded money and three coins in the cinema lobby. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "传赛题大赛”纸书智伴仅供第二届北京市19。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S020",
+      "page_no": 20,
+      "order": 20,
+      "duration_seconds": 5.714285714285714,
+      "start": 108.57,
+      "end": 114.29,
+      "start_state": "Scene: cinema lobby; after action: A hand holds folded money and three coins in the cinema lobby; characters: Narrator",
+      "action": "The family settles into seats as the lights dim and the screen begins",
+      "end_state": "Scene: dark cinema auditorium; after action: The family settles into seats as the lights dim and the screen begins; characters: Narrator, Kuan, Dad",
+      "scene": "dark cinema auditorium",
+      "objects": [
+        "seats",
+        "screen",
+        "snacks"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: dark cinema auditorium. Action: The family settles into seats as the lights dim and the screen begins. Characters: Narrator, Kuan, Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "使用，请勿外传Webringoursnackstothecinema,settleintoourseats,thelightsgodark,thecrowdgetsquiet,andthefilmcomes赛”纸书智伴onthescreen.20。",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S021",
+      "page_no": 21,
+      "order": 21,
+      "duration_seconds": 5.714285714285714,
+      "start": 114.29,
+      "end": 120.0,
+      "start_state": "Scene: dark cinema auditorium; after action: The family settles into seats as the lights dim and the screen begins; characters: Narrator, Kuan, Dad",
+      "action": "The cinema screen glows in a dark auditorium while the audience waits",
+      "end_state": "Scene: dark cinema auditorium; after action: The cinema screen glows in a dark auditorium while the audience waits; characters: Narrator, Kuan, Dad",
+      "scene": "dark cinema auditorium",
+      "objects": [
+        "screen",
+        "seats"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: dark cinema auditorium. Action: The cinema screen glows in a dark auditorium while the audience waits. Characters: Narrator, Kuan, Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "21.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S022",
+      "page_no": 22,
+      "order": 22,
+      "duration_seconds": 5.714285714285714,
+      "start": 120.0,
+      "end": 125.71,
+      "start_state": "Scene: dark cinema auditorium; after action: The cinema screen glows in a dark auditorium while the audience waits; characters: Narrator, Kuan, Dad",
+      "action": "The narrator eats popcorn while nervously waiting for the film",
+      "end_state": "Scene: cinema auditorium; after action: The narrator eats popcorn while nervously waiting for the film; characters: Narrator",
+      "scene": "cinema auditorium",
+      "objects": [
+        "popcorn",
+        "screen"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema auditorium. Action: The narrator eats popcorn while nervously waiting for the film. Characters: Narrator. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "PO22.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S023",
+      "page_no": 23,
+      "order": 23,
+      "duration_seconds": 5.714285714285714,
+      "start": 125.71,
+      "end": 131.43,
+      "start_state": "Scene: cinema auditorium; after action: The narrator eats popcorn while nervously waiting for the film; characters: Narrator",
+      "action": "A dark screen shows the start of a film featuring a car",
+      "end_state": "Scene: cinema screen; after action: A dark screen shows the start of a film featuring a car; characters: no clearly identified character",
+      "scene": "cinema screen",
+      "objects": [
+        "car",
+        "screen",
+        "seats"
+      ],
+      "character_refs": [],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0023.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: cinema screen. Action: A dark screen shows the start of a film featuring a car. Characters: no clearly identified character. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "I always get a little nervous before the film starts.I hope it's interesting.Iat leasthope I won't bebored!23.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S024",
+      "page_no": 24,
+      "order": 24,
+      "duration_seconds": 5.714285714285714,
+      "start": 131.43,
+      "end": 137.14,
+      "start_state": "Scene: cinema screen; after action: A dark screen shows the start of a film featuring a car; characters: no clearly identified character",
+      "action": "A talking car performs a karate move on the cinema screen",
+      "end_state": "Scene: film-within-the-film; after action: A talking car performs a karate move on the cinema screen; characters: Talking car",
+      "scene": "film-within-the-film",
+      "objects": [
+        "car",
+        "karate",
+        "screen"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_006",
+          "name": "Talking car",
+          "visual_prompt": "Talking car, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0024.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0024.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: film-within-the-film. Action: A talking car performs a karate move on the cinema screen. Characters: Talking car. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Thisfilm has cars that talk,my favourite actor,and a car thatknowskarate.In otherwordsit has all of the parts of a great film.24.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S025",
+      "page_no": 25,
+      "order": 25,
+      "duration_seconds": 5.714285714285714,
+      "start": 137.14,
+      "end": 142.86,
+      "start_state": "Scene: film-within-the-film; after action: A talking car performs a karate move on the cinema screen; characters: Talking car",
+      "action": "The screen displays a KARATE CAR FU title card",
+      "end_state": "Scene: film-within-the-film; after action: The screen displays a KARATE CAR FU title card; characters: no clearly identified character",
+      "scene": "film-within-the-film",
+      "objects": [
+        "KARATE CAR FU",
+        "screen"
+      ],
+      "character_refs": [],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0025.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: film-within-the-film. Action: The screen displays a KARATE CAR FU title card. Characters: no clearly identified character. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "KARATECARFU25.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S026",
+      "page_no": 26,
+      "order": 26,
+      "duration_seconds": 5.714285714285714,
+      "start": 142.86,
+      "end": 148.57,
+      "start_state": "Scene: film-within-the-film; after action: The screen displays a KARATE CAR FU title card; characters: no clearly identified character",
+      "action": "The audience watches the film in a dark auditorium",
+      "end_state": "Scene: dark cinema auditorium; after action: The audience watches the film in a dark auditorium; characters: Narrator, Kuan, Dad",
+      "scene": "dark cinema auditorium",
+      "objects": [
+        "screen",
+        "seats"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: dark cinema auditorium. Action: The audience watches the film in a dark auditorium. Characters: Narrator, Kuan, Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "26.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S027",
+      "page_no": 27,
+      "order": 27,
+      "duration_seconds": 5.714285714285714,
+      "start": 148.57,
+      "end": 154.29,
+      "start_state": "Scene: dark cinema auditorium; after action: The audience watches the film in a dark auditorium; characters: Narrator, Kuan, Dad",
+      "action": "At dinner, Kuan and the narrator laugh and discuss seeing the film again",
+      "end_state": "Scene: family dinner table; after action: At dinner, Kuan and the narrator laugh and discuss seeing the film again; characters: Narrator, Kuan, Dad",
+      "scene": "family dinner table",
+      "objects": [
+        "dinner table",
+        "food"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_001",
+          "name": "Narrator",
+          "visual_prompt": "Narrator, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0002.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0003.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0004.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0005.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0010.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0011.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0012.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0013.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0014.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0016.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0017.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0019.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0022.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_002",
+          "name": "Kuan",
+          "visual_prompt": "Kuan, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0008.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0015.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+          ]
+        },
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: family dinner table. Action: At dinner, Kuan and the narrator laugh and discuss seeing the film again. Characters: Narrator, Kuan, Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Kuan and I are laughing out loud!We have got to see it again.We'll be talking about the filmat thedinner tablefora week.27.",
+      "dialogue": [],
+      "transition": "match cut from the final frame to the next shot"
+    },
+    {
+      "shot_id": "S028",
+      "page_no": 28,
+      "order": 28,
+      "duration_seconds": 5.714285714285714,
+      "start": 154.29,
+      "end": 160.0,
+      "start_state": "Scene: family dinner table; after action: At dinner, Kuan and the narrator laugh and discuss seeing the film again; characters: Narrator, Kuan, Dad",
+      "action": "Dad is asleep at the dinner table after the cinema trip",
+      "end_state": "Scene: family dinner table at night; after action: Dad is asleep at the dinner table after the cinema trip; characters: Dad",
+      "scene": "family dinner table at night",
+      "objects": [
+        "dinner table",
+        "lamp"
+      ],
+      "character_refs": [
+        {
+          "character_id": "char_003",
+          "name": "Dad",
+          "visual_prompt": "Dad, keep the same face, outfit, body shape, accessories and main colours as the original picture book; rounded child-book illustration style",
+          "reference_images": [
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0006.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0007.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0009.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0020.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0021.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0026.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0027.jpg",
+            "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+          ]
+        }
+      ],
+      "reference_images": [
+        "C:\\Users\\TIANSHEN\\Documents\\Codex\\2026-11-04\\wo\\work\\paper-book\\人工智能-冯硕腾\\artifacts\\official\\en\\pages\\page_0028.jpg"
+      ],
+      "visual_prompt": "Dark cinema atmosphere with warm character illustrations. Scene: family dinner table at night. Action: Dad is asleep at the dinner table after the cinema trip. Characters: Dad. Strictly preserve the character-card appearance and the current page reference image. Warm composition, child-friendly, suitable for ages 4 to 8.",
+      "negative_prompt": "character drift, clothing change, style shift, deformed body, garbled text, horror, violence, adult content",
+      "narration": "Dad will not be. He's snoring.28.",
+      "dialogue": [],
+      "transition": "fade out"
+    }
+  ],
+  "delivery_note": "每个分镜先生成关键帧，再用参考图和头尾状态生成视频；失败时只重跑单个shot。"
+}
