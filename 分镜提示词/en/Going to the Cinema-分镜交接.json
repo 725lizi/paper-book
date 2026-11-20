@@ -1,0 +1,594 @@
+{
+  "schema_version": "m2.0",
+  "book": {
+    "title": "Going to the Cinema",
+    "language": "en"
+  },
+  "style_guide": {
+    "global_style": "暗色影院氛围搭配温暖人物插画，钢笔马克笔手绘质感"
+  },
+  "characters": [
+    {
+      "name": "Kuan",
+      "visual_prompt": "Kuan, a boy with spiky hair, blue top and yellow bow tie, consistent with the book"
+    },
+    {
+      "name": "Dad",
+      "visual_prompt": "Dad (same character has two looks in the book: glasses with red-brown hair and green coat; or bald bearded man in burgundy top)"
+    },
+    {
+      "name": "Robot",
+      "visual_prompt": "a blue robot with round body, square head, green eyes and an antenna"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S001",
+      "page_no": 1,
+      "order": 1,
+      "duration_seconds": 5.71,
+      "start": 0.0,
+      "end": 5.71,
+      "scene": "night city cover",
+      "action": "cover shows the city at night, titled Going to the Cinema",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Night city cover scene: a softly lit city skyline at night with glowing windows and a small cinema marquee, title text 'Going to the Cinema' integrated warmly into the composition. Kuan stands in the foreground, character design strictly matching the character card and current page reference, consistent face and outfit. Warm color palette, gentle lighting, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Tonight, Kuan is going to the cinema.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S002",
+      "page_no": 2,
+      "order": 2,
+      "duration_seconds": 5.71,
+      "start": 5.71,
+      "end": 11.43,
+      "scene": "cinema poster wall",
+      "action": "three film posters: Kung Fu, Charlie Chaplin and Cars",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [
+        "film posters"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cinema poster wall: three framed film posters displayed side by side — a Kung Fu poster, a Charlie Chaplin poster, and a Cars poster. Kuan stands looking at the posters, character design strictly matching the character card and current page reference, consistent face and outfit. Warm lighting, gentle composition, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "There are three posters: Kung Fu, Charlie Chaplin, and Cars.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S003",
+      "page_no": 3,
+      "order": 3,
+      "duration_seconds": 5.71,
+      "start": 11.43,
+      "end": 17.14,
+      "scene": "poster wall",
+      "action": "a red poster of a talking car",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [
+        "Cars poster"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Poster wall close view: a bright red poster featuring a friendly talking car with big expressive eyes. Kuan partially visible at the edge, character design strictly matching the character card and current page reference, consistent face and outfit. Warm inviting colors, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan likes films with action, comedy, and cars that can talk.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S004",
+      "page_no": 4,
+      "order": 4,
+      "duration_seconds": 5.71,
+      "start": 17.14,
+      "end": 22.86,
+      "scene": "musical scene",
+      "action": "Kuan cries and a musical actress hands him a tissue",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [
+        "tissue"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Musical scene: Kuan sits crying softly while a kind musical actress in a sparkling costume gently hands him a tissue. Kuan's character design strictly matching the character card and current page reference, consistent face and outfit. Soft warm spotlight, tender emotional moment, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan does not like musicals; when people sing and dance, he knows he will cry.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S005",
+      "page_no": 5,
+      "order": 5,
+      "duration_seconds": 5.71,
+      "start": 22.86,
+      "end": 28.57,
+      "scene": "musical scene",
+      "action": "the musical actors are dancing",
+      "characters": [],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Musical scene: cheerful musical actors in colorful costumes dancing on stage under warm stage lights, joyful dynamic poses. No main characters in frame. Warm golden lighting, lively but gentle composition, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The actors are dancing in the musical.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S006",
+      "page_no": 6,
+      "order": 6,
+      "duration_seconds": 5.71,
+      "start": 28.57,
+      "end": 34.29,
+      "scene": "inside the cinema",
+      "action": "a nervous little girl is comforted by a lady",
+      "characters": [
+        "little girl (background)",
+        "lady (background)"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Inside the cinema: a nervous little girl sitting in a red seat is comforted by a kind lady who gently pats her shoulder. Soft warm ambient light, reassuring mood, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "A little girl looks nervous, and a lady comforts her.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S007",
+      "page_no": 7,
+      "order": 7,
+      "duration_seconds": 5.71,
+      "start": 34.29,
+      "end": 40.0,
+      "scene": "cinema seats",
+      "action": "Kuan is scared, hugs the robot and drops the popcorn",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [
+        "popcorn"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cinema seats: Kuan looks scared and hugs the blue robot tightly while popcorn spills from a dropped bucket. Kuan and Robot character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm dim lighting, expressive but gentle emotion, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "For a long time, Kuan has been afraid and buries his head into Dad's chest.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S008",
+      "page_no": 8,
+      "order": 8,
+      "duration_seconds": 5.71,
+      "start": 40.0,
+      "end": 45.71,
+      "scene": "cinema seats",
+      "action": "the robot covers its eyes; Kuan gives a thumbs up and holds a drink, braver now",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [
+        "drink"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cinema seats: the blue robot covers its eyes with both hands while Kuan, now braver, gives a thumbs up and holds a drink cup. Kuan and Robot character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm playful mood, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "He is braver now and only covers his eyes a little.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S009",
+      "page_no": 9,
+      "order": 9,
+      "duration_seconds": 5.71,
+      "start": 45.71,
+      "end": 51.43,
+      "scene": "cinema seats",
+      "action": "Kuan sits beside the bald, bearded Dad with no dialogue",
+      "characters": [
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cinema seats: Kuan sits beside his bald, bearded Dad in the red theater seats, quiet and calm, no dialogue. Kuan and Dad character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm soft lighting, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan sits beside his dad. Dad has two different looks in the book.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S010",
+      "page_no": 10,
+      "order": 10,
+      "duration_seconds": 5.71,
+      "start": 51.43,
+      "end": 57.14,
+      "scene": "arcade hall",
+      "action": "the boy plays an arcade game, robot beside him, screen shows SCORE 368",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [
+        "arcade machine"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Arcade hall: the boy Kuan plays an arcade game with glowing buttons, the blue robot stands beside him, and the game screen clearly shows 'SCORE 368'. Kuan and Robot character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm neon glow, fun atmosphere, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The cinema has lots of video games, and the score is 368.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S011",
+      "page_no": 11,
+      "order": 11,
+      "duration_seconds": 5.71,
+      "start": 57.14,
+      "end": 62.86,
+      "scene": "snack bar entrance",
+      "action": "Kuan and the robot walk toward the snack bar",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar entrance: Kuan and the blue robot walk together toward the glowing snack bar, warm light spilling from the counter. Kuan and Robot character designs strictly matching the character card and current page reference, consistent faces and outfits. Inviting warm colors, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan and the robot walk toward the snack bar.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S012",
+      "page_no": 12,
+      "order": 12,
+      "duration_seconds": 5.71,
+      "start": 62.86,
+      "end": 68.57,
+      "scene": "snack bar",
+      "action": "close-up of the popcorn machine",
+      "characters": [],
+      "objects": [
+        "popcorn machine"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: close-up of a classic popcorn machine with fluffy popcorn popping inside, warm golden light glowing through the glass. No main characters. Cozy detailed still life, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Here is the popcorn machine.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S013",
+      "page_no": 13,
+      "order": 13,
+      "duration_seconds": 5.71,
+      "start": 68.57,
+      "end": 74.29,
+      "scene": "snack bar",
+      "action": "a saleswoman, chips and ice cream, with generic movie posters on the wall",
+      "characters": [
+        "saleswoman (background)"
+      ],
+      "objects": [
+        "popcorn",
+        "chips",
+        "ice cream"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: a friendly saleswoman stands behind the counter with chips and ice cream displayed, generic colorful movie posters on the wall behind her, no recognizable branded characters or logos. Warm inviting lighting, detailed cozy counter scene, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "There is popcorn, chips, and sugar on everything.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S014",
+      "page_no": 14,
+      "order": 14,
+      "duration_seconds": 5.71,
+      "start": 74.29,
+      "end": 80.0,
+      "scene": "snack bar",
+      "action": "close-up of the blue robot",
+      "characters": [
+        "Robot"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: close-up of the blue robot's friendly face and rounded body, warm light reflecting on its surface. Robot character design strictly matching the character card and current page reference, consistent face and body. Soft warm tones, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The robot wonders who should buy the popcorn.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S015",
+      "page_no": 15,
+      "order": 15,
+      "duration_seconds": 5.71,
+      "start": 80.0,
+      "end": 85.71,
+      "scene": "snack bar",
+      "action": "Kuan and the robot, with Dad's shoes visible at the corner",
+      "characters": [
+        "Kuan",
+        "Robot",
+        "Dad"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: Kuan and the blue robot stand together, and at the corner of the frame Dad's shoes are just visible. Kuan, Robot and Dad character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm subtle lighting, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Dad's shoes appear at the corner, hinting that he might buy it.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S016",
+      "page_no": 16,
+      "order": 16,
+      "duration_seconds": 5.71,
+      "start": 85.71,
+      "end": 91.43,
+      "scene": "snack bar",
+      "action": "the robot and Kuan look up",
+      "characters": [
+        "Kuan",
+        "Robot"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: the blue robot and Kuan both look up with curious expressions toward something above them. Kuan and Robot character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm lighting from above, gentle wonder, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan and the robot have saved some money.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S017",
+      "page_no": 17,
+      "order": 17,
+      "duration_seconds": 5.71,
+      "start": 91.43,
+      "end": 97.14,
+      "scene": "snack bar",
+      "action": "the glasses-wearing Dad bends over and whispers to Kuan",
+      "characters": [
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: the glasses-wearing Dad bends over and whispers gently to Kuan, warm light on their faces. Kuan and Dad character designs strictly matching the character card and current page reference, consistent faces and outfits. Tender intimate moment, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Dad whispers that Kuan can buy it.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S018",
+      "page_no": 18,
+      "order": 18,
+      "duration_seconds": 5.71,
+      "start": 97.14,
+      "end": 102.86,
+      "scene": "snack bar",
+      "action": "the robot's hand holds banknotes and coins",
+      "characters": [
+        "Robot"
+      ],
+      "objects": [
+        "money"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Snack bar: close-up of the blue robot's hand holding banknotes and coins, warm light glinting on the money. Robot character design strictly matching the character card and current page reference, consistent hand and body. Soft warm tones, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "They decide to use their saved money to buy snacks.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S019",
+      "page_no": 19,
+      "order": 19,
+      "duration_seconds": 5.71,
+      "start": 102.86,
+      "end": 108.57,
+      "scene": "cashier",
+      "action": "two hands exchange money",
+      "characters": [],
+      "objects": [
+        "money"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cashier: close-up of two hands exchanging money over the counter, one hand giving banknotes and coins, the other receiving them. Warm counter lighting, gentle detailed composition, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "They hand over the money and pay.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S020",
+      "page_no": 20,
+      "order": 20,
+      "duration_seconds": 5.71,
+      "start": 108.57,
+      "end": 114.29,
+      "scene": "theater hall",
+      "action": "the audience takes seats and the lights go dark",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Theater hall: the audience settles into red seats as the lights dim to darkness, Kuan among them. Kuan character design strictly matching the character card and current page reference, consistent face and outfit. Warm dim ambience, quiet anticipation, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "They bring their snacks in; the lights go dark and the film comes on.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S021",
+      "page_no": 21,
+      "order": 21,
+      "duration_seconds": 5.71,
+      "start": 114.29,
+      "end": 120.0,
+      "scene": "theater hall",
+      "action": "silhouettes of the audience under the projector beam",
+      "characters": [],
+      "objects": [
+        "projector beam"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Theater hall: soft silhouettes of the audience seated under the glowing projector beam cutting through the dark air. Warm dusty light, atmospheric and gentle, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The projector beam shines over the audience.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S022",
+      "page_no": 22,
+      "order": 22,
+      "duration_seconds": 5.71,
+      "start": 120.0,
+      "end": 125.71,
+      "scene": "theater seat",
+      "action": "Kuan holds popcorn and eats it",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [
+        "popcorn"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Theater seat: Kuan holds a popcorn bucket and happily eats popcorn, warm screen light on his face. Kuan character design strictly matching the character card and current page reference, consistent face and outfit. Cozy warm mood, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan eats the popcorn while watching.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S023",
+      "page_no": 23,
+      "order": 23,
+      "duration_seconds": 5.71,
+      "start": 125.71,
+      "end": 131.43,
+      "scene": "theater hall",
+      "action": "close-up of Kuan, nervous and expectant",
+      "characters": [
+        "Kuan"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Theater hall: close-up of Kuan's face, nervous and expectant, eyes wide with anticipation, warm screen glow reflecting on his cheeks. Kuan character design strictly matching the character card and current page reference, consistent face and outfit. Suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Kuan always gets a little nervous, hoping the film is interesting.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S024",
+      "page_no": 24,
+      "order": 24,
+      "duration_seconds": 5.71,
+      "start": 131.43,
+      "end": 137.14,
+      "scene": "film scene",
+      "action": "an anthropomorphic purple kung fu car among red cinema seats",
+      "characters": [],
+      "objects": [
+        "kung fu car"
+      ],
+      "key_dynamic": true,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Film scene on screen: an anthropomorphic purple kung fu car with expressive eyes standing among red cinema seats, playful movie moment. Warm cinematic lighting, fun and friendly, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The film has a car that knows karate.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S025",
+      "page_no": 25,
+      "order": 25,
+      "duration_seconds": 5.71,
+      "start": 137.14,
+      "end": 142.86,
+      "scene": "film scene",
+      "action": "the car scene with a KARATE sign",
+      "characters": [],
+      "objects": [
+        "KARATE sign"
+      ],
+      "key_dynamic": true,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Film scene on screen: the anthropomorphic car scene with a bold 'KARATE' sign in the background, dynamic but friendly action pose. Warm cinematic lighting, playful energy, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "The sign says KARATE.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S026",
+      "page_no": 26,
+      "order": 26,
+      "duration_seconds": 5.71,
+      "start": 142.86,
+      "end": 148.57,
+      "scene": "home dinner table",
+      "action": "Dad reads the newspaper, Kuan holds a toy car, a spotted dog leans on the table",
+      "characters": [
+        "Kuan",
+        "Dad"
+      ],
+      "objects": [
+        "toy car",
+        "spotted dog"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy home atmosphere. Home dinner table: Dad reads the newspaper while Kuan holds a toy car, and a spotted dog leans against the table edge. Kuan and Dad character designs strictly matching the character card and current page reference, consistent faces and outfits. Warm homey lighting, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "At home, Kuan holds a toy car at the dinner table.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S027",
+      "page_no": 27,
+      "order": 27,
+      "duration_seconds": 5.71,
+      "start": 148.57,
+      "end": 154.29,
+      "scene": "dinner table",
+      "action": "the robot, mom and soup; the family talks and laughs",
+      "characters": [
+        "Robot"
+      ],
+      "objects": [
+        "soup"
+      ],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy home atmosphere. Dinner table: the blue robot, mom and a steaming bowl of soup; the family talks and laughs together around the table. Robot character design strictly matching the character card and current page reference, consistent face and body. Warm joyful family mood, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "They laugh and talk about the film at the dinner table.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    },
+    {
+      "shot_id": "S028",
+      "page_no": 28,
+      "order": 28,
+      "duration_seconds": 5.71,
+      "start": 154.29,
+      "end": 160.0,
+      "scene": "cinema seat",
+      "action": "Dad falls asleep snoring, his hand hanging down",
+      "characters": [
+        "Dad"
+      ],
+      "objects": [],
+      "key_dynamic": false,
+      "visual_prompt": "Warm children's picture book illustration, pen and marker hand-drawn texture, cozy dark cinema atmosphere. Cinema seat: Dad has fallen asleep snoring softly, his hand hanging down over the armrest, warm screen light on his face. Dad character design strictly matching the character card and current page reference, consistent face and outfit. Gentle humorous mood, suitable for ages 4-8.",
+      "negative_prompt": "character face swap, outfit drift, abrupt style change, distorted limbs, garbled text, scary, violent, adult-oriented content",
+      "narration": "Dad does not stay awake; he is snoring.",
+      "transition": "尾帧与下一镜起始状态衔接"
+    }
+  ],
+  "prompt_status": "enhanced",
+  "delivery_note": "每镜先生成关键帧，再用参考图和头尾状态生成视频；失败只重跑单个 shot。"
+}
