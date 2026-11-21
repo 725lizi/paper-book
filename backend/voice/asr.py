@@ -70,6 +70,19 @@ def resolve_model_path(model_path: Optional[str] = None) -> Path:
     )
 
 
+def model_available(model_path: Optional[str] = None) -> bool:
+    """模型在不在（只看文件，不加载）。
+
+    给演示页和自检脚本用：不在时把“语音不可用”提前显示出来，而不是等
+    用户说完话才 503。
+    """
+    try:
+        resolve_model_path(model_path)
+        return True
+    except ASRUnavailable:
+        return False
+
+
 def _ascii_safe(path: Path) -> Path:
     """路径含中文时，复制到纯英文临时目录，让 Vosk 的 C++ 加载器能读。"""
     resolved = path.resolve()

@@ -83,6 +83,11 @@ class AsrResetIn(BaseModel):
     run_id: str = Field(..., min_length=1, max_length=80)
 
 
+class CacheResetIn(BaseModel):
+    clear_tts: bool = True
+    clear_asr: bool = True
+
+
 class TouchIn(BaseModel):
     session_id: str = Field(default='demo', min_length=1, max_length=80)
     page_no: int = Field(default=1, ge=1)
@@ -97,12 +102,42 @@ async def m4_demo() -> dict[str, Any]:
     return _service().info()
 
 
+def _normalize_query(text: str) -> dict[str, Any]:
+    """领域纠错（近音字/书名固定搭配），返回原文与纠错后文本。
+
+    纠错表由算法侧维护（`backend.voice.normalization`）；没有该模块时原样返回，
+    行为与之前完全一致（向后兼容）。
+    """
+    try:
+        from backend.voice import normalization as norm
+
+        return norm.normalize_voice_query(text).to_dict()
+    except Exception:
+        return {
+            'original': text,
+            'normalized': text,
+            'changed': False,
+            'corrections': [],
+            'available': False,
+        }
+
+
 @router.post('/m4/ask', summary='书内文字问答与视频片段定位')
 async def m4_ask(payload: AskTextIn) -> dict[str, Any]:
+    normalization = _normalize_query(payload.question)
+    effective = normalization.get('normalized') or payload.question
     try:
-        return await run_in_threadpool(_service().ask_text, payload.session_id, payload.question)
+        result = await run_in_threadpool(_service().ask_text, payload.session_id, effective)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not isinstance(result, dict):
+        result = {}
+    result['original_question'] = payload.question
+    result['normalized_query'] = effective
+    result['normalization'] = normalization
+    if isinstance(result.get('qa_detail'), dict):
+        result['qa_detail'].setdefault('normalized_query', effective)
+    return result
 
 
 @router.post('/m4/ask-audio', summary='语音提问（整段上传，兜底路径）')
@@ -137,6 +172,16 @@ async def m4_asr_chunk(payload: AsrChunkIn) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except asr_stream.StreamingASRUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        # 分片失败在页面侧只会表现为“退回整段上传”，不把原因打出来就永远查不到根因
+        print(
+            f"[m4] asr-chunk 失败 run={payload.run_id} bytes={len(pcm)} "
+            f"final={payload.final}: {type(exc).__name__}: {exc}",
+            flush=True,
+        )
+        raise HTTPException(
+            status_code=500, detail=f'流式识别分片处理失败：{type(exc).__name__}'
+        ) from exc
 
 
 @router.post('/m4/asr-reset', summary='丢弃一个流式识别会话')
@@ -144,6 +189,84 @@ async def m4_asr_reset(payload: AsrResetIn) -> dict[str, Any]:
     from backend.voice import asr_stream
 
     return {'run_id': payload.run_id, 'dropped': asr_stream.reset(payload.run_id)}
+
+
+@router.post('/m4/asr-redecode', summary='对刚说的一段话做整段重识别（提升准确率）')
+async def m4_asr_redecode(payload: AsrResetIn) -> dict[str, Any]:
+    """流式结果为空或置信度低时，用服务端留存的音频再整段识别一次。
+
+    音频已经在服务端内存里，省一次浏览器往返；整段解码通常比逐片解码更准。
+    """
+    from backend.voice import asr_stream
+
+    try:
+        return await run_in_threadpool(asr_stream.redecode, payload.run_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except asr_stream.StreamingASRUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get('/m4/asr-metrics', summary='语音稳定性计数（空结果率/低置信度率）')
+async def m4_asr_metrics() -> dict[str, Any]:
+    from backend.voice import asr_stream
+
+    return asr_stream.metrics()
+
+
+@router.get('/m4/voice-status', summary='流式识别会话与模型状态')
+async def m4_voice_status() -> dict[str, Any]:
+    from backend.voice import asr as asr_tools
+    from backend.voice import asr_stream
+
+    available = False
+    detail = ''
+    try:
+        available = bool(asr_tools.model_available())
+    except Exception as exc:  # 模型探测本身不能把健康检查打挂
+        detail = f'{type(exc).__name__}: {exc}'
+    return {
+        'asr_available': available,
+        'detail': detail,
+        **asr_stream.snapshot(),
+        **asr_stream.metrics(),
+    }
+
+
+@router.post('/m4/cache/reset', summary='清空本地语音缓存（冷启动基准测试用）')
+async def m4_cache_reset(payload: CacheResetIn | None = None) -> dict[str, Any]:
+    """清 TTS 音频缓存与流式识别会话，得到可复现的“冷启动”状态。
+
+    命中缓存时首音接近 0ms，命中率不同会得出完全不同的达标成绩；
+    基准测试必须先显式清缓存，再把冷启动/未命中/命中分开统计。
+    """
+    from backend.voice import asr_stream
+
+    clear_tts = True if payload is None else payload.clear_tts
+    clear_asr = True if payload is None else payload.clear_asr
+    result: dict[str, Any] = {'tts_cleared': 0, 'asr_cleared': 0, 'tts_cache_supported': False}
+    if clear_tts:
+        try:
+            from backend.voice import tts as tts_tools
+
+            cache = getattr(tts_tools, '_TTS_CACHE', None)
+            lock = getattr(tts_tools, '_TTS_CACHE_LOCK', None)
+            if cache is None:
+                result['tts_note'] = '当前版本没有 TTS 缓存（浏览器播报或未启用 edge-tts 缓存）'
+            else:
+                if lock is None:
+                    result['tts_cleared'] = len(cache)
+                    cache.clear()
+                else:
+                    with lock:
+                        result['tts_cleared'] = len(cache)
+                        cache.clear()
+                result['tts_cache_supported'] = True
+        except Exception as exc:  # pragma: no cover - 防御性
+            result['tts_error'] = f'{type(exc).__name__}: {exc}'
+    if clear_asr:
+        result['asr_cleared'] = asr_stream.reset_all()
+    return result
 
 
 def _hit_info(x: float, y: float, bbox: Any, radius: float) -> dict[str, Any]:

@@ -77,6 +77,10 @@ Thumbs.db
 # 流水线运行产物（任务目录、上传的 PDF、生成的中间文件）
 artifacts/
 
+# 自检/实测报告（probe_voice_chain.py、probe_touch_chain.py、latency_report.py 生成，本地留存不入库）
+reports/
+!reports/.gitkeep
+
 # ===== IDE / 编辑器 =====
 .idea/
 .vscode/*
@@ -86,3 +90,8 @@ artifacts/
 # Vosk 中文路径的 ASCII 缓存（运行期自动生成，不入库）
 lingxi_vosk_*/
 pytest-of-*/
+
+# 语音基准测试用音频（组委会授权素材，本地留存不入库）
+data/test_voice/
+# Vosk 的 ASCII 安全缓存目录（运行期生成）
+*_vosk_*/

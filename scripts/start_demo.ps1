@@ -117,6 +117,9 @@ Write-Step "启动演示后端……（日志：$outLog）"
 $server = Start-Process -FilePath $python -ArgumentList $serverArgs -WorkingDirectory $root `
   -WindowStyle Hidden -PassThru -RedirectStandardOutput $outLog -RedirectStandardError $errLog
 
+# 现场笔记本上浏览器/IDE 会抢 CPU，把演示服务提一点优先级，减少“识别跟不上”的抖动
+try { (Get-Process -Id $server.Id).PriorityClass = 'AboveNormal' } catch { }
+
 # ---------- 5) 轮询 /health ----------
 $ready = $false
 for ($i = 0; $i -lt 60; $i++) {
@@ -142,13 +145,26 @@ Write-Step "后端就绪：$url （PID $($server.Id)）"
 Write-Step "延迟统计：$url/api/latency/summary"
 
 # ---------- 6) 打开浏览器 ----------
+# 地址带上构建号做缓存击穿：浏览器按“完整 URL”缓存，带新参数的地址一定不会被
+# 旧缓存命中，避免出现“改了代码，页面还是几天前那个”的情况。
+$buildId = ''
+$versionFile = Join-Path $root 'frontend\dist\version.json'
+if (Test-Path $versionFile) {
+  try {
+    $buildId = (Get-Content $versionFile -Raw -Encoding UTF8 | ConvertFrom-Json).version
+  } catch { $buildId = '' }
+}
+if (-not $buildId) { $buildId = (Get-Date -Format 'yyyyMMddHHmmss') }
+$pageUrl = "$url/read?v=$buildId"
+
 if ($hasDist) {
   if (-not $NoBrowser) {
-    Start-Process "$url/read"
-    Write-Step "已打开 $url/read"
+    Start-Process $pageUrl
+    Write-Step "已打开 $pageUrl （构建号 $buildId）"
+    Write-Step '如果页面右上角没有显示“页面版本”，说明你打开的是旧标签页：关掉它，用上面这个带 ?v= 的地址重开。'
     Write-Step '语音问答：点“语音提问”→说话→“停止并识别”，回答会自动播报并记录首音延迟。'
   } else {
-    Write-Step "已跳过打开浏览器（-NoBrowser），页面地址：$url/read"
+    Write-Step "已跳过打开浏览器（-NoBrowser），页面地址：$pageUrl （构建号 $buildId）"
   }
 } else {
   Write-Host "[start_demo] 未打开浏览器：没有 frontend\dist。可先用 npm --prefix frontend run dev（5173）联调。" -ForegroundColor Yellow

@@ -111,7 +111,14 @@ export async function startWavRecording({ onChunk, chunkSeconds = DEFAULT_CHUNK_
     },
   })
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
-  const context = new AudioContextClass()
+  // 优先直接要 16k 的音频上下文：Vosk 只吃 16k，能拿到 16k 就不用重采样
+  // （省 CPU，也避免线性插值带来的高频损失，识别更准）。浏览器不支持时退回默认采样率。
+  let context
+  try {
+    context = new AudioContextClass({ sampleRate: TARGET_RATE })
+  } catch {
+    context = new AudioContextClass()
+  }
   await context.resume()
   const source = context.createMediaStreamSource(stream)
   const processor = context.createScriptProcessor(4096, 1, 1)
@@ -142,18 +149,28 @@ export async function startWavRecording({ onChunk, chunkSeconds = DEFAULT_CHUNK_
   processor.connect(silentGain)
   silentGain.connect(context.destination)
 
-  async function stop() {
+  function stop() {
+    // 收尾要快：先算好“尾部余量”，再异步关音频上下文。
+    // 关上下文通常要几毫秒到几十毫秒，这段时间正好落在“话音结束”之后，
+    // 会实打实抬高官方口径的延迟，所以不等它。
     processor.disconnect()
     source.disconnect()
     silentGain.disconnect()
     stream.getTracks().forEach((track) => track.stop())
-    await context.close()
+    context.close().catch(() => {})
+
     const merged = mergeChunks(chunks)
     if (!merged.length) throw new Error('没有录到声音。')
-    const pcm = resample(merged, sourceRate, TARGET_RATE)
     // 尾部不足一个分片的部分单独返回，由调用方以 final=true 发出去
     const remainder = pending.length ? floatToInt16(resample(pending, sourceRate, TARGET_RATE)) : null
-    return { wavBase64: toBase64(encodeWav(pcm, TARGET_RATE)), remainder }
+    // 整段 WAV 只在“流式识别失败、退回整段上传”时才需要。这里返回一个函数而不是
+    // 直接算好：流式成功的正常路径能省掉一次全量重采样 + base64 编码。
+    const getWav = () => toBase64(encodeWav(resample(merged, sourceRate, TARGET_RATE), TARGET_RATE))
+    return {
+      remainder,
+      getWav,
+      durationMs: Math.round((merged.length / sourceRate) * 1000),
+    }
   }
 
   return { stop, sampleRate: sourceRate }
