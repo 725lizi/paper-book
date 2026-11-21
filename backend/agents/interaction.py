@@ -19,6 +19,7 @@ from .base import BaseAgent
 from .context import PipelineState
 from .retrieval import ConversationMemory, M1Retriever
 from .safety import ContentSafetyFilter
+from backend.voice.normalization import normalize_voice_query
 
 
 class InteractionAgent(BaseAgent):
@@ -175,13 +176,9 @@ class InteractionAgent(BaseAgent):
         return result
 
     def _normalize_voice_query(self, state: PipelineState, query: str) -> str:
-        """Correct common ASR near-homophones using the current book context."""
-        compact = query.replace(' ', '')
+        """Apply generic domain aliases without replacing a question with an answer."""
         title = state.book_state.get('book', {}).get('title', '')
-        if '\u79ef\u6728' in title and '\u4ed6\u4eec\u5728' in compact and '\u4ec0\u4e48' in compact:
-            if any(token in compact for token in ('\u5e72', '\u7b54', '\u5927')):
-                return '\u4ed6\u4eec\u5728\u642d\u4ec0\u4e48\u79ef\u6728\uff1f'
-        return query
+        return normalize_voice_query(query, title).normalized
 
     def ask_voice(
         self,

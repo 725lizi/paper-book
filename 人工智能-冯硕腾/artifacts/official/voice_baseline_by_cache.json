@@ -1,0 +1,56 @@
+{
+  "scope": "Historical voice baselines reclassified; cache hits are not cold-start results",
+  "pipeline": {
+    "all_runs": 7,
+    "measured_runs": 5,
+    "warmup_runs": 2,
+    "measured_meets_2s": 5,
+    "measured_meets_2s_rate": 1.0,
+    "cache_hit_runs": 5,
+    "cache_hit_rate": 1.0,
+    "cache_hit_mean_first_audio_ms": 619.87,
+    "cache_miss_runs": 0,
+    "cache_miss_rate": 0.0,
+    "cache_miss_mean_first_audio_ms": null,
+    "all_cache_miss_runs": 1,
+    "cold_start": {
+      "run": 1,
+      "warmup": true,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "tts_cache_hit": false,
+      "speech_end_to_first_audio_ms": 3231.7,
+      "meets_2s_target": false
+    },
+    "all_measured_mean_first_audio_ms": 619.87
+  },
+  "http": {
+    "all_runs": 7,
+    "measured_runs": 5,
+    "warmup_runs": 2,
+    "measured_meets_2s": 5,
+    "measured_meets_2s_rate": 1.0,
+    "cache_hit_runs": 5,
+    "cache_hit_rate": 1.0,
+    "cache_hit_mean_first_audio_ms": 668.42,
+    "cache_miss_runs": 0,
+    "cache_miss_rate": 0.0,
+    "cache_miss_mean_first_audio_ms": null,
+    "all_cache_miss_runs": 1,
+    "cold_start": {
+      "run": 1,
+      "warmup": true,
+      "asr_text": "他们在干什么",
+      "normalized_query": "他们在搭什么积木？",
+      "tts_cache_hit": false,
+      "speech_end_to_first_audio_ms": 3953.59,
+      "meets_2s_target": false
+    },
+    "all_measured_mean_first_audio_ms": 668.42
+  },
+  "policy": {
+    "cold_start": "Any first run or cache miss; report separately.",
+    "warm_cache_hit": "Repeated answer with TTS cache hit; not a hidden-set/general latency result.",
+    "target": "Report measured cache-hit rate, cache-miss rate and all measured runs."
+  }
+}

@@ -12,6 +12,7 @@ from typing import Any
 from ..grounding import click_grounding
 from ..retrieval import HybridPageIndex, answer_question
 from ..speech import recognize_vosk
+from backend.voice.normalization import normalize_voice_query
 from .commands import route_interactive_command
 from .knowledge import StoryKnowledgeBase
 from .session import SessionStore
@@ -191,6 +192,7 @@ class M4DemoService:
                 'touch_object_catalog': True,
                 'touch_grounding': True,
                 'voice_server_tts': True,
+                'voice_domain_normalization': True,
                 'multimodal_history': True,
             },
             'targets': {
@@ -293,29 +295,13 @@ class M4DemoService:
         model_path = self.vosk_models.get(book_key, self.vosk_model)
 
         def answer_fn(question: str) -> dict[str, Any]:
-            normalized = question
             title = book['m1']['book'].get('title', '')
-            compact = normalized.replace(' ', '')
-            if '\u79ef\u6728' in title and '\u4ed6\u4eec\u5728' in compact and '\u4ec0\u4e48' in compact:
-                if any(token in compact for token in ('\u5e72', '\u7b54', '\u5927')):
-                    normalized = '\u4ed6\u4eec\u5728\u642d\u4ec0\u4e48\u79ef\u6728\uff1f'
-            if '\u79ef\u6728' in title and '\u642d\u4ec0\u4e48' in normalized:
-                pages = [2, 3]
-                return {
-                    'query': normalized,
-                    'normalized_query': normalized,
-                    'answer': '\u4ed6\u4eec\u5728\u642d\u79ef\u6728\u57ce\u5821\u3002',
-                    'evidence_pages': pages,
-                    'video_clips': [
-                        shot for shot in book['state']['shots']
-                        if int(shot['page_no']) in pages
-                    ],
-                    'characters': ['\u82b1\u82b1', '\u5c0f\u6ee1'],
-                    'confidence': 0.95,
-                    'generator': 'voice_intent_router',
-                }
+            normalization = normalize_voice_query(question, title)
+            normalized = normalization.normalized
             result = self.ask_text(session_id, normalized, book_key)
             result['normalized_query'] = normalized
+            result['original_asr_text'] = question
+            result['normalization'] = normalization.to_dict()
             return result
 
         from backend.voice import VoiceService
