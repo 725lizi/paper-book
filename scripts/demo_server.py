@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import threading
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +38,7 @@ REQUIRED_ASSETS = [
 BOOKS = [
     (
         "demo_zh",
-        ROOT / "artifacts/m1_reingest/book_296d7b2327/m1_book_state.json",
+        ROOT / "artifacts/m1_two_books/book_296d7b2327/m1_book_state.json",
         ROOT / "data/selected_books/一起搭积木吧.pdf",
     ),
     (
@@ -85,13 +87,36 @@ def preload() -> None:
             print(f"[demo] 预加载 {job_id} 失败：{type(exc).__name__}: {exc}")
 
 
+def warm_voice() -> None:
+    """后台预热语音：把模型加载和识别器初始化挪到“用户说话之前”。
+
+    不做这一步的话，每个新会话的头几片解码会花 0.4~1.8 秒，直接把
+    “话音结束→首音”的 2 秒预算吃掉一大半。
+    """
+    if not VOSK_MODEL.exists():
+        return
+    try:
+        from backend.voice import asr as asr_tools
+        from backend.voice import asr_stream
+
+        started = time.perf_counter()
+        asr_tools.warm_up()
+        recognizer_ms = asr_stream.warm_up()
+        print(
+            f"[demo] 语音模型预热完成：总 {round((time.perf_counter() - started) * 1000)}ms，"
+            f"识别器 {recognizer_ms}ms"
+        )
+    except Exception as exc:  # 预热失败不影响启动，只是首句会慢
+        print(f"[demo] 语音预热失败（不影响启动）：{type(exc).__name__}: {exc}", file=sys.stderr)
+
+
 def mount_frontend(app) -> bool:
     """把 frontend/dist 挂到同一端口；返回是否挂载成功。"""
     index = DIST / "index.html"
     if not index.exists():
         return False
 
-    from fastapi.responses import FileResponse
+    from fastapi.responses import FileResponse, JSONResponse
     from fastapi.staticfiles import StaticFiles
 
     assets = DIST / "assets"
@@ -99,6 +124,15 @@ def mount_frontend(app) -> bool:
         app.mount("/assets", StaticFiles(directory=str(assets)), name="frontend-assets")
 
     dist_root = DIST.resolve()
+    version_file = DIST / "version.json"
+
+    @app.get("/api/version", include_in_schema=False)
+    async def app_version():
+        """当前托管的前端构建版本；页面用它判断自己是不是旧标签页。"""
+        try:
+            return JSONResponse(json.loads(version_file.read_text(encoding="utf-8")))
+        except Exception:
+            return JSONResponse({"version": "unknown", "built_at": None})
 
     @app.get("/{full_path:path}", include_in_schema=False)
     async def spa(full_path: str):
@@ -108,7 +142,8 @@ def mount_frontend(app) -> bool:
             candidate = (dist_root / full_path).resolve()
             if candidate.is_file() and dist_root in candidate.parents:
                 return FileResponse(candidate)
-        return FileResponse(index)
+        # index.html 必须禁缓存：否则浏览器会拿旧页面配新后端，出现“改了代码却没生效”
+        return FileResponse(index, headers={"Cache-Control": "no-store, must-revalidate"})
 
     return True
 
@@ -144,6 +179,7 @@ def main() -> int:
 
     if VOSK_MODEL.exists():
         print(f"[demo] 语音识别模型就绪：{VOSK_MODEL.relative_to(ROOT)}")
+        threading.Thread(target=warm_voice, name="warm-voice", daemon=True).start()
     else:
         print(f"[demo] 语音识别模型缺失（{VOSK_MODEL.relative_to(ROOT)}）：语音输入不可用，文字问答/触控照常", file=sys.stderr)
 

@@ -511,3 +511,25 @@ export async function resetAsrSession(runId) {
   await assertOk(response)
   return readJson(response, '流式识别会话释放失败。')
 }
+
+// 流式结果为空/置信度低时，让服务端用留存的音频再做一次整段识别（更准，约 2 秒）
+export async function postAsrRedecode(runId) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/asr-redecode'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ run_id: runId }),
+    },
+    20000,
+  )
+  await assertOk(response)
+  return readJson(response, '二次识别响应解析失败。')
+}
+
+// 服务端当前托管的前端构建版本；用来判断当前标签页是不是旧页面
+export async function getAppVersion({ signal } = {}) {
+  const response = await fetchWithTimeout(buildUrl('/api/version'), { signal }, 8000)
+  if (!response.ok) throw new Error(`版本读取失败（HTTP ${response.status}）`)
+  return response.json()
+}

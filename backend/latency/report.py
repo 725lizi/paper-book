@@ -63,6 +63,28 @@ def run_e2e_ms(run: dict[str, Any]) -> float | None:
         return None
 
 
+def run_stages_ms(run: dict[str, Any]) -> dict[str, float | None]:
+    """把一次 run 拆成两段，用来判断慢在哪：识别/问答 vs TTS 起播。
+
+    - answer_ms：话音结束 → 后端把答案返回（含识别收尾 + 检索）
+    - tts_ms：答案返回 → TTS 真的出声（浏览器语音包/策略的锅）
+    """
+    marker = _span(run, "speech_end")
+    answer = _span(run, "answer_ready")
+    playback = _span(run, "playback")
+    answer_ms = None
+    tts_ms = None
+    try:
+        if marker and answer:
+            answer_ms = round(float(answer.get("start_ms")) - float(marker.get("start_ms")), 2)
+        first_audio = (playback or {}).get("attrs", {}).get("first_audio_at_ms")
+        if answer and first_audio is not None:
+            tts_ms = round(float(first_audio) - float(answer.get("start_ms")), 2)
+    except (TypeError, ValueError):
+        pass
+    return {"answer_ms": answer_ms, "tts_ms": tts_ms}
+
+
 def _percentile(values: list[float], ratio: float) -> float | None:
     """线性插值分位数（与 numpy 默认口径一致）。"""
     if not values:
@@ -96,11 +118,16 @@ def summarize(
         "warmup_leading": 0,
     }
     by_backend: dict[str, int] = {}
+    by_mode: dict[str, int] = {}
+    stage_answer: list[float] = []
+    stage_tts: list[float] = []
     valid: list[float] = []
 
     for index, run in enumerate(runs):
         backend = str(run.get("backend") or "unknown")
         by_backend[backend] = by_backend.get(backend, 0) + 1
+        mode = str((run.get("attrs") or {}).get("mode") or "unknown")
+        by_mode[mode] = by_mode.get(mode, 0) + 1
 
         if run.get("failed"):
             excluded["failed"] += 1
@@ -122,6 +149,11 @@ def summarize(
             excluded["no_first_audio"] += 1
             continue
         valid.append(e2e)
+        stages = run_stages_ms(run)
+        if stages["answer_ms"] is not None:
+            stage_answer.append(stages["answer_ms"])
+        if stages["tts_ms"] is not None:
+            stage_tts.append(stages["tts_ms"])
 
     passed = [value for value in valid if value <= target_ms]
     valid_count = len(valid)
@@ -136,8 +168,15 @@ def summarize(
         "min_ms": _round(min(valid) if valid else None),
         "max_ms": _round(max(valid) if valid else None),
         "mean_ms": _round(sum(valid) / valid_count if valid_count else None),
+        "stage_ms": {
+            "answer_p50": _round(_percentile(stage_answer, 0.50)),
+            "answer_p95": _round(_percentile(stage_answer, 0.95)),
+            "tts_p50": _round(_percentile(stage_tts, 0.50)),
+            "tts_p95": _round(_percentile(stage_tts, 0.95)),
+        },
         "excluded": excluded,
         "by_backend": by_backend,
+        "by_mode": by_mode,
     }
 
 
@@ -152,6 +191,8 @@ def render_markdown(summary: dict[str, Any], sources: Iterable[str | Path] | Non
     pass_rate_text = "—" if pass_rate is None else f"{pass_rate * 100:.1f}%"
     excluded = summary.get("excluded", {})
     by_backend = summary.get("by_backend", {})
+    by_mode = summary.get("by_mode", {})
+    stage = summary.get("stage_ms", {})
 
     lines = [
         "# 延迟量化表（话音结束 → TTS 首音）",
@@ -169,6 +210,8 @@ def render_markdown(summary: dict[str, Any], sources: Iterable[str | Path] | Non
         f"| p95（参考） | {_fmt(summary.get('p95_ms'))} |",
         f"| min / max | {_fmt(summary.get('min_ms'))} / {_fmt(summary.get('max_ms'))} |",
         f"| 均值 | {_fmt(summary.get('mean_ms'))} |",
+        f"| 拆解：话音结束 → 有答案（p50/p95） | {_fmt(stage.get('answer_p50'))} / {_fmt(stage.get('answer_p95'))} |",
+        f"| 拆解：有答案 → TTS 起播（p50/p95） | {_fmt(stage.get('tts_p50'))} / {_fmt(stage.get('tts_p95'))} |",
         "",
         "剔除明细："
         + "，".join(
@@ -186,6 +229,12 @@ def render_markdown(summary: dict[str, Any], sources: Iterable[str | Path] | Non
         lines.append(
             "backend 分布："
             + "，".join(f"{name} {count}" for name, count in sorted(by_backend.items()))
+        )
+    if by_mode:
+        lines.append("")
+        lines.append(
+            "识别模式分布（voice-stream=流式，voice-whole=整段兜底）："
+            + "，".join(f"{name} {count}" for name, count in sorted(by_mode.items()))
         )
     if sources:
         lines.append("")
