@@ -1,0 +1,13 @@
+{
+  "page_no": 3,
+  "image": "page_03.png",
+  "size": [960, 720],
+  "note": "人工标注：坐标基于 960x720 原图，用于触控命中与命名；新增页请照此格式补",
+  "targets": [
+    {"name": "彩虹", "kind": "scene", "bbox": [110, 210, 880, 470], "description": "雨停后挂在天上的彩虹，红黄绿三道。"},
+    {"name": "大树", "kind": "object", "bbox": [45, 135, 415, 430], "description": "森林里的大树。"},
+    {"name": "小兔朵朵", "kind": "character", "bbox": [300, 350, 386, 520], "description": "收到松果后开心地笑了的朵朵。"},
+    {"name": "小松鼠", "kind": "character", "bbox": [580, 400, 660, 545], "description": "把一颗松果送给朵朵的小松鼠。"},
+    {"name": "松果", "kind": "object", "bbox": [538, 398, 582, 442], "description": "小松鼠送出的松果礼物。"}
+  ]
+}

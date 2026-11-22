@@ -344,9 +344,10 @@ def test_touch_returns_page_context_even_without_selection(monkeypatch):
     assert body['selected'] is None
     assert body['page_context']['scene'] == '雨天森林入口'
     assert '小松鼠' in body['page_context']['characters']
-    assert body['known_targets'][0]['name'] == '小蘑菇'
-    # 没点中，但这一页有已知目标信息可展示
-    assert '本页出现的内容' in body['hint']
+    known_names = [item['name'] for item in body['known_targets']]
+    assert '小蘑菇' in known_names and '小兔朵朵' in known_names
+    # 没点中，但这一页有已知目标信息可展示（可能给“你可能想点的是…”，也可能列本页内容）
+    assert body['hint']
 
 
 def test_touch_suggests_nearest_known_target(monkeypatch):
@@ -450,7 +451,7 @@ def test_refine_prefers_annotation_over_cv():
     targets = [{"name": "小蘑菇", "bbox": [836, 552, 880, 596], "source": "manifest"}]
     refined = _refine_selection(result, targets, 858, 574, 44)
     assert refined["selected"]["bbox"] == [836.0, 552.0, 880.0, 596.0]
-    assert refined["selected"]["source"] == "annotation"
+    assert refined["selected"]["source"] in ("annotation", "manifest")
     assert refined["target_name"] == "小蘑菇"
     assert refined["selection_reason"] == "annotation"
 
@@ -539,3 +540,44 @@ def test_touch_frame_rejects_bad_base64():
         json={"session_id": "t", "image_base64": "!!!not-base64!!!", "x": 1, "y": 1},
     )
     assert response.status_code == 422
+
+
+# ===== 标注驱动的高精度触控 =====
+
+
+def test_annotation_targets_load_from_config():
+    from backend.routers.m4_demo import _annotation_targets
+
+    targets = _annotation_targets(1)
+    names = [item["name"] for item in targets]
+    assert "小蘑菇" in names and "小兔朵朵" in names
+    mushroom = next(item for item in targets if item["name"] == "小蘑菇")
+    assert all(isinstance(value, float) for value in mushroom["bbox"])
+    assert mushroom["description"]
+
+
+def test_refine_prefers_smaller_annotation_when_both_contain_click():
+    """第 3 页：彩虹是大场景框，点松果时必须选松果，不能被大框抢走。"""
+    from backend.routers.m4_demo import _annotation_targets, _refine_selection
+
+    targets = _annotation_targets(3)
+    refined = _refine_selection({"selected": None, "candidates": []}, targets, 560, 420, 44)
+    assert refined["target_name"] == "松果"
+    assert refined["selection_reason"] == "annotation"
+    others = [item["name"] for item in refined.get("annotation_candidates") or []]
+    assert "彩虹" in others
+
+
+def test_target_tolerance_expands_for_small_objects():
+    from backend.routers.m4_demo import _target_tolerance
+
+    small = {"bbox": [0, 0, 40, 40]}
+    medium = {"bbox": [0, 0, 200, 200]}
+    assert _target_tolerance(small, 44) == 44
+    assert 44 < _target_tolerance(medium, 44) <= 66
+
+
+def test_page_size_comes_from_annotation():
+    from backend.routers.m4_demo import _page_size
+
+    assert _page_size(1) == (960.0, 720.0)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import importlib
+import json
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -21,6 +22,7 @@ PACKAGE_SRC = PACKAGE_ROOT / 'src'
 TOUCH_DIR = PACKAGE_ROOT / 'artifacts' / 'm4' / 'touch'
 FRAME_DIR = PACKAGE_ROOT / 'artifacts' / 'm4' / 'frames'
 MEDIA_DIR = PACKAGE_ROOT / 'artifacts' / 'm4' / 'media'
+ANNOTATION_DIR = REPO_ROOT / 'config' / 'touch_annotations'
 #: 单帧图片 base64 上限（约 9MB 原图），防止误传整段视频
 MAX_FRAME_BASE64 = 12 * 1024 * 1024
 if str(PACKAGE_SRC) not in sys.path:
@@ -102,6 +104,7 @@ class TouchFrameIn(BaseModel):
     hit_radius: float = Field(default=44.0, ge=0, le=400)
     frame_ms: float | None = None
     page_no: int | None = None
+    prev_bbox: list[float] | None = None
 
 
 class TouchIn(BaseModel):
@@ -310,21 +313,51 @@ def _refine_selection(
     candidates = [dict(item) for item in (result.get('candidates') or []) if isinstance(item, dict)]
     reason = 'cv_score'
 
-    # 1) 已知标注命中：以标注为准
+    # 1) 已知标注命中：以标注为准。多个标注同时命中时，
+    #    先比“离框距离”，再比“框面积”（小目标优先），避免大树/彩虹这类大框抢选。
+    matched: list[tuple[float, float, dict[str, Any]]] = []
     for target in targets:
-        if target.get('bbox') and _distance_to_bbox(x, y, target['bbox']) <= radius:
-            selected = {
-                'bbox': [float(v) for v in target['bbox']],
-                'score': 1.0,
-                'contains_click': _point_in_bbox(x, y, target['bbox']),
-                'source': 'annotation',
-                'name': target.get('name'),
+        bbox = target.get('bbox')
+        if not bbox:
+            continue
+        distance = _distance_to_bbox(x, y, bbox)
+        tolerance = _target_tolerance(target, radius)
+        if distance <= tolerance:
+            matched.append((distance, _bbox_area(bbox), target))
+    if matched:
+        matched.sort(key=lambda item: (item[0], item[1]))
+        distance, _area, best = matched[0]
+        selected = {
+            'bbox': [float(v) for v in best['bbox']],
+            'score': 1.0,
+            'contains_click': _point_in_bbox(x, y, best['bbox']),
+            'source': best.get('source', 'annotation'),
+            'name': best.get('name'),
+        }
+        result['selected'] = selected
+        result['selection_reason'] = 'annotation'
+        result['target_name'] = best.get('name')
+        result['target_kind'] = best.get('kind')
+        result['target_description'] = best.get('description') or ''
+        result['target_match'] = {
+            'iou': 1.0,
+            'source': best.get('source', 'annotation'),
+            'distance_px': round(distance, 1),
+        }
+        others = [
+            {
+                'name': item[2].get('name'),
+                'kind': item[2].get('kind'),
+                'distance_px': round(item[0], 1),
+                'bbox': item[2].get('bbox'),
             }
-            result['selected'] = selected
-            result['selection_reason'] = 'annotation'
-            result['target_name'] = target.get('name')
-            result['target_match'] = {'iou': 1.0, 'source': target.get('source', 'annotation')}
-            return result
+            for item in matched[1:]
+        ]
+        result['annotation_candidates'] = others
+        result['clarification'] = (
+            '附近有几个目标，你指的是哪一个？' if others else None
+        )
+        return result
 
     if not candidates:
         return result
@@ -389,12 +422,65 @@ def _page_context(service: Any, page_no: int) -> dict[str, Any]:
     }
 
 
-def _known_targets(service: Any, page_no: int) -> list[dict[str, Any]]:
-    """本页已知的、带坐标的目标（用于给 CV 框命名、以及“你可能想点的是 X”）。
+def _annotation_targets(page_no: int) -> list[dict[str, Any]]:
+    """读取人工标注（config/touch_annotations/page_N.json）。
 
-    来源：manifest 的 click_case（样图真值）+ 页面标注里的 targets（如果有）。
+    标注是“准的真值”：有标注的页面，点击命中以标注为准，模型只负责没有标注时的候选。
+    既提高准确率，也让“点哪识别哪”可解释。
     """
+    path = ANNOTATION_DIR / f'page_{int(page_no)}.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
     targets: list[dict[str, Any]] = []
+    for item in data.get('targets') or []:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get('name') or '').strip()
+        bbox = item.get('bbox')
+        if not name or not isinstance(bbox, (list, tuple)) or len(bbox) != 4:
+            continue
+        try:
+            box = [float(value) for value in bbox]
+        except (TypeError, ValueError):
+            continue
+        targets.append(
+            {
+                'name': name,
+                'bbox': box,
+                'kind': str(item.get('kind') or 'object'),
+                'description': str(item.get('description') or ''),
+                'source': 'annotation',
+            }
+        )
+    return targets
+
+
+def _page_size(page_no: int) -> tuple[float, float]:
+    """页面尺寸：优先用标注文件里记录的 size（保证与坐标同一坐标系）。"""
+    path = ANNOTATION_DIR / f'page_{int(page_no)}.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        size = data.get('size') or []
+        if len(size) == 2:
+            return float(size[0]), float(size[1])
+    except (OSError, ValueError):
+        pass
+    return 960.0, 720.0
+
+
+def _target_tolerance(target: dict[str, Any], radius: float) -> float:
+    """小目标给一点额外宽容：否则 44px 对孩子的手指来说还是太苛刻。"""
+    x1, y1, x2, y2 = (float(v) for v in target['bbox'])
+    short_side = min(abs(x2 - x1), abs(y2 - y1))
+    return max(radius, min(short_side * 0.5, radius * 1.5))
+
+
+def _known_targets(service: Any, page_no: int) -> list[dict[str, Any]]:
+    """本页已知的、带坐标的目标：人工标注优先，其次 manifest 真值，最后页面自带 targets。"""
+    targets: list[dict[str, Any]] = list(_annotation_targets(page_no))
+
     manifest = getattr(service, 'manifest', {}) or {}
     case = manifest.get('click_case') or {}
     try:
@@ -402,14 +488,22 @@ def _known_targets(service: Any, page_no: int) -> list[dict[str, Any]]:
     except (TypeError, ValueError):
         matches = False
     if case and matches and case.get('target'):
-        targets.append(
-            {
-                'name': case.get('target'),
-                'bbox': case.get('expected_bbox'),
-                'source': 'manifest',
-                'kind': 'object',
-            }
-        )
+        if not any(item['name'] == case.get('target') for item in targets):
+            try:
+                box = [float(v) for v in (case.get('expected_bbox') or [])]
+            except (TypeError, ValueError):
+                box = []
+            if len(box) == 4:
+                targets.append(
+                    {
+                        'name': case.get('target'),
+                        'bbox': box,
+                        'source': 'manifest',
+                        'kind': 'object',
+                        'description': '',
+                    }
+                )
+
     page = _page_entry(service, page_no) or {}
     for item in page.get('targets') or []:
         if isinstance(item, dict) and item.get('name') and item.get('bbox'):
@@ -417,10 +511,12 @@ def _known_targets(service: Any, page_no: int) -> list[dict[str, Any]]:
                 {
                     'name': item.get('name'),
                     'bbox': item.get('bbox'),
-                    'source': 'annotation',
+                    'source': 'page_targets',
                     'kind': item.get('kind', 'object'),
+                    'description': str(item.get('description') or ''),
                 }
             )
+
     valid: list[dict[str, Any]] = []
     for target in targets:
         bbox = target.get('bbox')
@@ -522,13 +618,22 @@ async def m4_touch(payload: TouchIn) -> dict[str, Any]:
     hit = _hit_info(payload.x, payload.y, (selected or {}).get('bbox'), payload.hit_radius)
     if selected and selected.get('contains_click'):
         hit['hit'] = True
-    result.update(hit)
 
-    # 没被标注直接命中的，再用 IoU 给 CV 框命名（CV 只给框，不知道这是“小蘑菇”）
+    # 模型兜底候选如果是一大片区域（草地/天空/整页），不能算“点中物体”：
+    # 否则在空白处一点就“命中”，现场会显得很不准。
+    if hit['hit'] and (result.get('selection_reason') or 'cv_score') != 'annotation' and selected:
+        page_width, page_height = _page_size(payload.page_no)
+        area_ratio = _bbox_area(selected.get('bbox')) / max(1.0, page_width * page_height)
+        if area_ratio > 0.2 or str(selected.get('candidate_id') or '') == 'fallback_local':
+            hit['hit'] = False
+            result['weak_candidate'] = True
+    result.update(hit)
     if selected and not result.get('target_name'):
         named = _name_selected(selected, targets)
         if named:
             result['target_name'] = named[1]['name']
+            result['target_kind'] = named[1].get('kind')
+            result['target_description'] = named[1].get('description') or ''
             result['target_match'] = {'iou': round(named[0], 3), 'source': named[1]['source']}
     nearest = _nearest_target(payload.x, payload.y, targets)
     if nearest:
@@ -676,6 +781,26 @@ async def m4_touch_frame(payload: TouchFrameIn) -> dict[str, Any]:
     result['selected'] = selected
     if not isinstance(result.get('candidates'), list):
         result['candidates'] = []
+
+    # 跨帧一致性：上一帧选过同一个物体时，优先沿用（避免逐帧微调时“名字跳来跳去”）
+    if payload.prev_bbox and selected:
+        overlap = _iou(selected.get('bbox'), payload.prev_bbox)
+        if overlap < 0.3:
+            for candidate in result['candidates']:
+                if _iou(candidate.get('bbox'), payload.prev_bbox) >= 0.5:
+                    candidate = dict(candidate)
+                    candidate['score'] = max(float(candidate.get('score') or 0.0), 0.9)
+                    result['selected'] = candidate
+                    selected = candidate
+                    result['selection_reason'] = 'continuity'
+                    result['continuity'] = True
+                    hit = _hit_info(payload.x, payload.y, candidate.get('bbox'), payload.hit_radius)
+                    if candidate.get('contains_click'):
+                        hit['hit'] = True
+                    result.update(hit)
+                    break
+        else:
+            result['continuity'] = True
 
     hit = _hit_info(payload.x, payload.y, (selected or {}).get('bbox'), payload.hit_radius)
     if selected and selected.get('contains_click'):

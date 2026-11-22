@@ -1,0 +1,13 @@
+{
+  "page_no": 2,
+  "image": "page_02.png",
+  "size": [960, 720],
+  "note": "人工标注：坐标基于 960x720 原图，用于触控命中与命名；新增页请照此格式补",
+  "targets": [
+    {"name": "大树", "kind": "object", "bbox": [45, 140, 415, 430], "description": "两个好朋友一起躲雨的大树。"},
+    {"name": "小兔朵朵", "kind": "character", "bbox": [405, 330, 492, 512], "description": "把雨伞移到小松鼠头顶的朵朵。"},
+    {"name": "红雨伞", "kind": "object", "bbox": [445, 292, 566, 345], "description": "移到小松鼠头顶的红雨伞。"},
+    {"name": "小松鼠", "kind": "character", "bbox": [570, 400, 660, 548], "description": "和朵朵一起躲到大树下的小松鼠。"},
+    {"name": "松果", "kind": "object", "bbox": [746, 586, 780, 624], "description": "掉在草地上的松果。"}
+  ]
+}

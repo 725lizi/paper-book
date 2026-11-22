@@ -26,6 +26,19 @@ function pauseMedia() {
   })
 }
 
+// 把目标的名字和说明读出来（现场不用低头看字）
+function speakText(text) {
+  const synth = window.speechSynthesis
+  if (!synth || !text) return
+  synth.cancel()
+  const utterance = new SpeechSynthesisUtterance(String(text).slice(0, 120))
+  utterance.lang = 'zh-CN'
+  utterance.rate = 0.95
+  const chinese = synth.getVoices().find((voice) => voice.lang?.toLowerCase().startsWith('zh'))
+  if (chinese) utterance.voice = chinese
+  synth.speak(utterance)
+}
+
 // ===== 模式一：任务问答 + 语义对象触控 =====
 function AskAndTap() {
   const [jobId, setJobId] = useState(() => getCurrentJob())
@@ -389,7 +402,26 @@ function CoordinateTouch() {
               <p className="eyebrow">实例识别</p>
               {result ? (
                 <>
-                  <h3>{result.target_name || '画面候选对象'}</h3>
+                  <h3>
+                    {result.target_name || '画面候选对象'}
+                    {result.target_kind && (
+                      <span className='stream-badge' style={{ marginLeft: 8 }}>
+                        {{ character: '角色', object: '物件', scene: '场景' }[result.target_kind] || result.target_kind}
+                      </span>
+                    )}
+                  </h3>
+                  {result.target_description && <p>{result.target_description}</p>}
+                  {result.target_name && (
+                    <p>
+                      <button
+                        className='btn btn-small btn-ghost'
+                        type='button'
+                        onClick={() => speakText(`${result.target_name}。${result.target_description || ''}`)}
+                      >
+                        朗读这个目标
+                      </button>
+                    </p>
+                  )}
                   <p className={result.hit ? 'muted' : 'warning-text'}>
                     {result.hit
                       ? `已命中（容差 ${Math.round(result.hit_radius || 0)} 像素，离候选框 ${result.distance_px ?? 0} 像素）`
@@ -415,6 +447,22 @@ function CoordinateTouch() {
                   </p>
                   {result.suggested_target && (
                     <p className='warning-text'>你可能想点的是「{result.suggested_target}」，可以再点准一点，或直接点下面的目标名。</p>
+                  )}
+                  {(result.annotation_candidates || []).length > 0 && (
+                    <div className='chat-actions'>
+                      <span className='muted'>附近还有：</span>
+                      {(result.annotation_candidates || []).map((target) => (
+                        <button
+                          className='chip'
+                          type='button'
+                          key={`${target.name}-${target.bbox?.join('-')}`}
+                          onClick={() => tapKnownTarget(target)}
+                          disabled={busy}
+                        >
+                          {target.name}
+                        </button>
+                      ))}
+                    </div>
                   )}
                   {(result.known_targets || []).length > 0 && (
                     <div className='chat-actions'>
@@ -504,6 +552,7 @@ function VideoTouch() {
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const prevRef = useRef(null)
 
   function play() {
     const video = videoRef.current
@@ -553,7 +602,15 @@ function VideoTouch() {
         y,
         hit_radius: hitRadius,
         frame_ms: Math.round(video.currentTime * 1000),
+        // 3 秒内连续点同一物体时，沿用上一帧的框，避免名字在相邻帧之间跳
+        prev_bbox:
+          prevRef.current && Date.now() - prevRef.current.at < 3000
+            ? prevRef.current.bbox
+            : null,
       })
+      if (data.selected?.bbox) {
+        prevRef.current = { bbox: data.selected.bbox, at: Date.now() }
+      }
       setResult(data)
     } catch (reason) {
       setError(reason?.message || '帧识别失败')

@@ -1,0 +1,13 @@
+{
+  "page_no": 1,
+  "image": "page_01.png",
+  "size": [960, 720],
+  "note": "人工标注：坐标基于 960x720 原图，用于触控命中与命名；新增页请照此格式补",
+  "targets": [
+    {"name": "小兔朵朵", "kind": "character", "bbox": [302, 330, 400, 505], "description": "本页主角，撑着红雨伞走进森林的小白兔。"},
+    {"name": "红雨伞", "kind": "object", "bbox": [370, 288, 482, 345], "description": "朵朵的红雨伞，用来挡雨。"},
+    {"name": "小松鼠", "kind": "character", "bbox": [600, 375, 675, 525], "description": "在雨里发抖的小松鼠，后来和朵朵成了好朋友。"},
+    {"name": "大树", "kind": "object", "bbox": [50, 130, 415, 430], "description": "森林里的绿树，树冠很大，可以躲在下面。"},
+    {"name": "小蘑菇", "kind": "object", "bbox": [833, 550, 882, 616], "description": "长在草地上的小蘑菇，红色伞盖、白色菌柄。"}
+  ]
+}

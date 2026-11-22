@@ -159,6 +159,53 @@ def main(argv: list[str] | None = None) -> int:
         else:
             check(f"{seconds:g}s 帧：标注图可打开", False, "响应里没有 overlay_url")
 
+    # 跨帧一致性：相邻两帧点同一物体，第二次带上上一帧的框，应该沿用而不是跳走
+    def iou(box_a, box_b) -> float:
+        if not box_a or not box_b:
+            return 0.0
+        ax1, ay1, ax2, ay2 = (float(v) for v in box_a)
+        bx1, by1, bx2, by2 = (float(v) for v in box_b)
+        ix1, iy1 = max(ax1, bx1), max(ay1, by1)
+        ix2, iy2 = min(ax2, bx2), min(ay2, by2)
+        inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+        area_a = max(0.0, ax2 - ax1) * max(0.0, ay2 - ay1)
+        area_b = max(0.0, bx2 - bx1) * max(0.0, by2 - by1)
+        return inter / max(1e-6, area_a + area_b - inter)
+
+    payload_b64, _ = frame_png_base64(capture, 2.0)
+    first, _ = http_json(
+        f"{args.base}/api/m4/touch-frame",
+        {
+            "session_id": "probe-frame",
+            "image_base64": payload_b64,
+            "x": round(base_x - pan * 2.0, 1),
+            "y": base_y,
+            "hit_radius": 44,
+            "frame_ms": 2000,
+        },
+    )
+    first_bbox = ((first or {}).get("selected") or {}).get("bbox")
+    payload_b64, _ = frame_png_base64(capture, 2.5)
+    second, _ = http_json(
+        f"{args.base}/api/m4/touch-frame",
+        {
+            "session_id": "probe-frame",
+            "image_base64": payload_b64,
+            "x": round(base_x - pan * 2.5, 1),
+            "y": base_y,
+            "hit_radius": 44,
+            "frame_ms": 2500,
+            "prev_bbox": first_bbox,
+        },
+    )
+    second_bbox = ((second or {}).get("selected") or {}).get("bbox")
+    overlap = iou(first_bbox, second_bbox)
+    check(
+        "相邻帧沿用同一目标（跨帧一致）",
+        bool((second or {}).get("hit")) and overlap >= 0.4,
+        f"IoU={overlap:.2f} continuity={(second or {}).get('continuity')}",
+    )
+
     # 点偏：目标外 200px 必须不命中（不能“随便点都算中”）
     seconds = times[0]
     payload_b64, _ = frame_png_base64(capture, seconds)
