@@ -32,6 +32,7 @@ def check(name: str, ok: bool, detail: str = "", results: list | None = None) ->
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="交付包自检")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
+    parser.add_argument("--json", default="", help="把自检结果写到指定 JSON（默认不写，避免在交付包里生成 reports/）")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     if not root.exists():
@@ -127,16 +128,21 @@ def main(argv: list[str] | None = None) -> int:
     for item in failed:
         print(f"  - {item['name']}：{item['detail']}")
 
-    summary = root / "reports" / "selfcheck_delivery.json"
-    try:
-        summary.parent.mkdir(parents=True, exist_ok=True)
-        summary.write_text(
-            json.dumps({"root": str(root), "passed": not failed, "checks": results}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        print(f"自检结果：{summary}")
-    except OSError:
-        pass
+    if args.json:
+        target = Path(args.json)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(
+                json.dumps(
+                    {"root": str(root), "passed": not failed, "checks": results},
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            print(f"自检结果：{target}")
+        except OSError as exc:
+            print(f"[warn] 自检结果写不出去：{exc}", file=sys.stderr)
     return 0 if not failed else 1
 
 
