@@ -527,6 +527,22 @@ export async function postAsrRedecode(runId) {
   return readJson(response, '二次识别响应解析失败。')
 }
 
+// 视频暂停帧上的点击：浏览器传当前帧截图 + 点击坐标
+export async function postM4TouchFrame(payload, { signal } = {}) {
+  const response = await fetchWithTimeout(
+    buildUrl('/api/m4/touch-frame'),
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    },
+    30000,
+  )
+  await assertOk(response)
+  return readJson(response, '帧识别响应解析失败。')
+}
+
 // 服务端当前托管的前端构建版本；用来判断当前标签页是不是旧页面
 export async function getAppVersion({ signal } = {}) {
   const response = await fetchWithTimeout(buildUrl('/api/version'), { signal }, 8000)
